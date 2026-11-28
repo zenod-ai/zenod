@@ -35,7 +35,7 @@ Status: active
 Last attempted: 2026-11-28T20:55Z DM roll-up (run_214e551e): done: E7-S48 Nox got the new welcome once on WhatsApp (28 Nov 13:53Z, delivered), E7-S37 folded, E7-S46 and E7-S47 approved ; in review: E7-S49 app screens suggest the first voice note (live 5e8b1531), E7-S42 Zenod Memory pages ; waiting: E7-S50 seven X replies, Jordi said send them, zenod-social posts them ; E7-S45 every email to the three testers paused until one returns (E7-A46)
 Result: production 5e8b1531: 3 testers, 1 WhatsApp linked, 0 voice notes, 0 replies; the welcome, zenod.dev/start and the app screens all ask for a first voice note with one example; Nox has the new welcome
 Evidence: [E7-S31](evidence/e7-s31-2026-11-24.md) · [E7-S15](evidence/e7-s15-2026-11-19.md) · [E7-S12](evidence/e7-s12-2026-11-18.md) · [public counts](https://cloud.zenod.dev/api/public/counts) · [E7-S9 feedback link](http://vps3.taild81fbb.ts.net:8921/e7-s9/)
-Waiting on: Nox's answer (read on E7-S30) ; zenod-social sending the X replies (E7-S50) ; Jordi's cards E7-S42 and E7-S49
+Waiting on: nobody blocks: Nox's answer is read on E7-S30 ; zenod-social sends the X replies (E7-S50) ; cards E7-S42 and E7-S49 sit in review
 Monitoring: the 3 testers' replies to 'A quick question about Zenod' since 2026-11-24T04:04Z until 2026-11-27T16:00Z · next check 2026-11-25T16:00Z read the replies (the founder's inbox, agent_team feedback/voice/) · then fix the first thing they name
 Approved work: T0..T9 as planned (Jordi readied the epic 2026-10-31)
 Next action: read whether Nox sends a first note ; E7-S50 back to review with the live reply links
