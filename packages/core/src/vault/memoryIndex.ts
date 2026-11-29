@@ -1709,6 +1709,13 @@ export class MemoryIndex {
       writeDone();
     }
     this.version++;
+    // EPIC-24 M44: the derived caches of the old version are let go now, before warm() or the next search
+    // builds the new ones, so the heap never holds two graphs, two link maps and two vocabularies at once.
+    this.graphCache = null;
+    this.privacyCache = null;
+    this.spokenCache = null;
+    this.noteWordsCache = null;
+    this.linkCache = null;
     return { changed: changed.length, removed: removed.length };
   }
 

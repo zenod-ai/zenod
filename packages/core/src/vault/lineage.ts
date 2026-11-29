@@ -110,12 +110,29 @@ export const RACY_MS = 100;
 const MAX_CACHED_TREES = 8;
 /** Pages read at once when mapping Log entries to the pages citing them. */
 const CITER_READ_CONCURRENCY = 16;
-const treeCache = new Map<string, { fingerprint: string; racy: boolean; tree: Promise<MemoryTreeIndex> }>();
+interface TreeSlot { fingerprint: string; racy: boolean; tree: Promise<MemoryTreeIndex>; done: boolean }
+const treeCache = new Map<string, TreeSlot>();
+/** EPIC-24 M44: the one build waiting behind a running build of the same vault (callers share it). */
+const treeQueued = new Map<string, Promise<MemoryTreeIndex>>();
+let treeBuildsStarted = 0;
+
+/** Tree builds started since the process began (tests and the heap harness count them). */
+export function memoryTreeBuilds(): number {
+  return treeBuildsStarted;
+}
 
 /**
  * The vault's tree, rebuilt only when a Markdown file was added, removed or changed (E24-M7):
  * building it reads and parses every page one by one, and search_memory asked for it on every
  * call. Same vault files, same tree object, so callers see exactly what a fresh build returns.
+ *
+ * EPIC-24 M44: at most one build per vault runs at a time. While the vault keeps changing (a filing
+ * writes for minutes, searches keep coming) every call used to start its own full build, each holding a
+ * whole parsed vault on the heap: ten overlapping calls peaked at 211 MB on a copy of the production vault
+ * (one: 46 MB), and production died at its 448 MB heap guard on 29 Nov. A caller that finds a build of an
+ * older state running now waits for the one build queued behind it, which fingerprints the vault again when
+ * it starts, so it still sees every change made before the call. The old tree leaves the cache before the
+ * new one is built.
  */
 export async function loadMemoryTree(vaultPath: string): Promise<MemoryTreeIndex> {
   const key = resolve(vaultPath);
@@ -125,13 +142,34 @@ export async function loadMemoryTree(vaultPath: string): Promise<MemoryTreeIndex
     treeCache.delete(key); treeCache.set(key, cached);
     return cached.tree;
   }
-  const tree = buildMemoryTree(vaultPath);
+  if (cached && !cached.done) return queuedTree(key, vaultPath, cached.tree);
+  return startTree(key, vaultPath, hash, racy);
+}
+
+function queuedTree(key: string, vaultPath: string, running: Promise<MemoryTreeIndex>): Promise<MemoryTreeIndex> {
+  const waiting = treeQueued.get(key);
+  if (waiting) return waiting;
+  const next = running.catch(() => undefined).then(() => {
+    if (treeQueued.get(key) === next) treeQueued.delete(key);
+    return loadMemoryTree(vaultPath);
+  });
+  treeQueued.set(key, next);
+  return next;
+}
+
+function startTree(key: string, vaultPath: string, fingerprint: string, racy: boolean): Promise<MemoryTreeIndex> {
+  // The old tree is dropped before the new one is built (M44): nothing here keeps two whole trees alive.
   treeCache.delete(key);
-  treeCache.set(key, { fingerprint: hash, racy, tree });
+  treeBuildsStarted++;
+  const slot: TreeSlot = { fingerprint, racy, tree: buildMemoryTree(vaultPath), done: false };
+  treeCache.set(key, slot);
   if (treeCache.size > MAX_CACHED_TREES) treeCache.delete(treeCache.keys().next().value!);
   // A failed build is not kept: the next call tries again.
-  tree.catch(() => { if (treeCache.get(key)?.tree === tree) treeCache.delete(key); });
-  return tree;
+  slot.tree.then(() => { slot.done = true; }, () => {
+    slot.done = true;
+    if (treeCache.get(key) === slot) treeCache.delete(key);
+  });
+  return slot.tree;
 }
 
 /** One tree scan per call; lineage and node queries are answered from it. */
