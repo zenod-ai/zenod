@@ -1,4 +1,5 @@
 import { monitorEventLoopDelay, performance, type EventLoopUtilization, type IntervalHistogram } from "node:perf_hooks";
+import { getHeapStatistics } from "node:v8";
 
 /** Event-loop health over the last completed window; reported in /api/health, never gates it. */
 export interface EventLoopHealth {
@@ -22,7 +23,29 @@ export interface EventLoopMonitorOptions {
   /** Minimum gap between warnings. */
   warnIntervalMs?: number;
   warn?: (entry: Record<string, unknown>) => void;
+  /**
+   * EPIC-24 M44: one `memory.heap` line per window (heap used, heap limit, RSS), so a heap that climbs toward the
+   * --max-old-space-size guard shows in the log as a graph long before V8 aborts (production died at 448 MB on 29 Nov).
+   */
+  memory?: (entry: Record<string, unknown>) => void;
   now?: () => number;
+}
+
+const MB = 1_048_576;
+
+/** The process's heap and memory now, in MB (one decimal). */
+export function memorySample(): Record<string, unknown> {
+  const usage = process.memoryUsage();
+  const mb = (n: number) => Math.round((n / MB) * 10) / 10;
+  return {
+    level: "info",
+    event: "memory.heap",
+    heap_used_mb: mb(usage.heapUsed),
+    heap_total_mb: mb(usage.heapTotal),
+    heap_limit_mb: mb(getHeapStatistics().heap_size_limit),
+    rss_mb: mb(usage.rss),
+    external_mb: mb(usage.external),
+  };
 }
 
 const NS = 1e6;
@@ -52,6 +75,7 @@ export class EventLoopMonitor {
   private readonly utilizationWarn: number;
   private readonly warnIntervalMs: number;
   private readonly warn: (entry: Record<string, unknown>) => void;
+  private readonly memory: ((entry: Record<string, unknown>) => void) | null;
   private readonly now: () => number;
   private timer: NodeJS.Timeout | null = null;
   private elu0: EventLoopUtilization = performance.eventLoopUtilization();
@@ -66,6 +90,7 @@ export class EventLoopMonitor {
     this.utilizationWarn = options.utilizationWarn ?? 0.8;
     this.warnIntervalMs = options.warnIntervalMs ?? 60_000;
     this.warn = options.warn ?? ((entry) => console.warn(JSON.stringify(entry)));
+    this.memory = options.memory ?? null;
     this.now = options.now ?? Date.now;
     this.histogram = monitorEventLoopDelay({ resolution: options.resolutionMs ?? 20 });
     this.windowStart = this.now();
@@ -95,6 +120,7 @@ export class EventLoopMonitor {
     this.elu0 = performance.eventLoopUtilization();
     this.windowStart = this.now();
     this.maybeWarn(snapshot);
+    if (this.memory) this.memory(memorySample());
     return snapshot;
   }
 
@@ -141,7 +167,12 @@ let shared: EventLoopMonitor | null = null;
 
 /** Process-wide monitor, started lazily on first use (unref'd, so it never keeps the process alive). */
 export function sharedEventLoopMonitor(): EventLoopMonitor {
-  if (!shared) shared = new EventLoopMonitor(eventLoopOptionsFromEnv()).start();
+  if (!shared) {
+    shared = new EventLoopMonitor({
+      ...eventLoopOptionsFromEnv(),
+      ...(process.env.ZENOD_HEAP_LOG === "0" ? {} : { memory: (entry: Record<string, unknown>) => console.info(JSON.stringify(entry)) }),
+    }).start();
+  }
   return shared;
 }
 

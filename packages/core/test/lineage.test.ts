@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { searchVault } from "../src/ops/search.js";
 import { fileURLToPath } from "node:url";
-import { formatMemoryLineage, loadMemoryTree } from "../src/vault/lineage.js";
+import { formatMemoryLineage, loadMemoryTree, memoryTreeBuilds } from "../src/vault/lineage.js";
 
 // EPIC-9 E9-3a fixture: a small vault in the E9-2a schema (Tree.md levels 0/1 + page `parent:`),
 // three levels deep, with a legacy page that has no parent and one whose parent does not resolve.
@@ -147,6 +147,43 @@ describe("the tree is kept while the vault is unchanged (E24-M7)", () => {
       await writeFile(join(dir, "Notes/Legacy page.md"), FILES["Notes/Legacy page.md"]!);
       const racy = await loadMemoryTree(dir);
       expect(await loadMemoryTree(dir)).not.toBe(racy);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("one tree build at a time while the vault keeps changing (EPIC-24 M44)", () => {
+  it("overlapping calls during writes run one build plus one queued, and the last caller sees the last write", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "zenod-lineage-flight-"));
+    try {
+      const past = new Date(Date.now() - 60_000);
+      for (const [path, content] of Object.entries(FILES)) {
+        await mkdir(dirname(join(dir, path)), { recursive: true });
+        await writeFile(join(dir, path), content);
+        await utimes(join(dir, path), past, past);
+      }
+      const before = memoryTreeBuilds();
+      const calls: Array<Promise<Awaited<ReturnType<typeof loadMemoryTree>>>> = [];
+      // Ten callers, the vault changed before each (a filing writing while searches come in).
+      for (let i = 0; i < 10; i++) {
+        await writeFile(join(dir, "Notes/Kestrel tax.md"), `${FILES["Notes/Kestrel tax.md"]!}\nline ${i}\n`);
+        const at = new Date(Date.now() - 50_000 + i * 1000);
+        await utimes(join(dir, "Notes/Kestrel tax.md"), at, at);
+        calls.push(loadMemoryTree(dir));
+      }
+      // The parent moves in the last write: the last caller's tree must show it.
+      await writeFile(join(dir, "Notes/Oakmere.md"), FILES["Notes/Oakmere.md"]!.replace("[[Projects/Cabin decision]]", "[[Projects/Boat repair]]    "));
+      const last = new Date(Date.now() - 30_000);
+      await utimes(join(dir, "Notes/Oakmere.md"), last, last);
+      const lastCall = loadMemoryTree(dir);
+      const trees = await Promise.all([...calls, lastCall]);
+      // Before M44 this was 11 builds, each holding a whole parsed vault at once.
+      expect(memoryTreeBuilds() - before).toBeLessThanOrEqual(3);
+      expect(titles((await (await lastCall).lineageOf("Notes/Oakmere.md")).lineage)).toEqual(["Working memory", "Boat repair", "Oakmere"]);
+      expect(new Set(trees).size).toBeLessThanOrEqual(3);
+      // Settled: the next call reuses the newest tree.
+      expect(await loadMemoryTree(dir)).toBe(await lastCall);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

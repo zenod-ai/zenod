@@ -99,3 +99,20 @@ describe("EventLoopMonitor", () => {
     expect(eventLoopOptionsFromEnv({ EVENT_LOOP_MAX_WARN_MS: "2000" }).maxWarnMs).toBe(2_000);
   });
 });
+
+describe("memory.heap line per window (EPIC-24 M44)", () => {
+  it("logs heap used, heap limit and RSS in MB at each window when asked, and nothing when not", () => {
+    const lines: Array<Record<string, unknown>> = [];
+    const monitor = new EventLoopMonitor({ windowMs: 60_000, memory: (entry) => lines.push(entry), warn: () => {} });
+    monitor.rollWindow();
+    monitor.rollWindow();
+    monitor.stop();
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatchObject({ event: "memory.heap", level: "info" });
+    for (const key of ["heap_used_mb", "heap_total_mb", "heap_limit_mb", "rss_mb", "external_mb"]) expect(typeof lines[0]![key]).toBe("number");
+    expect(lines[0]!.heap_limit_mb as number).toBeGreaterThan(lines[0]!.heap_used_mb as number);
+    const quiet = new EventLoopMonitor({ windowMs: 60_000, warn: () => {} });
+    expect(() => quiet.rollWindow()).not.toThrow();
+    quiet.stop();
+  });
+});
