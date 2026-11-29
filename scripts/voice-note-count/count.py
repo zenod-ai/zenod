@@ -8,7 +8,7 @@ Jordi (2026-11-10, Log/2026-11-10.md#^e-449504): "Zenod will have a pretty damn 
 Epic Team. If he gets like 90% of the voice notes."
 
 What it reads, and nothing else:
-- EpicTeam's console database on VPS1 (`~/agent_team_console/console.db`, opened `mode=ro`): per voice note its id,
+- EpicTeam's console database on its production box epicteam-prod-1 (ssh host `epicteam_prod` since 28 Nov, agent_team E95-S31; `~/agent_team_console/console.db`, opened `mode=ro`): per voice note its id,
   world, state, start time and length; per call the same; per forward its state. Never a transcript, only whether
   one exists. Read on VPS1 so no transcript crosses.
 - The read-only clone of the owner's vault on VPS3: each forwarded Log entry's `source-id`, whose last part is
@@ -74,8 +74,12 @@ def source_hash(item_id: str) -> str:
     return hashlib.sha256(item_id.encode()).hexdigest()[:32]
 
 
+# The console moved from VPS1 to epicteam-prod-1 on 28 Nov 14:02Z (agent_team E95-S31, E6-S285 note).
+CONSOLE_HOST = os.environ.get("VOICE_COUNT_CONSOLE_HOST", "epicteam_prod")
+
+
 def read_console() -> dict:
-    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "hetzner_vps_1", "python3", "-"],
+    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", CONSOLE_HOST, "python3", "-"],
                        input=REMOTE % SINCE, capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         raise SystemExit(f"console read failed (exit {r.returncode})")
