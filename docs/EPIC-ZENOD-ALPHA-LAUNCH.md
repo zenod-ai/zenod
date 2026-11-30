@@ -41,14 +41,14 @@ Goal sentence: A real user signs up, uses Zenod over WhatsApp, and is metered an
 Status: active
 Phase: tester door open on production; launch work runs in EPIC-7 (testers), EPIC-23 and EPIC-26 (first tester and invites); A0 done 2026-10-25
 Last verified: 2026-11-19
-Last attempted: 2026-11-28T20:55Z DM roll-up (run_214e551e): docs/EPIC-7-REAL-USER-TEST.md (active): production 5e8b1531; Nox got the new welcome once on WhatsApp; the welcome, zenod.dev/start and the app screens ask for a first voice note; E7-S42 and E7-S49 in Jordi's review; X replies wait on zenod-social; tester emails paused ; docs/EPIC-6-HEALTH-DASHBOARD.md (review): done, waits only for Jordi's mark
-Result: production zenod-mt 5e8b1531 healthy (28 Nov 13:53Z promote, gate 2/2); 3 sign-ups, 1 WhatsApp linked, 0 saved memories, 0 tester replies
+Last attempted: 2026-11-30T00:25Z DM roll-up (run_904c1a6b): docs/EPIC-7-REAL-USER-TEST.md (active): Jordi approved the Zenod Memory pages and the app's first-note suggestion on 29 Nov; Nox got the new welcome once; 0 voice notes yet; X replies with zenod-social; tester emails paused ; docs/EPIC-6-HEALTH-DASHBOARD.md (review): done, waits only for Jordi's mark
+Result: production zenod-mt 2f0401c5 healthy, the 29 Nov heap crash fixed (EPIC-24 M44); 3 sign-ups, 1 WhatsApp linked, 0 saved memories, 0 tester replies
 Production 2026-10-25: `cloud.zenod.dev/api/health` status ok, sha `ae3e77a3b794a44f78b8f64323f67da28bd4d983`; Dokploy `zenod-mt` on `ghcr.io/zenod-ai/zenod:sha-ae3e77a`; production-readiness still lists 5 advisory failures (Stripe webhook/portal/live billing journey, backup restore, Drive acceptance), all A5 or later. Public Google registration and paid checkout opened 2026-09-16 on `83c2752` ([receipt](evidence/public-opening-2026-09-16/README.md)); live billing and Drive acceptance never performed.
 Finding 2026-10-25 (resolved): the `deploy` job's Dokploy 404 was not a moved app id: `dokploy.polyqu.com` was closed on 2026-10-22 (Dokploy is Tailscale-only), so GitHub runners cannot reach it. The VPS1 deploy poller (infra-vps EPIC-10-A9) already rolls `zenod-mt` after `publish`; #1435 turns `deploy` into a health-sha check and the two `DOKPLOY_*` GitHub secrets were removed. `scripts/deploy-fleet.sh` is manual-only and refuses on Dokploy v0.30 (`project.all` no longer returns images); not needed for the push path.
-Waiting on: nobody blocks: Nox's first note is read on E7-S30 ; cards E7-S42 and E7-S49 sit in review ; EPIC-6 shows Ready to mark
+Waiting on: nobody blocks: Nox's first note is read on E7-S30 ; EPIC-6 shows Ready to mark
 Waiting on (ZAL-A6-A1): answered 2026-11-04 ; A6 done (Jordi approved 2026-11-04, c00a3d3), Paper landing with product visuals live at 43d63a1 ; A7 (restyle pricing and connect) parked as draft by Jordi
 Next action: read whether Nox sends a first note ; a tester returning on their own lifts the mail pause
-Verified at: 2026-11-28T20:55Z (cloud.zenod.dev/api/health 5e8b1531; EPIC-7 and EPIC-6 Current States read)
+Verified at: 2026-11-30T00:25Z (cloud.zenod.dev/api/health 2f0401c5; EPIC-7 and EPIC-6 Current States read)
 
 ## Waiting on
 
