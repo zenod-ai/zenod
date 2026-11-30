@@ -1,0 +1,126 @@
+{
+  "row": "E0-S5",
+  "card": "docs/cards/E0-S5.md",
+  "cardSha": "5eef386ea40e1a6d",
+  "inputs": {
+    "card": "5eef386ea40e1a6d",
+    "page": "4bef9069cc4e64b4",
+    "rules": "c1a7854c21d10fb4",
+    "words": "52b27da48dde1d49"
+  },
+  "checkedAt": "2026-11-30T04:18:42Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "Say plainly everywhere that Zenod stores your memories in GitHub or in Google Drive, your choice: His note vn_bc43288b (on reply M-0018): the site, sign-up, docs and replies make clear a user can keep memories in GitHub or Google Drive; check what each page says today and fix the ones that only name GitHub. Core: reuses data-graph",
+      "where": "the row's ask (no quote of his found)",
+      "status": "met",
+      "how": "Audit table shows the sign-in, MCP listing and repo description now name Google Drive or GitHub; 13 others already said both."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Evidence page loads at both widths with no sideways scroll; the table and the 3-step flow read clearly, though the flow boxes are a row of boxes rather than a sequence shape at 390 px where the Fixed box is cut off."
+  },
+  "pass": true,
+  "held": [],
+  "reader": {
+    "asked": "Decide whether the sign-in screen wording reads clearly to him, as the card recommends yes.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "4bef9069cc4e64b4",
+    "walkedAt": "2026-11-30T04:18:42Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9015/#audit",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
+        "what": "open the link 'cloud.zenod.dev sign-in screen'",
+        "url": "https://cloud.zenod.dev/",
+        "result": "answered 200"
+      },
+      {
+        "n": 5,
+        "what": "open the link 'MCP Registry listing'",
+        "url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.zenod-ai/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 6,
+        "what": "open the link 'GitHub repo description'",
+        "url": "https://github.com/zenod-ai/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 7,
+        "what": "open the link 'zenod.dev home'",
+        "url": "https://zenod.dev/",
+        "result": "answered 200"
+      },
+      {
+        "n": 8,
+        "what": "open the link 'zenod.dev/testers'",
+        "url": "https://zenod.dev/testers",
+        "result": "answered 200"
+      },
+      {
+        "n": 9,
+        "what": "open the link 'zenod.dev/start'",
+        "url": "https://zenod.dev/start",
+        "result": "answered 200"
+      },
+      {
+        "n": 10,
+        "what": "open the link 'zenod.dev/pricing'",
+        "url": "https://zenod.dev/pricing",
+        "result": "answered 200"
+      },
+      {
+        "n": 11,
+        "what": "open the link 'zenod.dev/connect'",
+        "url": "https://zenod.dev/connect",
+        "result": "answered 200"
+      },
+      {
+        "n": 12,
+        "what": "open the link 'zenod.dev/vision'",
+        "url": "https://zenod.dev/vision",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9015/#audit",
+      "file": "E0-S5-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9015/#audit",
+      "file": "E0-S5-1280.webp"
+    }
+  ]
+}
