@@ -1,14 +1,14 @@
 {
   "row": "E0-S5",
   "card": "docs/cards/E0-S5.md",
-  "cardSha": "11361a5cb72f7f31",
+  "cardSha": "ddd9de553955dde4",
   "inputs": {
-    "card": "11361a5cb72f7f31",
+    "card": "ddd9de553955dde4",
     "page": "4bef9069cc4e64b4",
     "rules": "c1a7854c21d10fb4",
     "words": "52b27da48dde1d49"
   },
-  "checkedAt": "2026-11-30T04:19:14Z",
+  "checkedAt": "2026-11-30T04:23:49Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,26 +16,26 @@
       "said": "Say plainly everywhere that Zenod stores your memories in GitHub or in Google Drive, your choice: His note vn_bc43288b (on reply M-0018): the site, sign-up, docs and replies make clear a user can keep memories in GitHub or Google Drive; check what each page says today and fix the ones that only name GitHub. Core: reuses data-graph",
       "where": "the row's ask (no quote of his found)",
       "status": "met",
-      "how": "Audit table shows sign-in, MCP listing and repo description now name Google Drive or GitHub; the other 13 places already said both."
+      "how": "Audit table shows sign-in, MCP listing and repo description now name Google Drive or GitHub; the other 13 places already did."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Both widths open with the punchline box and show the audit table clearly with no sideways scroll; the card is a plain evidence page without a feedback block, which is fine."
+    "summary": "Both widths open with the punchline box and a four-box sequence, the table reads cleanly, no sideways overflow, and the page shows the delivered result, so no real breach stands."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "He must say whether the sign-in screen reads clearly to him.",
+    "asked": "Asks Jordi to say whether the sign-in screen reads clearly to him, with the team recommending yes.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
     "page": "4bef9069cc4e64b4",
-    "walkedAt": "2026-11-30T04:19:14Z",
+    "walkedAt": "2026-11-30T04:23:49Z",
     "steps": [
       {
         "n": 1,
