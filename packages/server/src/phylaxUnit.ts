@@ -70,6 +70,18 @@ import {
   type PhylaxTranscriptionFailure,
 } from "./phylaxChannels.js";
 import { WhatsAppSessionError } from "./whatsappSessions.js";
+import { defaultSocketFactory } from "./whatsappGateway.js";
+import Stripe from "stripe";
+import {
+  HostedLines,
+  HostedLineTestPhones,
+  hostedLinesEnabled,
+  hostedLinesStripeKey,
+  hostedLinesTestPhonesEnabled,
+  mountHostedLineRoutes,
+  registerHostedLineTools,
+  type HostedLinesStripe,
+} from "./phylaxHostedLines.js";
 import {
   mountPhylaxAdminChannelRoutes,
   PhylaxPortedRuntime,
@@ -148,6 +160,8 @@ export interface CreatePhylaxUnitOptions {
    */
   fixedProductAdapter?: PhylaxFixedProductAdapter;
   instance?: PhylaxInstanceConfig;
+  /** EPIC-13 S2: Stripe client for the hosted line checkout (tests inject a fake; else HOSTED_LINES_STRIPE_KEY). */
+  hostedLinesStripe?: HostedLinesStripe;
 }
 
 /** Compose the shipped customer unit with the ported channels organ. */
@@ -264,7 +278,19 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
     (observation) => transcriptionFailureNotifier.observe(observation),
     sharedTranscription,
   );
+  // EPIC-13 S2: hosted WhatsApp lines for agent builders, only on a standalone instance that switches them on.
+  if (hostedLinesEnabled(env) && instance.mode !== "standalone") {
+    throw new Error("PHYLAX_HOSTED_LINES needs a standalone Phylax instance; never Zenod's own line");
+  }
+  let hostedLines: HostedLines | null = null;
+  const hostedLineTestPhones = hostedLinesTestPhonesEnabled(env) ? new HostedLineTestPhones() : null;
   const runtime = new PhylaxPortedRuntime(storage.dataDir, organ, env, {
+    ...(hostedLineTestPhones
+      ? { whatsappSessionSocketFactory: hostedLineTestPhones.factory(defaultSocketFactory, (tenantId) => hostedLines?.isTestTenant(tenantId) ?? false) }
+      : {}),
+    ...(hostedLinesEnabled(env)
+      ? { hostedLineInbound: (event, helpers) => hostedLines ? hostedLines.handleInbound(event, helpers) : Promise.resolve(false) }
+      : {}),
     verifyInbound({ channel, sender, username, text }) {
       const verified =
         channel === "whatsapp"
@@ -325,6 +351,33 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
     },
   });
   runtimeRef = runtime;
+  if (hostedLinesEnabled(env)) {
+    const stripeKey = hostedLinesStripeKey(env);
+    hostedLines = new HostedLines({
+      dataDir: storage.dataDir,
+      env,
+      tenantStore,
+      settings: tenantSettings,
+      runtime: () => ({
+        sessions: runtime.whatsapp.sessions,
+        async sendFromLine(tenantId, sessionId, recipient, text) {
+          return (await runtime.whatsapp.sendText(recipient, text, undefined, tenantId, undefined, sessionId)).sentMessageId;
+        },
+      }),
+      stripe: options.hostedLinesStripe
+        ?? (stripeKey ? new Stripe(stripeKey, { appInfo: { name: "zenod-hosted-line" } }) as unknown as HostedLinesStripe : null),
+      testPhones: hostedLineTestPhones,
+      grantAllowance(input) {
+        allowanceLedger.grantAllowance({
+          ...input,
+          source: "hosted-line:stripe-test",
+          tariffVersion: usageMeter.tariff.version,
+          auditReason: "EPIC-13 S2: one paid month of a hosted WhatsApp line (Stripe test mode)",
+        });
+      },
+    });
+    console.log(`[hosted-lines] on: stripe ${stripeKey || options.hostedLinesStripe ? "test" : "not set"}, test phones ${hostedLineTestPhones ? "on" : "off"}`);
+  }
   usageMeter.setWorkReadyCallback(() => runtime.wakeAllowanceWork());
   const bootLocalModel = env.PHYLAX_LOCAL_WHISPER_MODEL?.trim();
   if (env.PHYLAX_PREWARM_LOCAL_MODEL !== "0") {
@@ -345,6 +398,9 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
           "notify_receipt",
           "whatsapp_numbers",
           "get_recent_conversation_transcript",
+          // EPIC-13 S2: a hosted line's agent reads its owner's replies.
+          "line_replies",
+          "wait_for_reply",
           "phylax_management_v1_capabilities",
           "phylax_management_v1_channel_status",
           "phylax_management_v1_credit_query",
@@ -393,7 +449,8 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
         challengeSecret: artifactCapabilitySecret,
         welcome: whatsappWelcome,
       });
-      registerTenantChannelTools(server, context, runtime, tenantSettings, notifyBatch);
+      registerTenantChannelTools(server, context, runtime, tenantSettings, notifyBatch, hostedLines);
+      if (hostedLines && context.tenant?.id) registerHostedLineTools(server, hostedLines, context.tenant.id);
       options.registerAdditionalTools?.(server, context);
     },
   });
@@ -449,6 +506,7 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
       c.header("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     }
   });
+  if (hostedLines) mountHostedLineRoutes(app, hostedLines, env);
   app.get("/api/health", (c) => {
     const now = Date.now();
     const whatsapp = runtime.whatsapp.status();
@@ -1356,9 +1414,12 @@ function registerTenantChannelTools(
   runtime: PhylaxPortedRuntime,
   settings: PhylaxTenantSettingsStore,
   notifyBatch?: PhylaxNotifyBatch,
+  hostedLines?: HostedLines | null,
 ): void {
   const tenantId = context.tenant?.id;
   if (!tenantId) throw new Error("Phylax channel tools require a tenant");
+  // EPIC-13 S2: a hosted line account has no "default number": its notify goes out from its own line.
+  const hostedTenant = hostedLines?.isHostedTenant(tenantId) ?? false;
   const delivery = runtime.delivery(tenantId);
   const send = async (channel: PhylaxPortedChannel, recipient: string, text: string, image?: PhylaxNotifyImage, from?: string) => {
     if (!settings.ownsRecipient(tenantId, channel, recipient)) {
@@ -1380,7 +1441,7 @@ function registerTenantChannelTools(
             number: runtime.whatsapp.sharedNumber(),
             isDefault: true,
           };
-          return [defaultNumber, ...sessions.list(tenantId).map((view) => ({
+          return [...(hostedTenant ? [] : [defaultNumber]), ...sessions.list(tenantId).map((view) => ({
             sessionId: view.sessionId,
             label: view.label,
             state: view.state,
@@ -1412,8 +1473,12 @@ function registerTenantChannelTools(
   const tenantDelivery: PhylaxTenantDelivery = {
     send,
     ...(whatsappNumbers ? { whatsappNumbers } : {}),
-    async notify(text, image, from) {
+    async notify(text, image, requestedFrom) {
       const tenant = settings.get(tenantId);
+      const from = requestedFrom ?? (hostedTenant ? hostedLines?.defaultFrom(tenantId) ?? undefined : undefined);
+      if (hostedTenant && !from) {
+        throw new PhylaxChannelError("delivery_error", "This line is not connected yet: scan its QR code on the sign-up page first.");
+      }
       if (from) {
         // EPIC-20 A9: a notify from one of the account's extra numbers goes to its verified WhatsApp only.
         if (!tenant.verified || !tenant.phoneNumber) {
@@ -1423,7 +1488,7 @@ function registerTenantChannelTools(
       }
       return notifyTenantNow(runtime, settings, tenantId, text, image);
     },
-    ...(notifyBatch
+    ...(notifyBatch && !hostedTenant
       ? {
           async queue(text: string) {
             const tenant = settings.get(tenantId);

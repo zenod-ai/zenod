@@ -36,3 +36,21 @@ agent_team --notify {from}--> Phylax session wa_<id> --> Jordi's WhatsApp
 ## Not proven until a real SIM is paired
 
 Tests use fake WhatsApp sockets. They prove the QR comes back for a new session, its state is stored apart, a scan makes it a connected number, inbound on it carries `to_number`, and the send goes out on the socket that `from` picks. Only a real paired phone proves that WhatsApp accepts the second linked session, that the post-scan restart reconnects, and that messages are delivered from that number.
+
+## Hosted lines for agent builders (EPIC-13 S2)
+
+A hosted line is an extra number sold to one agent builder: `GET /lines` on a **standalone** Phylax instance with `PHYLAX_HOSTED_LINES=1` (refused on the Zenod instance, so Zenod's own number is never involved).
+
+```
+sign up --> pay 15 USD a month (Stripe TEST checkout) --> add a line: QR --> spare phone scans --> key (MCP URL)
+builder's own WhatsApp --sends ZEN-code to the line--> owner linked
+agent --notify--> line --> builder's WhatsApp ; builder replies on the line --> line_replies / wait_for_reply (+ webhook)
+```
+
+- One account (tenant) per builder; its `notify` goes out from its first connected line, `whatsapp_numbers` lists only its lines.
+- Paying (or a TEST builder on a server with no Stripe key, `HOSTED_LINES_TEST_WITHOUT_STRIPE=1`) opens a 31-day allowance of 20,000 units (1 a message, 1 a second of voice) in the usage ledger.
+- Stripe: `HOSTED_LINES_STRIPE_KEY` must be a TEST key (`sk_test_`/`rk_test_`); a live checkout is refused.
+- Replies: the owner's texts and voice notes (written out by the central service) are kept for `line_replies` and `wait_for_reply`; `POST /lines/api/webhook {url}` adds an https push. Anyone else on the line is kept unread and unanswered (`denied_extra_number`).
+- More lines: `PHYLAX_WHATSAPP_MAX_EXTRA_NUMBERS` raises the per-account cap (default 4); lines across accounts are not capped.
+- TEST phones (`PHYLAX_HOSTED_LINES_TEST_PHONES=1`): a TEST builder's lines run on simulated phones with fictional 555-01xx numbers (`/lines/api/test/scan`, `/lines/api/test/send`), never a real person or number.
+- Public URL for Stripe's return and the MCP address: `HOSTED_LINES_PUBLIC_URL`.

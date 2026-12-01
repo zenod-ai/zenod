@@ -769,6 +769,15 @@ export class WhatsAppGateway {
        * paired that number. Anything else is recorded and dropped without a reply. Absent: every sender is refused.
        */
       extraNumberSenderAllowed?: (event: WhatsAppInboundEvent, sessionTenantId: string) => Promise<boolean>;
+      /**
+       * EPIC-13 S2: a hosted line (an extra number sold to an agent builder) handles its own inbound: the builder's
+       * link code, their replies for their agent, everyone else refused. Returns false for any other number.
+       */
+      hostedLineInbound?: (event: WhatsAppInboundEvent, helpers: {
+        markRead(): Promise<void>;
+        markStatus(status: string): void;
+        downloadAudio(): Promise<Buffer | null>;
+      }) => Promise<boolean>;
       portedInboundHandler?: WhatsAppPortedInboundHandler;
       lifecycle?: {
         startupTimeoutMs?: number;
@@ -1936,6 +1945,22 @@ export class WhatsAppGateway {
     if (event.isGroup && !settings.groupsEnabled) {
       this.options.store.markMessageStatus(event.messageId, "skipped_group");
       return;
+    }
+
+    if (event.sessionId && this.options.hostedLineInbound) {
+      const handled = await this.options.hostedLineInbound(event, {
+        markRead: () => this.markRead(event),
+        markStatus: (status) => this.options.store.markMessageStatus(event.messageId, status),
+        downloadAudio: async () => {
+          if ((event.mediaType !== "audio" && event.mediaType !== "ptt") || !event.mediaRaw) return null;
+          return streamToBuffer(await downloadContentFromMessage(event.mediaRaw as never, "audio"));
+        },
+      }).catch((error: unknown) => {
+        console.error(`[whatsapp] hosted line inbound failed: ${error instanceof Error ? error.message : String(error)}`);
+        this.options.store.markMessageStatus(event.messageId, "failed");
+        return true;
+      });
+      if (handled) return;
     }
 
     let allowed = this.senderIsAllowed(event.senderId, settings);
