@@ -32,7 +32,7 @@ Status: active
 Last attempted: 2026-12-01T19:10Z S2 ticket worker (run_449b8e16): the hosted line is built (PR #1784, main e1a545e0) and live for TEST builders on a tailnet test server; a TEST builder signed up, paired a TEST line, linked their TEST phone and their agent got the reply
 Result: S2 in review: sign-up, QR pairing, key, one account per builder, agent sends from the line, replies back to the agent (MCP line_replies and wait_for_reply, webhook); card payment built for Stripe test mode but off on the test server (no Zenod Stripe test key there)
 Evidence: [Jordi's 7 Nov note](https://github.com/AlfaBlok/obsidian-brain/blob/main/Log/2026-11-07.md#%5Ee-5fc46c); [agent_team E73-S2 map](https://github.com/AlfaBlok/agent_team/blob/main/docs/status/e73-s2-tickets.md) item 32
-Waiting on: Jordi: his look at S2 (card E13-S2); a Stripe test key for the line server (money class, an ask) before builders pay
+Waiting on: nobody blocks: S2 sits in review for his look; the Stripe test key for the line server is a proposed ask the Delivery Manager raises (S2 run report)
 Approved work: S2 (Jordi's Try it, 1 Dec)
 Next action: S3 closed test: a public address, the Stripe test key and the invite list, each as its own ask
 Source revision: see git log
