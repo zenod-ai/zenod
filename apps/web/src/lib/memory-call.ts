@@ -100,7 +100,7 @@ export type CallView = {
 
 export const OPENAI_CALLS_URL = "https://api.openai.com/v1/realtime/calls"
 export const BEAT_MS = 20_000
-export const NOT_SWITCHED_ON = "Calls are not switched on yet."
+export const NOT_SWITCHED_ON = "Calls are switched off for now. Send a voice note or type your question instead."
 export const QUIET_WARN_LINE = "Still there? I'll hang up in a few seconds."
 const QUIET_WARN_BEFORE_S = 10
 

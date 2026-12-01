@@ -16,7 +16,7 @@ import { openZenodSqlite } from "./sqlite.js";
  * Copied and cut down from Epic Team's desk call (agent_team console/server/src/voice/voice.ts and
  * prices.ts, E42-S5) per the approved plan (E14-P1): no run-time calls across the seam (root L-7).
  * Zenod has its own key, OPENAI_REALTIME_KEY (secret zenod-mt/OPENAI_REALTIME_KEY); while it is
- * absent the button says calls are not switched on yet. The WhatsApp and Telegram paths are untouched
+ * absent, or ZENOD_CALLS is not "on" (M45: off since the key ran dry), the button says calls are switched off. The WhatsApp and Telegram paths are untouched
  * (root L-6). Types only from "zenod": this file is bundled into Phylax.
  */
 
@@ -134,7 +134,7 @@ export class CallError extends Error {
   }
 }
 
-export const NOT_SWITCHED_ON = "Calls are not switched on yet.";
+export const NOT_SWITCHED_ON = "Calls are switched off for now. Send a voice note or type your question instead.";
 
 /** The voice's instructions: a librarian on the phone, short and warm, who never makes things up. */
 export const CALL_INSTRUCTIONS = [
@@ -200,8 +200,16 @@ export function sessionConfig(model = CALL_MODEL) {
 export type MintedKey = { value: string; expires_at: number; session?: { id?: string } };
 export type Minter = (body: ReturnType<typeof sessionConfig>) => Promise<MintedKey>;
 
-/** The key from the environment, or undefined: absent means calls are not switched on. */
+/**
+ * M45 (2026-12-01): the shared OpenAI key behind OPENAI_REALTIME_KEY answers 429 credit_balance_exhausted
+ * since 22 Nov and will not be topped up (Jordi, agent_team E42-A22). Calls stay off, and never reach
+ * OpenAI, until someone sets CALLS_SWITCH_ENV=on beside a key with credit; the button says so in plain words.
+ */
+export const CALLS_SWITCH_ENV = "ZENOD_CALLS";
+
+/** The key from the environment, or undefined: absent, or calls not switched on, means the button is off. */
 export function callKey(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  if (env[CALLS_SWITCH_ENV]?.trim() !== "on") return undefined;
   return env[CALL_KEY_ENV]?.trim() || undefined;
 }
 

@@ -17,7 +17,7 @@ import { stubCallMedia } from "@/lib/memory-call-stub"
 
 // EPIC-14 S8: the chat's call button and call screen, the "library hotline". The button sits in the
 // compose bar beside the voice note microphone; while Zenod has no key of its own for calls it says
-// "Calls are not switched on yet." The call screen shows who said what, the length and Hang up; after
+// "Calls are switched off for now." (M45: also while the shared key has no credit) The call screen shows who said what, the length and Hang up; after
 // the call, Keep files the transcript as a memory (nothing is kept otherwise).
 
 function PhoneIcon() {

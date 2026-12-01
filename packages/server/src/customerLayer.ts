@@ -2127,7 +2127,7 @@ export function createCustomerLayer(host: CustomerLayerHost, options: CustomerLa
   // EPIC-14 S8: the call button, a library hotline over OpenAI Realtime that asks the answer engine
   // and passes spoken jobs to the memory desk, for the signed-in customer's own tenant only
   // (memoryCallRoutes.ts). Zenod's own key (OPENAI_REALTIME_KEY) is read per request; while it is
-  // absent the button says calls are not switched on yet.
+  // absent, or ZENOD_CALLS is not "on" (M45), the button says calls are switched off for now.
   registerMemoryCallRoutes(app, async (c) => {
     const session = readCustomerSession(c, env);
     if (!session) return { response: c.json({ error: "unauthorized" }, 401) };
