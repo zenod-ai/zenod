@@ -4,11 +4,11 @@
   "cardSha": "bf3e62cc827f1750",
   "inputs": {
     "card": "bf3e62cc827f1750",
-    "page": "5d5bf034ae131f75",
+    "page": "d2ccaf67f15589ed",
     "rules": "c1a7854c21d10fb4",
     "words": "b0d10be2a999b461"
   },
-  "checkedAt": "2026-12-01T19:54:34Z",
+  "checkedAt": "2026-12-01T19:55:04Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,37 +16,30 @@
       "said": "Try it, Zenod tests it with 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "met",
-      "how": "The evidence page shows one TEST builder's run and says the closed test of 10 builders is still to come."
+      "how": "Evidence page shows one TEST builder's run end to end and states the closed test of 10 builders is still to come."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "at 390 px: The page scrolls sideways by 18 px at phone width, so content runs past the screen edge. (rule 4)",
       "http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
     ],
-    "breaches": [
-      {
-        "rule": 4,
-        "width": 390,
-        "what": "The page scrolls sideways by 18 px at phone width, so content runs past the screen edge."
-      }
-    ],
-    "summary": "At 1280 px the page reads cleanly with the punchline first, a step table and the agent's notify, and a Send reply box. At 390 px the layout fits but sideways overflow of 18 px is a real fault."
+    "breaches": [],
+    "summary": "Laptop view is clean with the punchline first and the TEST run laid out clearly; phone view is readable but the page overflows sideways by 18 px and the step table is cramped."
   },
   "pass": false,
   "held": [
-    "failed the visual check: at 390 px: The page scrolls sideways by 18 px at phone width, so content runs past the screen edge. (rule 4); http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
+    "failed the visual check: http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
   ],
   "reader": {
-    "asked": "Decide whether this is the line he wants builders to try, with the team recommending yes.",
+    "asked": "Decide whether this is the WhatsApp line you want builders to try, with the team recommending yes.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "5d5bf034ae131f75",
-    "walkedAt": "2026-12-01T19:54:34Z",
+    "page": "d2ccaf67f15589ed",
+    "walkedAt": "2026-12-01T19:55:04Z",
     "steps": [
       {
         "n": 1,
