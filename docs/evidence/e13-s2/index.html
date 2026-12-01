@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A WhatsApp line for your agent: the TEST run</title><link rel="stylesheet" href="/_shell/shell.css"></head>
+<body data-page-shell>
+<main class="ps-page">
+<header class="ps-head"><p class="ps-kicker">S2 · 2026-12-01</p><h1>A WhatsApp line for your agent: the TEST run</h1></header>
+<p class="ps-punch">A TEST builder signed up, linked a TEST line, and their agent got the reply back on WhatsApp.</p>
+<figure class="ps-diagram"><ol class="ps-boxes" data-shape="line"><li><b>Sign up</b></li><li><b>Scan a QR</b></li><li><b>Get a key</b></li><li><b>Agent writes</b></li><li><b>Builder replies</b></li></ol></figure>
+<div class="ps-body">
+<section id="proof">
+<h2>The live test, step by step</h2>
+<table>
+<tr><th>Step</th><th>What happened on the server</th><th></th></tr>
+<tr><td>Sign up</td><td>A TEST builder signed up on the page and got their own account and key</td><td>✓</td></tr>
+<tr><td>Pay 15 dollars a month</td><td>Built and tested with Stripe in test mode, but this server has no Stripe test key yet, so the TEST builder went on without paying</td><td>✗</td></tr>
+<tr><td>Scan a QR with a spare phone</td><td>The page showed a QR code; the TEST spare phone scanned it and the line connected as +1 202 555 0142, a fictional number</td><td>✓</td></tr>
+<tr><td>Link your own WhatsApp</td><td>The TEST builder's own phone, +1 312 555 0100, sent the one-time code to the line and was linked</td><td>✓</td></tr>
+<tr id="reply"><td>The agent writes, the builder answers</td><td>The agent's message went out from the line to the TEST builder's phone; the answer came back to the agent 7 seconds later</td><td>✓</td></tr>
+<tr><td>One account each, more than 4 lines</td><td>Each builder is their own account; lines across accounts are not capped; one server ran 5 lines in the tests</td><td>✓</td></tr>
+<tr><td>A real spare phone</td><td>Not yet: only fictional TEST numbers were used, as the rule says</td><td>✗</td></tr>
+</table>
+</section>
+<section id="agent">
+<h2>What the agent saw</h2>
+<pre>notify  "Tests are green on the payments branch. Merge to main?"
+        sent from +12025550142 to +13125550100 at 19:00:48Z
+wait_for_reply
+        #1 19:00:55Z "Yes, merge it, and tell me when the deploy is live."</pre>
+</section>
+<section id="screens">
+<h2>The page</h2>
+<figure><img src="7-reply.png" alt="The page after the reply: line connected, owner linked, the reply the agent can read, and the TEST builder phone"><figcaption>After the reply: the line, the link, the reply the agent read, the TEST builder's phone.</figcaption></figure>
+<figure><img src="1-signup.png" alt="Sign-up step"><figcaption>Step 1: sign up.</figcaption></figure>
+<figure><img src="4-connected-code.png" alt="Line connected and the link code"><figcaption>Step 2 done: the line is connected and shows the code to send from your own phone.</figcaption></figure>
+<figure><img src="8-phone-width.png" alt="The page at phone width" style="max-width:390px"><figcaption>At phone width.</figcaption></figure>
+</section>
+<section id="next">
+<h2>What is left</h2>
+<p>Real card payments need a Stripe test key on this server: that is the one decision for Jordi. A real spare phone and a public address come with the closed test of 10 builders.</p>
+<p>Server: <a href="http://vps3.taild81fbb.ts.net:18965/lines">vps3.taild81fbb.ts.net:18965/lines</a>, Phylax main e1a545e0, tailnet only, TEST builders only. Code: zenod PR 1784.</p>
+</section>
+
+</div>
+<p class="ps-foot">S2 keeps this page · one shared page shell (E75-S5)</p>
+</main>
+</body></html>

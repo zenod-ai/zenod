@@ -2,7 +2,7 @@
   "_about": "Zenod's feature list (same shape as agent_team docs/features/epicteam.json and epicsocial.json; started by EPIC-14 S8's worker 2026-11-08). Each line is true today and names the rows that built it. Habit: when Jordi closes a row done (approved) for something new a Zenod user can see, add it here in the same change or the next wake. `title` and `text` are public words: no row codes, no file paths. A line drafted for a row still in review has \"draft\": true until he closes it.",
   "service": "Zenod",
   "title": "What Zenod does for you",
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "groups": [
     {
       "id": "talk-to-your-memory",
@@ -403,6 +403,23 @@
             "E25-S5"
           ],
           "since": "2026-11-25",
+          "draft": true
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-line-for-agents",
+      "title": "A WhatsApp line for your agent",
+      "intro": "For people who build agents.",
+      "features": [
+        {
+          "id": "hosted-whatsapp-line",
+          "title": "Your agent on WhatsApp, on its own number",
+          "text": "Sign up, scan a QR code with a spare phone and get a key. Your agent messages you on WhatsApp from that number, and your replies, voice notes too, go back to it as text.",
+          "rows": [
+            "S2"
+          ],
+          "since": "2026-12-01",
           "draft": true
         }
       ]
