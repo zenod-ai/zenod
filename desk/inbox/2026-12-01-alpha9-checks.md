@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Urgent: 4 of your checks need you today (one note a day, updated in place)
+about: Urgent: 3 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -11,4 +11,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-proof-backup-restore-expires-in-days-02t08`: alert since 2026-11-25 08:21 UTC: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08:06:42Z); checkout closes when it lapses. Renewal: automatic: zenod-readiness-keeper drill. (since 00:19Z)
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 00:19Z)
 - ✗ `alert:zenod-watchdog/whatsapp-relay-phylax`: alert since 2026-12-01 00:51 UTC: zenod watchdog: WhatsApp relay Phylax: zenod watchdog: WhatsApp relay Phylax is red: https://phylax.zenod.dev/api/health answered 503 (expected 200) (still red, since 2026-12-01 00:18 UTC) (since 00:51Z)
-- ✗ `zenod-smoke:cloud.promote-lag`: Zenod smoke Production follows staging on the hourly promote failed 2 times in a row since 2026-12-01 01:27 UTC: production 2f0401c, staging 0c3bb1a; promote tick silent for 120 min (timer zenod-promote-tick) Fix: zenod EPIC-6 smoke battery (health.zenod.dev) (since 01:41Z)
+- ✓ ~~`zenod-smoke:cloud.promote-lag`: Zenod smoke Production follows staging on the hourly promote failed 2 times in a row since 2026-12-01 01:27 UTC: production 2f0401c, staging 0c3bb1a; promote tick silent for 120 min (timer zenod-promote-tick) Fix: zenod EPIC-6 smoke battery (health.zenod.dev)~~ (cleared 01:56Z)
