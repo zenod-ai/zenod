@@ -5,7 +5,6 @@ import {
   BufferJSON,
   DisconnectReason,
   downloadContentFromMessage,
-  fetchLatestBaileysVersion,
   generateMessageIDV2,
   makeWASocket,
   useMultiFileAuthState,
@@ -14,6 +13,7 @@ import {
   type WASocket,
 } from "@whiskeysockets/baileys";
 import { pino } from "pino";
+import { resolveWhatsAppWebVersion } from "./whatsappVersion.js";
 import type { BrainEngine, StoreResult } from "zenod";
 import type { Settings } from "./settings.js";
 import { transcribeChannelAudio } from "./channelAudio.js";
@@ -659,7 +659,9 @@ export async function defaultSocketFactory(sessionDir: string): Promise<SocketLi
     console.warn("[whatsapp] restored interrupted credential write from protected backup");
   }
   const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
-  const { version } = await fetchLatestBaileysVersion();
+  // EPIC-20 A11: WhatsApp refuses a stale web version with 405; ask WhatsApp Web first.
+  const { version, source } = await resolveWhatsAppWebVersion();
+  console.log(`[whatsapp] web version ${version.join(".")} (${source})`);
   const socket = makeWASocket({
     ...whatsappNativeTransportConfig(),
     version,
@@ -1372,6 +1374,12 @@ export class WhatsAppGateway {
     }
     this.state = "disconnected";
     this.lastError = statusCode ? `WhatsApp disconnected (${statusCode})` : "WhatsApp disconnected";
+    if (statusCode === 405) {
+      // EPIC-20 A11: 405 = WhatsApp refused the announced web version (client too old).
+      // The stored session is kept; the next socket resolves the version afresh.
+      this.lastError = "WhatsApp disconnected (405): client version refused, retrying with the live WhatsApp Web version";
+      console.warn("[ops-alert] whatsapp 405 client version refused; re-resolving the WhatsApp Web version on reconnect");
+    }
     this.transition("retry_wait");
     await this.retireSocketCredentials(socket);
     this.scheduleReconnect(this.lastError, this.options.lifecycle?.reconnectDelayMs ?? 2_000);
