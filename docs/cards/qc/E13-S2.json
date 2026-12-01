@@ -4,11 +4,11 @@
   "cardSha": "bf3e62cc827f1750",
   "inputs": {
     "card": "bf3e62cc827f1750",
-    "page": "d2ccaf67f15589ed",
+    "page": "be3cba3453499af2",
     "rules": "c1a7854c21d10fb4",
     "words": "b0d10be2a999b461"
   },
-  "checkedAt": "2026-12-01T19:55:04Z",
+  "checkedAt": "2026-12-01T19:56:06Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,30 +16,26 @@
       "said": "Try it, Zenod tests it with 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "met",
-      "how": "Evidence page shows one TEST builder's run end to end and states the closed test of 10 builders is still to come."
+      "how": "Evidence page shows one TEST builder's run end to end, with closed test of 10 builders still to come."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
-    ],
+    "pass": true,
+    "problems": [],
     "breaches": [],
-    "summary": "Laptop view is clean with the punchline first and the TEST run laid out clearly; phone view is readable but the page overflows sideways by 18 px and the step table is cramped."
+    "summary": "Phone and laptop screens open with the punchline box, show the live test table, the agent's received message, the page itself and the closing notes; no true breach visible."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Decide whether this is the WhatsApp line you want builders to try, with the team recommending yes.",
+    "asked": "Decide whether this is the line he wants builders to try, with the team recommending yes.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "d2ccaf67f15589ed",
-    "walkedAt": "2026-12-01T19:55:04Z",
+    "page": "be3cba3453499af2",
+    "walkedAt": "2026-12-01T19:56:06Z",
     "steps": [
       {
         "n": 1,
