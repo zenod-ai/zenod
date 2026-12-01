@@ -4,11 +4,11 @@
   "cardSha": "bf3e62cc827f1750",
   "inputs": {
     "card": "bf3e62cc827f1750",
-    "page": "e13fa9b43d76ba09",
+    "page": "5d5bf034ae131f75",
     "rules": "c1a7854c21d10fb4",
     "words": "b0d10be2a999b461"
   },
-  "checkedAt": "2026-12-01T19:53:33Z",
+  "checkedAt": "2026-12-01T19:54:34Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,37 +16,37 @@
       "said": "Try it, Zenod tests it with 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "met",
-      "how": "The evidence page shows one TEST builder's run. Its 'What is left' section says the closed test of 10 builders is still to come. (shown on the evidence page: the card's three short lines need not hold it)"
+      "how": "The evidence page shows one TEST builder's run and says the closed test of 10 builders is still to come."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "at 390 px: The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen. (rule 4)",
-      "http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 58 px on a phone"
+      "at 390 px: The page scrolls sideways by 18 px at phone width, so content runs past the screen edge. (rule 4)",
+      "http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
     ],
     "breaches": [
       {
         "rule": 4,
         "width": 390,
-        "what": "The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen."
+        "what": "The page scrolls sideways by 18 px at phone width, so content runs past the screen edge."
       }
     ],
-    "summary": "The first screen opens with the punchline box and a step table; at 390 px the whole page overflows sideways by 58 px, while at 1280 px it fits."
+    "summary": "At 1280 px the page reads cleanly with the punchline first, a step table and the agent's notify, and a Send reply box. At 390 px the layout fits but sideways overflow of 18 px is a real fault."
   },
   "pass": false,
   "held": [
-    "failed the visual check: at 390 px: The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen. (rule 4); http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 58 px on a phone"
+    "failed the visual check: at 390 px: The page scrolls sideways by 18 px at phone width, so content runs past the screen edge. (rule 4); http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 18 px on a phone"
   ],
   "reader": {
-    "asked": "Decide whether this WhatsApp line is the one you want builders to try, with a yes or no.",
+    "asked": "Decide whether this is the line he wants builders to try, with the team recommending yes.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "e13fa9b43d76ba09",
-    "walkedAt": "2026-12-01T19:53:33Z",
+    "page": "5d5bf034ae131f75",
+    "walkedAt": "2026-12-01T19:54:34Z",
     "steps": [
       {
         "n": 1,
