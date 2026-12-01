@@ -354,6 +354,8 @@ export class PhylaxPortedRuntime {
       whatsappSocketFactory?: SocketFactory;
       /** EPIC-20 A9: socket factory for extra numbers' sessions (tests); defaults to the default number's factory. */
       whatsappSessionSocketFactory?: SocketFactory;
+      /** EPIC-13 S2: hosted lines handle inbound on their own numbers (see WhatsAppGateway's hostedLineInbound). */
+      hostedLineInbound?: ConstructorParameters<typeof WhatsAppGateway>[0]["hostedLineInbound"];
       telegramFetch?: typeof fetch;
       verifyInbound?: (input: {
         channel: "whatsapp" | "telegram";
@@ -720,6 +722,7 @@ export class PhylaxPortedRuntime {
         };
       },
       ...(adapters.whatsappSocketFactory ? { socketFactory: adapters.whatsappSocketFactory } : {}),
+      ...(adapters.hostedLineInbound ? { hostedLineInbound: adapters.hostedLineInbound } : {}),
       extraNumberSenderAllowed: async (event, sessionTenantId) =>
         (await this.organ.tenantIdFor("whatsapp", event.senderId, event.chatId)) === sessionTenantId,
       // EPIC-20 A9: more numbers on one account (agent_team E60-S18); off with PHYLAX_WHATSAPP_EXTRA_NUMBERS=0.
@@ -729,6 +732,10 @@ export class PhylaxPortedRuntime {
             sessions: new WhatsAppSessionPool({
               root: whatsappPaths.root,
               socketFactory: adapters.whatsappSessionSocketFactory ?? adapters.whatsappSocketFactory ?? defaultSocketFactory,
+              // EPIC-13 S2: a hosted-lines server may let one account hold more lines; default stays 4.
+              ...(Number(process.env.PHYLAX_WHATSAPP_MAX_EXTRA_NUMBERS) > 0
+                ? { maxPerTenant: Math.min(50, Math.floor(Number(process.env.PHYLAX_WHATSAPP_MAX_EXTRA_NUMBERS))) }
+                : {}),
             }),
           }),
     });
