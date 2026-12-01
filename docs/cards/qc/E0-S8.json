@@ -1,14 +1,14 @@
 {
   "row": "E0-S8",
   "card": "docs/cards/E0-S8.md",
-  "cardSha": "b86bca570856f291",
+  "cardSha": "e7290c6431414c0c",
   "inputs": {
-    "card": "b86bca570856f291",
+    "card": "e7290c6431414c0c",
     "page": "43ce4851fa3c4427",
     "rules": "c1a7854c21d10fb4",
     "words": "b7a7e101938783fe"
   },
-  "checkedAt": "2026-12-01T18:53:10Z",
+  "checkedAt": "2026-12-01T18:53:37Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,26 +16,26 @@
       "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into company knowledge. A one-page sketch: who buys, what they get, what it takes. Core: reuses wheel",
       "where": "the row's ask (no quote of his found)",
       "status": "met",
-      "how": "Evidence page shows the one-page sketch: who buys, what they get, what it takes, price check, open questions, with the board's voice-note memory and the 1,000 dollars once."
+      "how": "Evidence page shows a one-page sketch with who buys, what they get, what it takes, price check and open questions."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Evidence page is readable at 390 and 1280 with no sideways overflow; it has a shape-led diagram, tables and a clear recommendation, with the card providing buttons."
+    "summary": "Desktop and phone pages both load with a punchline, a boxed diagram of the idea and the tables; phone table columns are tight but readable."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "Decide whether to explore further (mock-up of the chair's view and board offer, no build) by pressing Yes, or park the board idea with No.",
+    "asked": "Decide whether to explore Zenod as a board's shared voice-note memory further, with a mock-up and no build: Yes or No.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
     "page": "43ce4851fa3c4427",
-    "walkedAt": "2026-12-01T18:53:10Z",
+    "walkedAt": "2026-12-01T18:53:37Z",
     "steps": [
       {
         "n": 1,
