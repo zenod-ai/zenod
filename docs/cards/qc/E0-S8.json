@@ -1,0 +1,72 @@
+{
+  "row": "E0-S8",
+  "card": "docs/cards/E0-S8.md",
+  "cardSha": "b86bca570856f291",
+  "inputs": {
+    "card": "b86bca570856f291",
+    "page": "43ce4851fa3c4427",
+    "rules": "c1a7854c21d10fb4",
+    "words": "b7a7e101938783fe"
+  },
+  "checkedAt": "2026-12-01T18:53:10Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into company knowledge. A one-page sketch: who buys, what they get, what it takes. Core: reuses wheel",
+      "where": "the row's ask (no quote of his found)",
+      "status": "met",
+      "how": "Evidence page shows the one-page sketch: who buys, what they get, what it takes, price check, open questions, with the board's voice-note memory and the 1,000 dollars once."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Evidence page is readable at 390 and 1280 with no sideways overflow; it has a shape-led diagram, tables and a clear recommendation, with the card providing buttons."
+  },
+  "pass": true,
+  "held": [],
+  "reader": {
+    "asked": "Decide whether to explore further (mock-up of the chair's view and board offer, no build) by pressing Yes, or park the board idea with No.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "43ce4851fa3c4427",
+    "walkedAt": "2026-12-01T18:53:10Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9016/#takes",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9016/#takes",
+      "file": "E0-S8-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9016/#takes",
+      "file": "E0-S8-1280.webp"
+    }
+  ]
+}
