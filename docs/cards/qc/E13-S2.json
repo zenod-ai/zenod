@@ -1,0 +1,89 @@
+{
+  "row": "E13-S2",
+  "card": "docs/cards/E13-S2.md",
+  "cardSha": "bf3e62cc827f1750",
+  "inputs": {
+    "card": "bf3e62cc827f1750",
+    "page": "e13fa9b43d76ba09",
+    "rules": "c1a7854c21d10fb4",
+    "words": "b0d10be2a999b461"
+  },
+  "checkedAt": "2026-12-01T19:53:33Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "Try it, Zenod tests it with 10 builders",
+      "where": "WhatsApp line card](http://vps3.taild8",
+      "status": "met",
+      "how": "The evidence page shows one TEST builder's run. Its 'What is left' section says the closed test of 10 builders is still to come. (shown on the evidence page: the card's three short lines need not hold it)"
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "at 390 px: The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen. (rule 4)",
+      "http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 58 px on a phone"
+    ],
+    "breaches": [
+      {
+        "rule": 4,
+        "width": 390,
+        "what": "The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen."
+      }
+    ],
+    "summary": "The first screen opens with the punchline box and a step table; at 390 px the whole page overflows sideways by 58 px, while at 1280 px it fits."
+  },
+  "pass": false,
+  "held": [
+    "failed the visual check: at 390 px: The page scrolls sideways by 58 px at phone width, so content runs past the right edge of the screen. (rule 4); http://vps3.taild81fbb.ts.net:9835/#reply scrolls sideways by 58 px on a phone"
+  ],
+  "reader": {
+    "asked": "Decide whether this WhatsApp line is the one you want builders to try, with a yes or no.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "e13fa9b43d76ba09",
+    "walkedAt": "2026-12-01T19:53:33Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9835/#reply",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Menu › Tools › Pages › docs/zenod-as-a-whatsapp-gateway-we'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod/docs/zenod-as-a-whatsapp-gateway-we-can-sell.md",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
+        "what": "open the link 'vps3.taild81fbb.ts.net:18965/lines'",
+        "url": "http://vps3.taild81fbb.ts.net:18965/lines",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9835/#reply",
+      "file": "E13-S2-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9835/#reply",
+      "file": "E13-S2-1280.webp"
+    }
+  ]
+}
