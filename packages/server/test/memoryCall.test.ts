@@ -91,7 +91,17 @@ describe("the call button without Zenod's own key", () => {
     expect(CALL_KEY_ENV).toBe("OPENAI_REALTIME_KEY");
     expect(callKey({ OPENAI_API_KEY: "sk-other-app" } as NodeJS.ProcessEnv)).toBeUndefined();
     expect(callKey({ OPENAI_REALTIME_KEY: "  " } as NodeJS.ProcessEnv)).toBeUndefined();
-    expect(callKey({ OPENAI_REALTIME_KEY: "sk-zenod" } as NodeJS.ProcessEnv)).toBe("sk-zenod");
+    expect(callKey({ OPENAI_REALTIME_KEY: "sk-zenod", ZENOD_CALLS: "on" } as NodeJS.ProcessEnv)).toBe("sk-zenod");
+  });
+
+  it("M45: stays off with the dead shared key unless ZENOD_CALLS=on, so no call reaches OpenAI", async () => {
+    expect(callKey({ OPENAI_REALTIME_KEY: "sk-zenod" } as NodeJS.ProcessEnv)).toBeUndefined();
+    expect(callKey({ OPENAI_REALTIME_KEY: "sk-zenod", ZENOD_CALLS: "1" } as NodeJS.ProcessEnv)).toBeUndefined();
+    let minted = 0;
+    const call = createMemoryCall({ store, tenant: tenant(), key: callKey({ OPENAI_REALTIME_KEY: "sk-zenod" } as NodeJS.ProcessEnv), mint: async () => { minted += 1; throw new Error("must not mint"); } });
+    expect(call.state()).toMatchObject({ available: false, code: "not_switched_on", message: NOT_SWITCHED_ON });
+    await expect(call.start()).rejects.toMatchObject({ status: 503, code: "not_switched_on" });
+    expect(minted).toBe(0);
   });
 });
 

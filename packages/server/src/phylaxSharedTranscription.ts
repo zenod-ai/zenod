@@ -6,7 +6,11 @@ import { dirname, join } from "node:path";
  * the team's shared OpenAI key (PHYLAX_SHARED_OPENAI_API_KEY, copied under E14-G1) and stops at a
  * hard monthly cap. The meter counts the estimated cost of every billed OpenAI attempt; once the
  * month's spend reaches the cap, notes go back to the tenant's own configuration (local whisper.cpp
- * in practice) until the UTC month turns. Unset key or PHYLAX_SHARED_STT=0 switches it off.
+ * in practice) until the UTC month turns.
+ *
+ * M45 (2026-12-01): that key answers 429 credit_balance_exhausted since 22 Nov and will not be topped up
+ * (Jordi, agent_team E42-A22), so the route is off unless PHYLAX_SHARED_STT=on. Notes go to ElevenLabs
+ * Scribe first (ELEVENLABS_API_KEY, every tenant) and fall back to local whisper.cpp, never to OpenAI.
  */
 export const PHYLAX_SHARED_STT_DEFAULT_MODEL = "gpt-4o-mini-transcribe";
 export const PHYLAX_SHARED_STT_DEFAULT_CAP_USD = 10;
@@ -38,7 +42,7 @@ export class PhylaxSharedTranscriptionBudget {
 
   constructor(dataDir: string, env: NodeJS.ProcessEnv, now: () => Date = () => new Date()) {
     const key = env.PHYLAX_SHARED_OPENAI_API_KEY?.trim();
-    this.key = key && env.PHYLAX_SHARED_STT !== "0" ? key : null;
+    this.key = key && env.PHYLAX_SHARED_STT?.trim() === "on" ? key : null;
     this.model = env.PHYLAX_SHARED_STT_MODEL?.trim() || PHYLAX_SHARED_STT_DEFAULT_MODEL;
     const cap = Number(env.PHYLAX_SHARED_STT_MONTHLY_USD ?? PHYLAX_SHARED_STT_DEFAULT_CAP_USD);
     this.capUsd = Number.isFinite(cap) && cap >= 0 ? cap : PHYLAX_SHARED_STT_DEFAULT_CAP_USD;

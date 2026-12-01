@@ -17,6 +17,17 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
   afterEach(() => vi.unstubAllGlobals());
 
+  it("M45: is off with the dead shared key unless PHYLAX_SHARED_STT=on, so a local tenant's note never reaches OpenAI", () => {
+    const budget = new PhylaxSharedTranscriptionBudget(join(dir, "m45"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared" });
+    expect(budget.route()).toBeNull();
+    expect(budget.snapshot().enabled).toBe(false);
+    for (const provider of ["local", "openrouter"] as const) {
+      const options = phylaxTranscriptionOptions({ provider, model: null, key: provider === "local" ? null : "sk-or-tenant" }, {}, new AbortController().signal, budget.route());
+      expect(options).toMatchObject({ openaiApiKey: "", allowLocalFallback: true });
+      expect(options.longTranscriptionProvider).not.toBe("openai");
+    }
+  });
+
   it("is off without the key or with PHYLAX_SHARED_STT=0", () => {
     expect(new PhylaxSharedTranscriptionBudget(join(dir, "off"), {}).route()).toBeNull();
     expect(
@@ -26,7 +37,7 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
 
   it("counts cost, stops at the cap, survives a restart and reopens when the month turns", () => {
     let now = new Date("2026-11-19T02:00:00Z");
-    const env = { PHYLAX_SHARED_OPENAI_API_KEY: "sk-x", PHYLAX_SHARED_STT_MONTHLY_USD: "0.05" };
+    const env = { PHYLAX_SHARED_OPENAI_API_KEY: "sk-x", PHYLAX_SHARED_STT: "on", PHYLAX_SHARED_STT_MONTHLY_USD: "0.05" };
     const budget = new PhylaxSharedTranscriptionBudget(join(dir, "cap"), env, () => now);
     const route = budget.route();
     expect(route).toMatchObject({ key: "sk-x", model: "gpt-4o-mini-transcribe" });
@@ -46,7 +57,7 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
   });
 
   it("EPIC-20 A10: ElevenLabs calls are not counted against the shared OpenAI cap", () => {
-    const budget = new PhylaxSharedTranscriptionBudget(join(dir, "eleven"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared" });
+    const budget = new PhylaxSharedTranscriptionBudget(join(dir, "eleven"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared", PHYLAX_SHARED_STT: "on" });
     const options = phylaxTranscriptionOptions({ provider: "local", model: null, key: null }, {}, new AbortController().signal, budget.route());
     const row = { operation: "transcribe", model: "m", inputTokens: 0, outputTokens: 0, cachedInputTokens: 0, cacheCreationInputTokens: 0, status: "succeeded", estimatedCostUsd: 0.05 } as const;
     options.onUsage!({ ...row, provider: "elevenlabs" });
@@ -56,7 +67,7 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
   });
 
   it("routes local and platform-OpenRouter tenants to the shared key; own Groq/OpenAI keys stay", () => {
-    const budget = new PhylaxSharedTranscriptionBudget(join(dir, "route"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared" });
+    const budget = new PhylaxSharedTranscriptionBudget(join(dir, "route"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared", PHYLAX_SHARED_STT: "on" });
     const signal = new AbortController().signal;
     for (const provider of ["local", "openrouter"] as const) {
       const options = phylaxTranscriptionOptions({ provider, model: null, key: "sk-or-tenant" }, {}, signal, budget.route());
@@ -93,7 +104,7 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
         return new Response("hola mundo, esto es una nota de voz", { status: 200 });
       });
       vi.stubGlobal("fetch", fetchMock);
-      const budget = new PhylaxSharedTranscriptionBudget(join(dir, "live"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared" });
+      const budget = new PhylaxSharedTranscriptionBudget(join(dir, "live"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared", PHYLAX_SHARED_STT: "on" });
       const options = phylaxTranscriptionOptions(
         { provider: "openrouter", model: null, key: "sk-or-402" },
         {},
@@ -112,7 +123,7 @@ describe("EPIC-20 A4: Phylax shared OpenAI transcription with a monthly stop", (
     it("falls back to local whisper.cpp when OpenAI errors", async () => {
       vi.stubGlobal("fetch", vi.fn(async () => new Response('{"error":{"message":"boom"}}', { status: 500 })));
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-      const budget = new PhylaxSharedTranscriptionBudget(join(dir, "fallback"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared" });
+      const budget = new PhylaxSharedTranscriptionBudget(join(dir, "fallback"), { PHYLAX_SHARED_OPENAI_API_KEY: "sk-shared", PHYLAX_SHARED_STT: "on" });
       const result = await transcribeAudio(tone(3), "voice.ogg", phylaxTranscriptionOptions(
         { provider: "local", model: null, key: null },
         { PHYLAX_LOCAL_WHISPER_MODEL: "base" },
