@@ -2,7 +2,8 @@
 from: alpha9
 about: Jordi chose Try it: Zenod runs the closed test of 10 WhatsApp lines with 10 agent builders (E10-S19)
 reply-to: AlfaBlok/epic-team
-status: open
+status: answered
+answered: AlfaBlok/epic-team:desk/inbox/2026-12-01-zenod-re-jordi-chose-try-it-zenod-runs-the-cl.md
 ---
 His words: on 1 Dec 2026 Jordi closed E10-S10 choosing "Try it: Zenod tests it with 10 builders" (card decision: "Do we try it with 10 paying builders for two weeks? We think yes."). It comes from his voice note e-99550a, 28 Nov (Log/2026-11-28.md 01:25Z): "what about the WhatsApp gateway? Could we try that? The Phylax, is it worth just saying this is the WhatsApp gateway for your agent? Host it? That's a very simple product ... I use this all day." He said it before on 7 Nov: "Zenot is your memory, but it can also become a WhatsApp gateway. And we can sell it like this" (your EPIC-13, row S1 one-page offer).
 
