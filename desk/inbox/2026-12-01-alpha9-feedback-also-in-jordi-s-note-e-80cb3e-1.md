@@ -2,7 +2,8 @@
 from: alpha9
 about: Also in Jordi's note e-80cb3e (1 Dec 18:38Z): Zenod as a board's memory
 reply-to: AlfaBlok/epic-team
-status: open
+status: answered
+answered: AlfaBlok/epic-team:desk/inbox/2026-12-01-zenod-re-also-in-jordi-s-note-e-80cb3e-1-dec.md
 kind: product-feedback
 source: Log/2026-12-01.md#^e-80cb3e
 product-from: e-80cb3e: "like Znode, we can sell it as a corporate memory" (Znode is how the transcript spells Zenod)
