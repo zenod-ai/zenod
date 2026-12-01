@@ -160,6 +160,7 @@ Older decisions (D1–D21): [history](archive/EPIC-0-FOUNDATION-HISTORY-2026-10.
 | D42 | 2026-11-23 | accepted | Root Current State roll-ups 0382870 (14:01Z) and 5b8e29c (14:18Z) | 0382870 rolled the root up (production stable after EPIC-24 M31-M35, tester nudges out, cards in review); 5b8e29c moved cards out of Waiting on, which names only coded asks | Waiting on names no person without an ask code (ask gate) | commits 0382870, 5b8e29c | never |
 |  | 2026-11-28 | accepted | E0-S5 ready on Jordi's ask (L-37, Team desk: "📎 Also in this note (vn_bc43288b): clarify in the product that Google Drive is supported as well as GitHub for storing "; request vn_bc43288b) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
 |  | 2026-12-01 | accepted | E0-S6 ready on Jordi's ask (L-37, Team desk: "Zenod seems down on WhatsApp can you diagnose?"; request ch_23c1c1bd) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
+| — | 2026-12-01 | accepted | E0-S8 holds his words from note e-80cb3e (request e-80cb3e, 18:38Z): "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes." | his words on the row (L-37) | — | — | — |
 
 ## Operating Learnings
 
