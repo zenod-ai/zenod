@@ -18,6 +18,10 @@
 #   • a blip does not page (EPIC-24 M24): row-1 and row-2 alert on the second red run, not the first (zenod-alert.sh)
 #   • public-outage  row-1 or row-2 red also writes ONE desk note a day in Zenod's own desk/inbox (EPIC-24 M21) → wake
 #   • sustained      row-4 (Phylax WhatsApp) red for 5 minutes or more joins that desk note (EPIC-20 A5)      → wake
+#   • wa-receive-15m row-4 red 15 minutes or more: ONE alert per outage (EPIC-20 A12, agent_team E6-S304)       → page
+#                    (WhatsApp cannot carry it: Zenod's line is the one that is down, and the console sends through it)
+#   • voice-unfiled  a voice note reached Phylax, is not filed after 45 min and Phylax could not tell the sender
+#                    (health voiceUnfiled count > told) for 60 min: one alert per note time (EPIC-20 A12)      → page
 #
 # Alerts go through scripts/watchdog/zenod-alert.sh (the HQ queue, dedupe, 30-min re-alert, one RECOVERED message).
 # A row key is shared with the live page, so one outage seen by both alerts once.
@@ -171,6 +175,29 @@ outage_desk() {
   if [ -n "$OUTAGE_NOW" ]; then printf '%s' "$OUTAGE_NOW" > "$marker"; else rm -f "$marker"; fi
 }
 
+# EPIC-20 A12: wa_receive_due NOW SINCE SENT -> "yes" when row-4 has been red since SINCE for 15 min or more
+# (WA_RECEIVE_SECS) and this outage (keyed by SINCE) was not alerted yet (SENT holds the SINCE last alerted).
+WA_RECEIVE_SECS="${ZENOD_WATCHDOG_WA_RECEIVE_SECS:-900}"
+wa_receive_due() {
+  [ -n "$2" ] || { echo no; return; }
+  [ $(( $1 - $2 )) -ge "$WA_RECEIVE_SECS" ] && [ "$3" != "$2" ] && echo yes || echo no
+}
+
+# EPIC-20 A12: unfiled_verdict NOW_S MIN_S < phylax health JSON -> "<oldest epoch s>" when Phylax holds a voice note
+# not filed after 45 min that it could not tell the sender about (count > told) and the oldest is MIN_S old or more.
+unfiled_verdict() {
+  python3 -c '
+import json, sys
+now, need = int(sys.argv[1]), int(sys.argv[2])
+try:
+    u = json.loads(sys.stdin.read()).get("voiceUnfiled") or {}
+except ValueError:
+    sys.exit()
+count, told, oldest = int(u.get("count") or 0), int(u.get("told") or 0), u.get("oldestReceivedAt")
+if count > told and oldest and now - int(oldest) // 1000 >= need:
+    print(int(oldest) // 1000)' "$1" "$2"
+}
+
 # --- checks -----------------------------------------------------------------------------
 # Sourced with ZENOD_WATCHDOG_LIB_ONLY=1 (the unit test) → expose the pure helpers above
 # without running any live check.
@@ -228,6 +255,29 @@ fi
 url_check row-1 site "$SITE_URL" "Marketing site zenod.dev"
 url_check row-2 health "$CLOUD_URL" "Cloud app cloud.zenod.dev"
 url_check row-4 phylax "$PHYLAX_URL" "WhatsApp relay Phylax"
+PHYLAX_BODY="$BODY"
+
+# EPIC-20 A12 (Jordi, agent_team E6-S304): the receive path not ready for 15 minutes reaches him once per outage.
+wa_since="$(cat "$ZA_STATE/red-since.row-4" 2>/dev/null || true)"
+wa_sent="$(cat "$ZA_STATE/wa-receive.sent" 2>/dev/null || true)"
+if [ -z "$wa_since" ]; then
+  [ -n "$wa_sent" ] && za_clear wa-receive-15m "Zenod's WhatsApp is receiving again"
+  rm -f "$ZA_STATE/wa-receive.sent"
+elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_sent")" = yes ]; then
+  page wa-receive-15m "Zenod's WhatsApp has not been receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
+  mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.sent"
+fi
+# EPIC-20 A12: a voice note Phylax holds unfiled and could not tell the sender about (its own message is the first path).
+unfiled_at="$(printf '%s' "$PHYLAX_BODY" | unfiled_verdict "$NOW" "${ZENOD_WATCHDOG_UNFILED_SECS:-3600}")"
+if [ -n "$unfiled_at" ]; then
+  if [ "$(cat "$ZA_STATE/voice-unfiled.sent" 2>/dev/null)" != "$unfiled_at" ]; then
+    page voice-unfiled "A WhatsApp voice note that reached Zenod at $(date -u -d "@$unfiled_at" +%H:%M) UTC is not in the Log after $(( (NOW - unfiled_at) / 60 )) min, and Zenod could not tell the sender on WhatsApp."
+    mkdir -p "$ZA_STATE" && echo "$unfiled_at" > "$ZA_STATE/voice-unfiled.sent"
+  fi
+else
+  [ -f "$ZA_STATE/voice-unfiled.sent" ] && za_clear voice-unfiled "No unfiled voice note left in Zenod"
+  rm -f "$ZA_STATE/voice-unfiled.sent"
+fi
 for kv in $EXTRA_URLS; do url_check "${kv%%=*}" plain "${kv#*=}" "Test target ${kv%%=*}"; done
 
 # 3) ingress tunnel (row 11)

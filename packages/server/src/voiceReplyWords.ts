@@ -63,3 +63,15 @@ export function voiceNotTranscribedLine(failedWords: string, code: string, link:
 
 /** Sent when the transcript came back empty. */
 export const VOICE_EMPTY_TRANSCRIPT_REPLY = "⚠️ Not transcribed: the transcript came back empty. Audio kept.";
+
+/**
+ * EPIC-20 A12 (agent_team E6-S304): sent once when a voice note reached Zenod but is still not in the Log
+ * 45 minutes later. `kept` is false when the audio never became a voice job (it may need sending again).
+ */
+export function voiceNotFiledReply(receivedAt: number, durationSeconds: number | null, kept: boolean): string {
+  const at = new Date(receivedAt).toISOString().slice(11, 16);
+  const length = durationSeconds !== null && durationSeconds >= 60 ? `, ${Math.round(durationSeconds / 60)} min` : "";
+  return kept
+    ? `⚠️ Your voice note from ${at} UTC${length} is not in your Log yet, 45 minutes after it arrived. The audio is kept and the team is on it. You get the usual reply when it lands.`
+    : `⚠️ Your voice note from ${at} UTC reached Zenod but is not in your Log after 45 minutes, and its audio could not be kept. Please send it again.`;
+}

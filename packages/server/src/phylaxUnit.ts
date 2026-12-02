@@ -541,6 +541,16 @@ export function createPhylaxUnit(options: CreatePhylaxUnitOptions = {}) {
       captureRetries: runtime.whatsappStore.voiceCaptureRetryCounts(),
       // EPIC-24 M38: voice jobs from the database (state, last failure reason, tries), readable after a deploy.
       voiceJobs: runtime.whatsappStore.voiceJobHealth(now),
+      // EPIC-20 A12: voice notes that reached the gateway in the last 24 h and are not filed 45 min later (counts and
+      // times only): how many, the oldest, and how many senders were told.
+      voiceUnfiled: (() => {
+        const notes = runtime.whatsappStore.unfiledVoiceNotes(now);
+        return {
+          count: notes.length,
+          told: notes.filter((note) => note.alerted).length,
+          oldestReceivedAt: notes.length ? notes[0]!.receivedAt : null,
+        };
+      })(),
       eventLoop: eventLoopHealth(),
       restart: {
         required: restartRequired,

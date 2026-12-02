@@ -727,6 +727,15 @@ export class WhatsAppStore {
     }
     // ZAL-A10: a kept voice note is retried on a bounded schedule. Rows deferred before
     // this column existed have no retry time and are picked up on the next retry tick.
+    // EPIC-20 A12: one "not in your Log yet" message per voice note that reached the gateway but was not filed in 45 min.
+    this.db.exec(`
+      CREATE TABLE IF NOT EXISTS whatsapp_unfiled_voice_alerts (
+        provider_message_id TEXT PRIMARY KEY,
+        alerted_at INTEGER NOT NULL,
+        sent_message_id TEXT,
+        error_text TEXT
+      )
+    `);
     if (!voiceColumns.some((column) => column.name === "capture_retry_count")) {
       this.db.exec("ALTER TABLE whatsapp_voice_jobs ADD COLUMN capture_retry_count INTEGER NOT NULL DEFAULT 0");
     }
@@ -1591,6 +1600,62 @@ export class WhatsAppStore {
         updatedAt: Number(row.updatedAt),
       }));
     return { open, oldestOpenAt, longestOpenSeconds, recent };
+  }
+
+  /**
+   * EPIC-20 A12 (Jordi, agent_team E6-S304): inbound voice notes that reached the gateway at least `afterMs` ago
+   * (default 45 min), inside the last `windowMs` (default 24 h), that are still not filed: a voice job that never
+   * reached `reply_ready`/`completed`/`cancelled`, or an inbound audio message that never became a voice job.
+   * `alerted` says whether the one message about it already went out.
+   */
+  unfiledVoiceNotes(now = Date.now(), afterMs = 45 * 60_000, windowMs = 24 * 60 * 60_000): Array<{
+    providerMessageId: string;
+    chatId: string;
+    tenantId: string | null;
+    receivedAt: number;
+    durationSeconds: number | null;
+    state: string;
+    alerted: boolean;
+  }> {
+    const rows = this.db.prepare(
+      `SELECT j.provider_message_id AS id, j.chat_id AS chatId, j.tenant_id AS tenantId, j.created_at AS receivedAt,
+              j.duration_seconds AS durationSeconds, j.job_state AS state,
+              (SELECT 1 FROM whatsapp_unfiled_voice_alerts a WHERE a.provider_message_id = j.provider_message_id) AS alerted
+         FROM whatsapp_voice_jobs j
+        WHERE j.created_at <= ? AND j.created_at >= ?
+          AND j.job_state NOT IN ('reply_ready', 'completed', 'cancelled', 'awaiting_confirmation')
+       UNION ALL
+       SELECT m.message_id AS id, m.chat_id AS chatId, NULL AS tenantId, m.received_at AS receivedAt,
+              NULL AS durationSeconds, 'not_staged' AS state,
+              (SELECT 1 FROM whatsapp_unfiled_voice_alerts a WHERE a.provider_message_id = m.message_id) AS alerted
+         FROM whatsapp_messages m
+        WHERE m.direction = 'inbound' AND m.has_media = 1 AND m.media_type IN ('ptt', 'audio')
+          AND m.received_at <= ? AND m.received_at >= ?
+          AND NOT EXISTS (SELECT 1 FROM whatsapp_voice_jobs j2 WHERE j2.provider_message_id = m.message_id)
+          AND NOT EXISTS (SELECT 1 FROM whatsapp_channel_audit c WHERE c.provider_message_id = m.message_id)
+       ORDER BY receivedAt ASC`,
+    ).all(now - afterMs, now - windowMs, now - afterMs, now - windowMs) as Array<{
+      id: string; chatId: string; tenantId: string | null; receivedAt: number; durationSeconds: number | null; state: string; alerted: number | null;
+    }>;
+    return rows.map((row) => ({
+      providerMessageId: row.id,
+      chatId: row.chatId,
+      tenantId: row.tenantId,
+      receivedAt: Number(row.receivedAt),
+      durationSeconds: row.durationSeconds === null ? null : Math.round(Number(row.durationSeconds)),
+      state: row.state,
+      alerted: row.alerted === 1,
+    }));
+  }
+
+  /** EPIC-20 A12: remember that the one message about this unfiled note went out (or why it could not). */
+  markUnfiledVoiceAlerted(providerMessageId: string, now = Date.now(), sentMessageId: string | null = null, errorText: string | null = null): void {
+    this.db.prepare(
+      `INSERT INTO whatsapp_unfiled_voice_alerts (provider_message_id, alerted_at, sent_message_id, error_text)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(provider_message_id) DO UPDATE SET alerted_at = excluded.alerted_at,
+         sent_message_id = excluded.sent_message_id, error_text = excluded.error_text`,
+    ).run(providerMessageId, now, sentMessageId, errorText);
   }
 
   voiceCaptureRetryCounts(): {
