@@ -133,6 +133,16 @@
           ],
           "since": "2026-11-28",
           "draft": true
+        },
+        {
+          "id": "voice-note-not-filed-warning",
+          "title": "Told when a voice note does not land",
+          "text": "If a voice note you sent on WhatsApp is not in your memory 45 minutes later, Zenod tells you once in the same chat, says its audio is kept, and the team is told.",
+          "rows": [
+            "A12"
+          ],
+          "since": "2026-12-02",
+          "draft": true
         }
       ]
     },
