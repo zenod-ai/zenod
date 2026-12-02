@@ -1,0 +1,8 @@
+[Unit]
+Description=Zenod EPIC-20 A13: Jordi's WhatsApp voice notes received against filed, and Phylax receive outage minutes, one line a day (read-only, counts only), tailnet port 9017
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/bin/bash -c 'mkdir -p %h/zenod-eval/a13 && git -C /var/lib/vps3-scratch/t3agent/github/zenod fetch -q origin main && git -C /var/lib/vps3-scratch/t3agent/github/zenod show origin/main:scripts/whatsapp-line-count/count.py > %h/zenod-eval/a13/count.py && python3 -I %h/zenod-eval/a13/count.py'
+TimeoutStartSec=300
