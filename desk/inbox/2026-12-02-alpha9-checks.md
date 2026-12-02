@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Checks: 2 of your checks need you today (one note a day, updated in place)
+about: Checks: 3 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -12,3 +12,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 02:39Z)
 - ✓ ~~`alert:zenod-watchdog-test/zenod-s-whatsapp-has-not-been-receiving-for-min-since-utc.-m`: alert since 2026-12-02 02:40 UTC: zenod watchdog TEST: Zenod's WhatsApp has not been receiving for 16 min, since 02:21 UTC. Messages sent to it now wait o: zenod watchdog TEST (A12 drop): Zenod's WhatsApp has not been receiving for 16 min, since 02:21 UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed.~~ (cleared 02:43Z)
 - ✓ ~~`alert:zenod-health-page/alerts`: alert since 2026-12-02 14:20 UTC: zenod health page: Alerts: zenod health page: Alerts: failed or stuck saves is red: 1 failed or stuck saves in the last 15 min, newest 2026-12-02 14:15:24 UTC (2 min ago) (store_failed 1)~~ (cleared 15:05Z)
+- ✗ `alert:zenod-watchdog/whatsapp-relay-phylax`: alert since 2026-12-02 19:06 UTC: zenod watchdog: WhatsApp relay Phylax: zenod watchdog: WhatsApp relay Phylax is red: https://phylax.zenod.dev/api/health answered 200 but not health JSON (since 19:06Z)
