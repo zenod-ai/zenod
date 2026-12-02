@@ -1,14 +1,14 @@
 {
   "row": "A12",
   "card": "docs/cards/A12.md",
-  "cardSha": "ddc0f3ec8a1ab6d1",
+  "cardSha": "eea9f9afeed75af3",
   "inputs": {
-    "card": "ddc0f3ec8a1ab6d1",
+    "card": "eea9f9afeed75af3",
     "page": "e88246e1e5f9b63e",
     "rules": "c1a7854c21d10fb4",
     "words": "ae1cf74a9cbd1fd5"
   },
-  "checkedAt": "2026-12-02T03:11:03Z",
+  "checkedAt": "2026-12-02T03:11:27Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,38 +16,38 @@
       "said": "I feel like Zenod yesterday wasn't taking messages",
       "where": "WhatsApp voice note of his never lands",
       "status": "declared",
-      "how": "Card has a plain ✗ line: WhatsApp down 15 minutes wakes the team, not yet you. Page table says the same."
+      "how": "Card has a plain ✗ line saying WhatsApp down 15 minutes wakes the team, not yet him; page table says the same."
     },
     {
       "said": "tell him when a voice note never arrives",
       "where": "2026-12-02",
       "status": "met",
-      "how": "Card line: a note that arrives but never files gets one line in 45 minutes; page table row shows the WhatsApp line."
+      "how": "Card line says a note that arrives but never files gets one WhatsApp line in 45 minutes; page table row shows it."
     },
     {
       "said": "I did a mess with one voice note, and I had to send the binary manually",
       "where": "2026-12-02",
       "status": "met",
-      "how": "Page explains 29 Nov: nothing arrived, the 29-minute file was a recorder app m4a, not a WhatsApp voice message."
+      "how": "Page explains 29 Nov: nothing arrived, and the 29-minute file was a recorder app m4a, not a WhatsApp voice message."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Both widths open with the punchline box and a three-box flow, the table fits at 390 px with no sideways scroll, and the page ends with the shell footer; the only note is the table-based result, which is acceptable."
+    "summary": "Evidence page opens with the punchline box and a three-step chip row, then a readable table and dated sections; no sideways scroll at either width, and the layout is one consistent quiet style."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "He is asked to approve the recommendation that a WhatsApp line after 45 minutes is the right warning for a voice note that arrives but never files.",
+    "asked": "Decide whether a WhatsApp line after 45 minutes is the right warning for a voice note that never lands in Zenod's Log.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
     "page": "e88246e1e5f9b63e",
-    "walkedAt": "2026-12-02T03:11:03Z",
+    "walkedAt": "2026-12-02T03:11:27Z",
     "steps": [
       {
         "n": 1,
