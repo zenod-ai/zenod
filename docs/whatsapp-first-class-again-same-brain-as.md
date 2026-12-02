@@ -33,7 +33,7 @@ Status: active
 Last attempted: 2026-12-02T03:15Z A12 worker (run_c306cee6): his 29 Nov 29-minute note never reached Zenod (line up, recorded outside WhatsApp); 1 Dec only 00:17-00:57Z down (A11); Phylax e7274b8 live: a note not filed 45 min later is told on WhatsApp in its chat; watchdog pages Zenod's desk when WhatsApp stops receiving 15 min; A12 in review
 Result: WhatsApp answers with the same brain as the chat; Phylax 2965d75 healthy and production dfa3034 healthy on 24 Nov 03:15Z; the first-note nudge sends through Phylax; long voice notes go to the central service in parts (M36)
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
-Waiting on: Jordi's card A12 (is a WhatsApp line after 45 minutes the right warning); agent_team for a mail path when Zenod's WhatsApp is down
+Waiting on: nobody blocks: card A12 in Jordi's review; agent_team asked (desk 063cf3ad62) for a mail path when Zenod's WhatsApp is down
 Approved work: L-6 mandate (vn_14cb0d46)
 Next action: A7: read the log after the next real voice note (central or fallback), then close done (no confirm: plumbing) ; A3: close once a picture alert goes out ; nothing ready to dispatch
 Source revision: main `c526c56b`; Phylax `e7274b8` live (2026-12-02 03:08Z)
