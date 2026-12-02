@@ -1,0 +1,72 @@
+{
+  "row": "A12",
+  "card": "docs/cards/A12.md",
+  "cardSha": "604d57a52db9777f",
+  "inputs": {
+    "card": "604d57a52db9777f",
+    "page": "e88246e1e5f9b63e",
+    "rules": "c1a7854c21d10fb4",
+    "words": "ae1cf74a9cbd1fd5"
+  },
+  "checkedAt": "2026-12-02T03:10:37Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "I feel like Zenod yesterday wasn't taking messages",
+      "where": "WhatsApp voice note of his never lands",
+      "status": "declared",
+      "how": "Card says WhatsApp down 15 minutes wakes the team, not yet you, a plain ✗ line; page says the same."
+    },
+    {
+      "said": "tell him when a voice note never arrives",
+      "where": "2026-12-02",
+      "status": "met",
+      "how": "Card line: a note that arrives but is not filed gets one line within 45 minutes; page table shows the WhatsApp line at 45 minutes."
+    },
+    {
+      "said": "I did a mess with one voice note, and I had to send the binary manually",
+      "where": "2026-12-02",
+      "status": "met",
+      "how": "Page explains 29 Nov nothing arrived, the 29-minute file was a recorder app m4a, not a WhatsApp voice message, and the 1 Dec outage."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Both widths load with no sideways overflow; the first screens open with the punchline box and a plain table, with the evidence page's text readable and complete on the whole-page captures."
+  },
+  "pass": true,
+  "held": [],
+  "reader": {
+    "asked": "Decide whether a WhatsApp line after 45 minutes is the right warning for a voice note that never lands.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "e88246e1e5f9b63e",
+    "walkedAt": "2026-12-02T03:10:37Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:8921/a12/?focus=what-you-hear#what-you-hear",
+        "result": "opened"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:8921/a12/?focus=what-you-hear#what-you-hear",
+      "file": "A12-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:8921/a12/?focus=what-you-hear#what-you-hear",
+      "file": "A12-1280.webp"
+    }
+  ]
+}
