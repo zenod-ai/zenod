@@ -52,12 +52,12 @@ Phase: tester invites are open on production e0100de1 (2026-11-12): a stranger a
 - [EPIC-8](EPIC-8-WEB3-VENICE-RESEARCH.md) Web3/Venice: brainstorm only, draft until Jordi stamps it ready (E8-A3).
 - [EPIC-10](zenod-in-every-mcp-directory-listing-spr.md) MCP directory listings (active): in the official MCP Registry and on Glama; E10-S4 waits on an awesome-mcp-servers maintainer, R9 on 2026-12-07.
 - [EPIC-11](EPIC-11-WEBMCP-ON-ZENOD-DEV.md) WebMCP on zenod.dev (active, own Delivery Manager): tools shipped; S2 trial token is its own Delivery Manager's.
-Last attempted: 2026-12-01T17:00Z DM roll-up (run_df468371): docs/whatsapp-first-class-again-same-brain-as.md (active): Zenod WhatsApp was down 40 minutes on 1 Dec (00:17-00:57Z, WhatsApp refused an outdated WhatsApp Web version), fixed in A11 (Phylax sha-0c3bb1a), his notes land again; this spine's E0-S6 folded into it ; docs/EPIC-7-REAL-USER-TEST.md (active): Jordi approved the Zenod Memory pages and the app's first-note suggestion; Nox got the new welcome once; 0 voice notes from testers yet ; this spine's E0-S5 (GitHub or Google Drive everywhere) in review ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): the 29 Nov heap crash fixed (M44) ; docs/landing-literals-kept-forever-a-living-g.md and docs/EPIC-6-HEALTH-DASHBOARD.md (review): wait for his mark ; the other active children: no change
-Result: production zenod-mt 2f0401c5 and Phylax 0c3bb1a healthy; 3 sign-ups, 1 WhatsApp linked, 0 tester voice notes, 0 tester replies
-Waiting on: nobody blocks: Nox's first note is read on E7-S30 ; card E0-S5 sits in review ; EPIC-25 and EPIC-6 show Ready to mark
+Last attempted: 2026-12-02T18:05Z DM roll-up (run_d28b219f): docs/whatsapp-first-class-again-same-brain-as.md (active): the 1 Dec outage fixed (A11); a note not filed in 45 min now gets a WhatsApp line and the watchdog pages Zenod's desk after 15 min of no receiving (A12, in review); the line counts itself every 10 min, streak 1 of 7 clean days (A13, vps3 :9017) ; docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): Jordi chose Try it; the closed test's sign-up works for TEST builders (E13-S2, in review); the 10-builder test starts on his press ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): Zenod is off the dead shared OpenAI key (M45, Phylax 6e5c73e) ; this spine's E0-S8 board-memory sketch in review, E0-S5 approved ; docs/EPIC-7-REAL-USER-TEST.md (active): 0 tester voice notes yet, Nox read on 4 Dec ; the other children: no change
+Result: production zenod-mt and Phylax e7274b8 healthy; Jordi's WhatsApp notes all filed since the 1 Dec fix; 3 sign-ups, 1 WhatsApp linked, 0 tester voice notes
+Waiting on: nobody blocks: cards A12, E13-S2 and E0-S8 sit in review ; Nox's first note is read on 4 Dec
 Monitoring: red with nothing moving it: 0 -> 0. Strategist 30 Nov: the zenod-live plan line now opens with one number this week, first voice notes (0 of 3), Nox read by Fr… · next check 2026-12-04T09:00:00.000Z
-Next action: read whether Nox sends a first note (4 Dec) ; E7-S50 back to review with the live reply links
-Verified at: 2026-12-01T17:00Z (cloud.zenod.dev/api/health 2f0401c5; phylax 0c3bb1ad connected; child Current States read)
+Next action: read whether Nox sends a first note (4 Dec) ; on his press of E13-S2, the closed test of 10 builders ; the WhatsApp streak to 7 clean days
+Verified at: 2026-12-02T18:05Z (cloud.zenod.dev/api/health; phylax e7274b8; child Current States read)
 
 ## Spine Map
 
