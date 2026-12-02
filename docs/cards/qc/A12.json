@@ -1,14 +1,14 @@
 {
   "row": "A12",
   "card": "docs/cards/A12.md",
-  "cardSha": "604d57a52db9777f",
+  "cardSha": "ddc0f3ec8a1ab6d1",
   "inputs": {
-    "card": "604d57a52db9777f",
+    "card": "ddc0f3ec8a1ab6d1",
     "page": "e88246e1e5f9b63e",
     "rules": "c1a7854c21d10fb4",
     "words": "ae1cf74a9cbd1fd5"
   },
-  "checkedAt": "2026-12-02T03:10:37Z",
+  "checkedAt": "2026-12-02T03:11:03Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,38 +16,38 @@
       "said": "I feel like Zenod yesterday wasn't taking messages",
       "where": "WhatsApp voice note of his never lands",
       "status": "declared",
-      "how": "Card says WhatsApp down 15 minutes wakes the team, not yet you, a plain ✗ line; page says the same."
+      "how": "Card has a plain ✗ line: WhatsApp down 15 minutes wakes the team, not yet you. Page table says the same."
     },
     {
       "said": "tell him when a voice note never arrives",
       "where": "2026-12-02",
       "status": "met",
-      "how": "Card line: a note that arrives but is not filed gets one line within 45 minutes; page table shows the WhatsApp line at 45 minutes."
+      "how": "Card line: a note that arrives but never files gets one line in 45 minutes; page table row shows the WhatsApp line."
     },
     {
       "said": "I did a mess with one voice note, and I had to send the binary manually",
       "where": "2026-12-02",
       "status": "met",
-      "how": "Page explains 29 Nov nothing arrived, the 29-minute file was a recorder app m4a, not a WhatsApp voice message, and the 1 Dec outage."
+      "how": "Page explains 29 Nov: nothing arrived, the 29-minute file was a recorder app m4a, not a WhatsApp voice message."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Both widths load with no sideways overflow; the first screens open with the punchline box and a plain table, with the evidence page's text readable and complete on the whole-page captures."
+    "summary": "Both widths open with the punchline box and a three-box flow, the table fits at 390 px with no sideways scroll, and the page ends with the shell footer; the only note is the table-based result, which is acceptable."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "Decide whether a WhatsApp line after 45 minutes is the right warning for a voice note that never lands.",
+    "asked": "He is asked to approve the recommendation that a WhatsApp line after 45 minutes is the right warning for a voice note that arrives but never files.",
     "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
     "page": "e88246e1e5f9b63e",
-    "walkedAt": "2026-12-02T03:10:37Z",
+    "walkedAt": "2026-12-02T03:11:03Z",
     "steps": [
       {
         "n": 1,
