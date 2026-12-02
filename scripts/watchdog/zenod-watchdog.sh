@@ -261,21 +261,22 @@ PHYLAX_BODY="$BODY"
 wa_since="$(cat "$ZA_STATE/red-since.row-4" 2>/dev/null || true)"
 wa_sent="$(cat "$ZA_STATE/wa-receive.sent" 2>/dev/null || true)"
 if [ -z "$wa_since" ]; then
-  [ -n "$wa_sent" ] && za_clear wa-receive-15m "Zenod's WhatsApp is receiving again"
+  [ -n "$wa_sent" ] && za_clear wa-receive-15m "Zenod's WhatsApp is green again: receiving"
   rm -f "$ZA_STATE/wa-receive.sent"
 elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_sent")" = yes ]; then
-  page wa-receive-15m "Zenod's WhatsApp has not been receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
+  # "<subject> is down: …" so vps3's hq_alerts.py keys it by its subject and the green line above closes its card.
+  page wa-receive-15m "Zenod's WhatsApp is down: not receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
   mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.sent"
 fi
 # EPIC-20 A12: a voice note Phylax holds unfiled and could not tell the sender about (its own message is the first path).
 unfiled_at="$(printf '%s' "$PHYLAX_BODY" | unfiled_verdict "$NOW" "${ZENOD_WATCHDOG_UNFILED_SECS:-3600}")"
 if [ -n "$unfiled_at" ]; then
   if [ "$(cat "$ZA_STATE/voice-unfiled.sent" 2>/dev/null)" != "$unfiled_at" ]; then
-    page voice-unfiled "A WhatsApp voice note that reached Zenod at $(date -u -d "@$unfiled_at" +%H:%M) UTC is not in the Log after $(( (NOW - unfiled_at) / 60 )) min, and Zenod could not tell the sender on WhatsApp."
+    page voice-unfiled "Zenod voice note filing is red: a WhatsApp voice note that reached Zenod at $(date -u -d "@$unfiled_at" +%H:%M) UTC is not in the Log after $(( (NOW - unfiled_at) / 60 )) min, and Zenod could not tell the sender on WhatsApp."
     mkdir -p "$ZA_STATE" && echo "$unfiled_at" > "$ZA_STATE/voice-unfiled.sent"
   fi
 else
-  [ -f "$ZA_STATE/voice-unfiled.sent" ] && za_clear voice-unfiled "No unfiled voice note left in Zenod"
+  [ -f "$ZA_STATE/voice-unfiled.sent" ] && za_clear voice-unfiled "Zenod voice note filing is green again: no unfiled note left"
   rm -f "$ZA_STATE/voice-unfiled.sent"
 fi
 for kv in $EXTRA_URLS; do url_check "${kv%%=*}" plain "${kv#*=}" "Test target ${kv%%=*}"; done
