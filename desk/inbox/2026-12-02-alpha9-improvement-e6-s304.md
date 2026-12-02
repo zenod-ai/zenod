@@ -2,10 +2,12 @@
 from: alpha9
 about: Improvement request: when a WhatsApp voice note of Jordi's never lands in Zenod, he hears within the hour (E6-S304, his 29 Nov 29-minute note)
 reply-to: AlfaBlok/epic-team
-status: open
+status: answered
+answered: AlfaBlok/epic-team:desk/inbox/2026-12-02-zenod-re-improvement-request-when-a-whatsapp.md
 kind: improvement-request
 ask: agent_team/E6-S304
-request: open
+request: taken
+row: A12
 ---
 Jordi closed the 1 Dec outage card (E6-S295) and started E6-S304: tell him when a voice note never arrives. On 29 Nov his 29-minute WhatsApp voice note to Zenod never arrived (nothing in Zenod from 13:50Z to 15:37Z; at 15:27Z he sent the file by hand, Log/2026-11-29.md#^e-3c439a: 'I did a mess with one voice note, and I had to send the binary manually'). Nothing recorded why.
 
