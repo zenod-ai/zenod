@@ -7,6 +7,7 @@ import {
   voiceNotTranscribedLine,
   voiceOverLimitReply,
   voiceRetryReply,
+  voiceNotFiledReply,
 } from "./voiceReplyWords.js";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -326,6 +327,7 @@ export class PhylaxPortedRuntime {
   private eventLoopHeartbeatAt = Date.now();
   private eventLoopHeartbeatTimer: NodeJS.Timeout | null = null;
   private readonly captureRetryTickMs: number;
+  private unfiledAlertRunning = false;
   private captureRetryTimer: NodeJS.Timeout | null = null;
   private readonly probeVoiceDuration: (bytes: Buffer, fileName: string) => Promise<number | null>;
   private readonly onCaptureJobObserved?: (input: {
@@ -1145,12 +1147,43 @@ export class PhylaxPortedRuntime {
     return resumed;
   }
 
+  /**
+   * EPIC-20 A12 (Jordi, agent_team E6-S304: "tell him when a voice note never arrives"): a voice note that reached the
+   * gateway and is still not filed 45 minutes later gets one WhatsApp line in its own chat, so the sender hears within
+   * the hour. The line is up (the note just came in through it); while it is not, the note waits for the next tick.
+   * Once per note (whatsapp_unfiled_voice_alerts); `[ops-alert] voice unfiled` for the health page and the watchdog.
+   */
+  async alertUnfiledVoiceNotes(now = Date.now()): Promise<number> {
+    if (this.unfiledAlertRunning) return 0;
+    this.unfiledAlertRunning = true;
+    let sent = 0;
+    try {
+      for (const note of this.whatsappStore.unfiledVoiceNotes(now)) {
+        if (note.alerted) continue;
+        if (!this.whatsapp.isConnected()) break;
+        const text = voiceNotFiledReply(note.receivedAt, note.durationSeconds, note.state !== "not_staged");
+        try {
+          const delivery = await this.whatsapp.sendText(note.chatId, text, undefined, note.tenantId ?? undefined);
+          this.whatsappStore.markUnfiledVoiceAlerted(note.providerMessageId, now, delivery.sentMessageId ?? null, null);
+          sent += 1;
+          console.log(`[ops-alert] voice unfiled state=${note.state} age_min=${Math.round((now - note.receivedAt) / 60_000)} told=yes`);
+        } catch (error) {
+          console.log(`[ops-alert] voice unfiled state=${note.state} age_min=${Math.round((now - note.receivedAt) / 60_000)} told=no error=${(error as Error).message?.slice(0, 120)}`);
+        }
+      }
+    } finally {
+      this.unfiledAlertRunning = false;
+    }
+    return sent;
+  }
+
   private startCaptureRetryTimer(): void {
     if (this.captureRetryTimer) return;
     this.captureRetryTimer = setInterval(() => {
       try {
         this.retryDueVoiceCaptures();
         this.retryFailedTranscriptions();
+        void this.alertUnfiledVoiceNotes().catch((error) => console.error("[phylax] unfiled voice note check failed:", error));
       } catch (error) {
         console.error("[phylax] voice capture retry tick failed:", error);
       }

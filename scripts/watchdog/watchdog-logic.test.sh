@@ -36,6 +36,18 @@ tasks='0|running|2026-11-03 11:58:00.1 +0000 UTC
 check "a normal roll (shutdown, exit 0) is not a failure; old failures are outside the window" 3 \
   "$(printf '%s\n' "$tasks" | failed_tasks "$now" 900)"
 
+# EPIC-20 A12: wa_receive_due NOW SINCE SENT
+check "receive path red 14 min: not yet"            no  "$(wa_receive_due 1840 1000 "")"
+check "receive path red 15 min: alert"               yes "$(wa_receive_due 1900 1000 "")"
+check "same outage already alerted: once"            no  "$(wa_receive_due 5000 1000 1000)"
+check "a new outage alerts again"                     yes "$(wa_receive_due 9000 8000 1000)"
+check "row-4 green (no since): nothing"              no  "$(wa_receive_due 9000 "" "")"
+# unfiled_verdict NOW MIN < health
+check "unfiled note told by Phylax: nothing"         "" "$(echo '{"voiceUnfiled":{"count":1,"told":1,"oldestReceivedAt":1000000}}' | unfiled_verdict 5000 3600)"
+check "unfiled note not told, 60 min old: alert"     1000 "$(echo '{"voiceUnfiled":{"count":1,"told":0,"oldestReceivedAt":1000000}}' | unfiled_verdict 4600 3600)"
+check "unfiled note not told, 50 min old: not yet"   "" "$(echo '{"voiceUnfiled":{"count":1,"told":0,"oldestReceivedAt":1000000}}' | unfiled_verdict 4000 3600)"
+check "old Phylax without the field: nothing"        "" "$(echo '{"status":"ok"}' | unfiled_verdict 4600 3600)"
+
 # health_verdict KIND CODE < BODY
 check "site 200 with Zenod title"  ok "$(echo '<title>Zenod · memory</title>' | health_verdict site 200)"
 check "site 200 without title"     "answered 200 without a Zenod title" "$(echo '<html>' | health_verdict site 200)"
