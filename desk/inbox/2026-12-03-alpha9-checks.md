@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Urgent: 2 of your checks need you today (one note a day, updated in place)
+about: Urgent: 3 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -11,3 +11,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-proof-backup-restore-expires-in-days-02t08`: alert since 2026-11-25 08:21 UTC: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08:06:42Z); checkout closes when it lapses. Renewal: automatic: zenod-readiness-keeper drill. (since 14:48Z)
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 14:48Z)
 - ✓ ~~`zenod-smoke:cloud.deployed-sha`: Zenod smoke Staging runs the newest published image failed 2 times in a row since 2026-12-03 14:56 UTC: staging a88950b but newest publish is 95611e0 from 1727 min ago Fix: zenod EPIC-6 smoke battery (health.zenod.dev)~~ (cleared 15:51Z)
+- ✗ `alert:zenod-health-page/alerts`: alert since 2026-12-03 20:42 UTC: zenod health page: Alerts: zenod health page: Alerts: failed or stuck saves is red: 1 failed or stuck saves in the last 15 min, newest 2026-12-03 20:36:00 UTC (5 min ago) (enrich_memory_failed 1) (since 20:42Z)
