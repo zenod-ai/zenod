@@ -29,14 +29,14 @@ Goal sentence: Zenod's WhatsApp gateway is something we can sell on its own.
 
 Owner: Delivery manager (zenod)
 Status: active
-Last attempted: 2026-12-03T15:45Z S6 ticket worker (run_9c121eb1): the closed-test invites went out
+Last attempted: 2026-12-03T15:27Z S6 ticket worker (run_9c121eb1): the closed-test invites went out
 Result: S6 done: 5 invites emailed from Jordi's mailbox, 2 handed to zenod-social to DM from @ZenodMemory, 3 not sent (they publish no email or X); all 10 links tested first; who got which link is on the tailnet page :9837#sends. Before: S5 done (fed E13-A1): an invited builder answers "would you pay 15 dollars a month for this line?" (yes, no, note, stored per builder) and the line opens with no charge; checked from outside with a TEST invite, the real-builder path too
 Evidence: [Jordi's 7 Nov note](https://github.com/AlfaBlok/obsidian-brain/blob/main/Log/2026-11-07.md#%5Ee-5fc46c); [agent_team E73-S2 map](https://github.com/AlfaBlok/agent_team/blob/main/docs/status/e73-s2-tickets.md) item 32
 Waiting on: nobody blocks: the invited builders answer (or not) over two weeks
 Approved work: S2 (Jordi's Try it, 1 Dec)
 Next action: E13-S3 counts who links a line and who would pay, through 2026-12-17 (invites sent 3 Dec); zenod-social records its 2 X sends on E13-S6
 Source revision: see git log
-Verified at: 2026-12-03T15:40Z (all 10 invite links 302 to the sign-up page, a wrong code 403); 2026-12-03T14:40Z (from VPS1: TEST invite -> sign-up with no card, payment `question`, key and 11 MCP tools; real path 200 active; line server ghcr.io/zenod-ai/phylax:sha-a88950b)
+Verified at: 2026-12-03T15:25Z (all 10 invite links 302 to the sign-up page, a wrong code 403); 2026-12-03T14:40Z (from VPS1: TEST invite -> sign-up with no card, payment `question`, key and 11 MCP tools; real path 200 active; line server ghcr.io/zenod-ai/phylax:sha-a88950b)
 
 ## Waiting on
 
