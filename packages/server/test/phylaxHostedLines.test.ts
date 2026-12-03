@@ -260,6 +260,36 @@ describe("hosted WhatsApp line for an agent builder (EPIC-13 S2)", () => {
     expect((await call("POST", "/lines/api/lines", {})).status).toBe(200);
   });
 
+  it("closed test (EPIC-13 S5): no card, the pay question is stored per builder, and one setting turns payment back", async () => {
+    const { base, stripe } = await boot(fakeStripe(), { HOSTED_LINES_PAY_QUESTION: "1" });
+    const page = await (await fetch(`${base}/lines/app.js`)).text();
+    expect(page).toContain("Would you pay 15 dollars a month for this line?");
+    const unanswered = await browser(base)("POST", "/lines/api/signup", { name: "Real builder" });
+    expect(unanswered.status).toBe(400);
+    const real = browser(base);
+    const signup = await real<{ checkoutUrl: string | null; key: string; mcpUrl: string }>("POST", "/lines/api/signup", {
+      name: "Real builder", wouldPay: "yes", note: "if it stays up",
+    });
+    expect(signup.status).toBe(200);
+    expect(signup.json.checkoutUrl).toBeNull();
+    expect(signup.json.key).toMatch(/\S{20,}/);
+    expect(stripe!.created).toHaveLength(0);
+    const state = await real<State & { payment: string; account: { status: string; test: boolean; wouldPay: string } }>("GET", "/lines/api/state");
+    expect(state.json.payment).toBe("question");
+    expect(state.json.account.status).toBe("active");
+    expect(state.json.account.test).toBe(false);
+    expect(state.json.account.wouldPay).toBe("yes");
+    const other = browser(base);
+    await other("POST", "/lines/api/signup", { name: "TEST builder", test: true, wouldPay: "no" });
+    expect((await other<{ account: { wouldPay: string } }>("GET", "/lines/api/state")).json.account.wouldPay).toBe("no");
+    // Turned back: the same kind of sign-up goes to Stripe again.
+    const { base: paid, stripe: paidStripe } = await boot(fakeStripe());
+    const back = await browser(paid)<{ checkoutUrl: string | null; key: string | null }>("POST", "/lines/api/signup", { name: "Real builder", wouldPay: "yes" });
+    expect(back.json.checkoutUrl).toMatch(/^https:\/\/checkout\.stripe\.com\//);
+    expect(back.json.key).toBeNull();
+    expect(paidStripe!.created).toHaveLength(1);
+  });
+
   it("is never on Zenod's own line and is off unless switched on", async () => {
     const dataDir = await mkdtemp(join(tmpdir(), "phylax-hosted-lines-zenod-"));
     dirs.push(dataDir);
