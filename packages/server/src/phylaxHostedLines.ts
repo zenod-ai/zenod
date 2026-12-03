@@ -27,6 +27,10 @@ import { centralSttConfig, centralSttModelFor, transcribeWithCentral } from "./c
  * code to the line; from then on their replies on the line go to their agent (MCP `line_replies` / `wait_for_reply`,
  * and an optional webhook), voice notes written out first. Off unless PHYLAX_HOSTED_LINES=1.
  *
+ * Closed test (EPIC-13 S5, HOSTED_LINES_PAY_QUESTION=1): no card at all. The payment step becomes one question, "would
+ * you pay 15 dollars a month for this line?" (yes, no, a note), stored on the builder's account, and the line opens
+ * without a charge. Unset the setting to put the Stripe payment step back.
+ *
  * TEST phones (PHYLAX_HOSTED_LINES_TEST_PHONES=1): a TEST builder's lines run on simulated phones with fictional
  * 555-01xx numbers, so the whole path is proven without a real person or a real number.
  */
@@ -73,6 +77,10 @@ export interface HostedLineAccount {
   ownerLinkedAt: string | null;
   /** TEST builders only: the fictional number of their own (simulated) phone. */
   testOwnerNumber: string | null;
+  /** Closed test (HOSTED_LINES_PAY_QUESTION=1): "would you pay 15 dollars a month for this line?" and why. */
+  wouldPay?: "yes" | "no" | null;
+  wouldPayNote?: string | null;
+  wouldPayAt?: string | null;
   webhookUrl: string | null;
   browserSecretHash: string;
   createdAt: string;
@@ -346,19 +354,46 @@ export class HostedLines {
 
   // -- sign up and pay -------------------------------------------------------------------------------------------
 
+  /** Closed test: sign-up asks "would you pay 15 dollars a month?" instead of taking a card; nothing is charged. */
+  get payQuestion(): boolean {
+    return this.options.env.HOSTED_LINES_PAY_QUESTION === "1";
+  }
+
+  get paymentMode(): "question" | "stripe-test" | "test-builders-skip" | "off" {
+    if (this.payQuestion) return "question";
+    return this.hasStripe ? "stripe-test" : this.testWithoutStripe ? "test-builders-skip" : "off";
+  }
+
+  /** Every builder's answer to the pay question, for the closed test's count. */
+  payAnswers(): Array<{ accountId: string; name: string; email: string | null; test: boolean; wouldPay: "yes" | "no" | null; note: string | null; at: string | null }> {
+    return this.load().accounts.map((account) => ({
+      accountId: account.accountId,
+      name: account.name,
+      email: account.email,
+      test: account.test,
+      wouldPay: account.wouldPay ?? null,
+      note: account.wouldPayNote ?? null,
+      at: account.wouldPayAt ?? null,
+    }));
+  }
+
   /** With no Stripe key on the server, a TEST builder may go on without paying (never anyone else). */
   get testWithoutStripe(): boolean {
     return !this.options.stripe && this.testPhonesOn && this.options.env.HOSTED_LINES_TEST_WITHOUT_STRIPE === "1";
   }
 
-  async signUp(input: { name: string; email?: string | null; test?: boolean }): Promise<{ account: HostedLineAccount; browserSecret: string; checkoutUrl: string | null; key: string | null }> {
+  async signUp(input: { name: string; email?: string | null; test?: boolean; wouldPay?: string | null; note?: string | null }): Promise<{ account: HostedLineAccount; browserSecret: string; checkoutUrl: string | null; key: string | null }> {
     const name = input.name.trim().replace(/\s+/g, " ").slice(0, 80);
     if (!name) throw new HostedLineError(400, "Please give a name.");
     const email = input.email?.trim().slice(0, 200) || null;
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HostedLineError(400, "That email does not look right.");
     const test = input.test === true;
     if (test && !this.testPhonesOn) throw new HostedLineError(400, "TEST builders are not open on this server.");
-    if (!this.options.stripe && !(test && this.testWithoutStripe)) throw new HostedLineError(503, "Payments are not set up on this server yet.");
+    const question = this.payQuestion;
+    const wouldPay = input.wouldPay === "yes" || input.wouldPay === "no" ? input.wouldPay : null;
+    if (question && !wouldPay) throw new HostedLineError(400, "Please answer: would you pay 15 dollars a month for this line?");
+    const note = question ? input.note?.trim().replace(/\s+/g, " ").slice(0, 1000) || null : null;
+    if (!question && !this.options.stripe && !(test && this.testWithoutStripe)) throw new HostedLineError(503, "Payments are not set up on this server yet.");
     const store = this.load();
     if (store.accounts.length >= MAX_ACCOUNTS) throw new HostedLineError(503, "Sign-up is full for now.");
     const accountId = `hl_${randomBytes(8).toString("hex")}`;
@@ -377,14 +412,16 @@ export class HostedLines {
       linkCode: null,
       ownerLinkedAt: null,
       testOwnerNumber: test ? `+1312555${String(100 + (store.accounts.length % 100)).padStart(4, "0")}` : null,
+      ...(question ? { wouldPay, wouldPayNote: note, wouldPayAt: new Date(this.now()).toISOString() } : {}),
       webhookUrl: null,
       browserSecretHash: sha256(browserSecret),
       createdAt: new Date(this.now()).toISOString(),
     };
-    if (!this.options.stripe) {
+    if (question || !this.options.stripe) {
       store.accounts.push(account);
       this.save(store);
-      const key = await this.activate(account.accountId, { checkoutSessionId: null, subscriptionId: null, periodSeed: `test-${accountId.slice(3)}` });
+      if (question) console.log(JSON.stringify({ event: "hosted_line.would_pay", account: accountId, test, wouldPay, note: Boolean(note) }));
+      const key = await this.activate(account.accountId, { checkoutSessionId: null, subscriptionId: null, periodSeed: `${question ? "trial" : "test"}-${accountId.slice(3)}` });
       return { account: this.account(accountId)!, browserSecret, checkoutUrl: null, key };
     }
     const session = await this.options.stripe.checkout.sessions.create({
@@ -855,7 +892,7 @@ export function mountHostedLineRoutes(app: Hono<any>, lines: HostedLines, env: N
       const base = {
         priceUsd: HOSTED_LINE_PRICE_USD_CENTS / 100,
         testPhones: lines.testPhonesOn,
-        payment: lines.hasStripe ? "stripe-test" : lines.testWithoutStripe ? "test-builders-skip" : "off",
+        payment: lines.paymentMode,
         linesOnServer: lines.lineCount(),
       };
       if (!account) return c.json({ ...base, account: null });
@@ -881,6 +918,7 @@ export function mountHostedLineRoutes(app: Hono<any>, lines: HostedLines, env: N
           mcpUrlShape: `${lines.publicUrl}/mcp/<your key>`,
           webhookUrl: fresh.webhookUrl,
           testOwnerNumber: fresh.testOwnerNumber,
+          wouldPay: fresh.wouldPay ?? null,
           replies: lines.replies(fresh.tenantId, 0, 50).slice(-5),
         },
         lines: lineViews,
@@ -894,8 +932,9 @@ export function mountHostedLineRoutes(app: Hono<any>, lines: HostedLines, env: N
   app.post("/lines/api/signup", async (c) => {
     noStore(c);
     try {
-      const body = await c.req.json<{ name?: string; email?: string; test?: boolean }>().catch(() => ({} as { name?: string; email?: string; test?: boolean }));
-      const result = await lines.signUp({ name: body.name ?? "", email: body.email ?? null, test: body.test === true });
+      type SignUpBody = { name?: string; email?: string; test?: boolean; wouldPay?: string; note?: string };
+      const body = await c.req.json<SignUpBody>().catch(() => ({} as SignUpBody));
+      const result = await lines.signUp({ name: body.name ?? "", email: body.email ?? null, test: body.test === true, wouldPay: body.wouldPay ?? null, note: body.note ?? null });
       setCookie(c, COOKIE, `${result.account.accountId}.${result.browserSecret}`, {
         httpOnly: true,
         sameSite: "Lax",
@@ -1043,6 +1082,13 @@ code,.key{font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:
 .key{display:block;padding:.7rem;border:1px solid var(--green);border-radius:8px;margin:.6rem 0;background:var(--card)}
 .code{font:600 1.4rem ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--green)}
 .error{color:#b3261e;margin-top:.6rem}
+fieldset.ask{border:1px solid var(--rule);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+fieldset.ask legend{font-weight:600;padding:0 .3rem}
+.picks{display:flex;gap:.6rem;margin:.4rem 0 .6rem}
+button.pick{min-width:5.5rem;margin-top:0}
+button.pick.on{border-width:2px}
+button.pick.on{border-color:var(--green);color:var(--green);font-weight:600}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem .75rem;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
 .test{border:1px dashed var(--muted);border-radius:10px;padding:1rem;margin-top:1rem}
 .test h3{margin:0 0 .3rem;font:600 .8rem var(--sans);letter-spacing:.08em;color:var(--muted)}
 .bubble{border:1px solid var(--rule);border-radius:10px;padding:.5rem .7rem;margin:.4rem 0;max-width:90%}
@@ -1056,12 +1102,12 @@ code,.key{font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;word-break:
 <h1>A WhatsApp line for your agent</h1>
 <p class="lede">Your agent messages you on WhatsApp from its own number. Your replies, voice notes too, go back to it as text. Claude Code, Codex or any MCP agent.</p>
 <ol class="flow" id="flow">
-<li data-step="pay"><b>1. Pay</b>15 dollars a month</li>
+<li data-step="pay"><b>1. Sign up</b><span id="paystep">15 dollars a month</span></li>
 <li data-step="scan"><b>2. Scan</b>with a spare phone</li>
 <li data-step="key"><b>3. Key</b>for your agent</li>
 </ol>
 <div id="app"><p class="muted">Loading…</p></div>
-<p class="muted" style="margin-top:2.5rem">The line is the spare phone's own number, linked as a device, the way WhatsApp Web works. Use a number you can lose: WhatsApp may block unofficial clients. Payments run in Stripe test mode during the closed test.</p>
+<p class="muted" style="margin-top:2.5rem">The line is the spare phone's own number, linked as a device, the way WhatsApp Web works. Use a number you can lose: WhatsApp may block unofficial clients. <span id="payfoot">Nothing is charged during the closed test.</span></p>
 </main>
 <script src="/lines/app.js"></script>
 </body>
@@ -1075,13 +1121,20 @@ function api(method,path,body){return fetch(path,{method:method,headers:body?{'c
 function step(name){document.querySelectorAll('#flow li').forEach(function(li){li.classList.toggle('on',li.getAttribute('data-step')===name);});}
 function showError(box,e){var p=box.querySelector('.error');if(!p){p=el('p',{class:'error'});box.appendChild(p);}p.textContent=e.message||String(e);}
 function signup(s){step('pay');
+ var q=s.payment==='question';
  var name=el('input',{type:'text',id:'name',autocomplete:'name',placeholder:'Ada Builder'});
  var email=el('input',{type:'email',id:'email',autocomplete:'email',placeholder:'you@example.com'});
  var test=el('input',{type:'checkbox',id:'test'});
- var box=el('section',{},[el('h2',{text:'Sign up'}),el('p',{class:'price',text:'15 dollars a month a line'}),el('p',{class:'muted',text:s.payment==='stripe-test'?'One account each. Cancel any time. Card payments run in Stripe test mode for now.':s.payment==='test-builders-skip'?'One account each. No Stripe key on this server yet: only TEST builders can sign up, without paying.':'One account each. Payments are not open on this server yet.'}),
-  el('label',{for:'name',text:'Your name'}),name,el('label',{for:'email',text:'Email for the receipt (optional)'}),email,
-  s.testPhones?el('label',{class:'check'},[test,document.createTextNode('TEST builder: simulated phones with fictional 555 numbers, Stripe test card')]):null]);
- var go=el('button',{class:'go',text:'Continue to payment',onclick:function(){go.disabled=true;api('POST','/lines/api/signup',{name:name.value,email:email.value,test:test.checked}).then(function(r){if(r.checkoutUrl){location.href=r.checkoutUrl;return;}shownKey=r;render();}).catch(function(e){go.disabled=false;showError(box,e);});}});
+ var box=el('section',{},[el('h2',{text:'Sign up'}),el('p',{class:'price',text:q?'Free during the closed test':'15 dollars a month a line'}),el('p',{class:'muted',text:q?'One account each. No card: nothing is charged during the test.':s.payment==='stripe-test'?'One account each. Cancel any time. Card payments run in Stripe test mode for now.':s.payment==='test-builders-skip'?'One account each. No Stripe key on this server yet: only TEST builders can sign up, without paying.':'One account each. Payments are not open on this server yet.'}),
+  el('label',{for:'name',text:'Your name'}),name,el('label',{for:'email',text:q?'Email (optional)':'Email for the receipt (optional)'}),email]);
+ var pick=null, note=null;
+ if(q){var yes=el('button',{type:'button',class:'pick',text:'Yes'}),no=el('button',{type:'button',class:'pick',text:'No'});
+  function choose(v){pick=v;yes.classList.toggle('on',v==='yes');no.classList.toggle('on',v==='no');yes.setAttribute('aria-pressed',String(v==='yes'));no.setAttribute('aria-pressed',String(v==='no'));}
+  yes.addEventListener('click',function(){choose('yes');});no.addEventListener('click',function(){choose('no');});
+  note=el('textarea',{id:'note',rows:'3',placeholder:'What would make it worth it, or why not'});
+  box.appendChild(el('fieldset',{class:'ask'},[el('legend',{text:'Would you pay 15 dollars a month for this line?'}),el('div',{class:'picks'},[yes,no]),el('label',{for:'note',text:'A note (optional)'}),note]));}
+ if(s.testPhones)box.appendChild(el('label',{class:'check'},[test,document.createTextNode('TEST builder: simulated phones with fictional 555 numbers'+(q?'':', Stripe test card'))]));
+ var go=el('button',{class:'go',text:q?'Get my line':'Continue to payment',onclick:function(){if(q&&!pick){showError(box,new Error('Please answer yes or no first.'));return;}go.disabled=true;api('POST','/lines/api/signup',{name:name.value,email:email.value,test:test.checked,wouldPay:pick,note:note?note.value:''}).then(function(r){if(r.checkoutUrl){location.href=r.checkoutUrl;return;}shownKey=r;render();}).catch(function(e){go.disabled=false;showError(box,e);});}});
  box.appendChild(go);app.replaceChildren(box);}
 function lineCard(s,line){
  var card=el('div',{class:'line'},[el('h2',{text:line.label||'Line'}),el('p',{class:'state'+(line.state==='connected'?' ok':''),text:line.state==='connected'?('Connected: '+line.number):line.state==='pairing'?'Waiting for the scan':line.state})]);
@@ -1117,6 +1170,7 @@ function active(s){
   out.push(el('section',{},[t]));}
  app.replaceChildren.apply(app,out);}
 function render(){if(busy)return;busy=true;return api('GET','/lines/api/state').then(function(s){busy=false;
+ var ps=document.getElementById('paystep'),pf=document.getElementById('payfoot');if(s.payment==='question'){ps.textContent='no card during the test';pf.textContent='Nothing is charged during the closed test.';}else if(s.payment==='stripe-test'){ps.textContent='15 dollars a month';pf.textContent='Payments run in Stripe test mode during the closed test.';}
  if(!s.account){signup(s);return;}
  if(s.account.status!=='active'){step('pay');var box=el('section',{},[el('h2',{text:'Payment not finished'}),el('p',{text:'Your sign-up is kept. Pay to get your line.'})]);
   box.appendChild(el('button',{class:'go',text:'Start again',onclick:function(){document.cookie='hl_account=; Max-Age=0; path=/lines';location.href='/lines';}}));app.replaceChildren(box);return;}
