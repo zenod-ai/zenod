@@ -372,10 +372,13 @@ export function judgePromoteLag(ticks, ctx) {
 }
 
 function newestPublish() {
+  // GitHub's status=success filter lags behind the newest run (3 Dec: a88950b missing for over an hour), so read the last
+  // few runs unfiltered and take the newest one that succeeded (M46).
   const r = spawnSync("gh", ["run", "list", "-R", "zenod-ai/zenod", "--workflow", "publish.yml", "--branch", "main",
-    "--status", "success", "-L", "1", "--json", "headSha,createdAt"], { encoding: "utf8", timeout: 60000 });
+    "-L", "10", "--json", "headSha,createdAt,conclusion"], { encoding: "utf8", timeout: 60000 });
   if (r.status !== 0) return { error: "gh run list failed" };
-  return (json(r.stdout) || [])[0] || { error: "no run" };
+  const ok = (json(r.stdout) || []).find((x) => x.conclusion === "success");
+  return ok ? { headSha: ok.headSha, createdAt: ok.createdAt } : { error: "no run" };
 }
 
 // ------------------------------------------------------------------------------------------ battery
