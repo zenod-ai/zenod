@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Receipts slimmed to fingerprints</title><link rel="stylesheet" href="/_shell/shell.css">
+<style>
+[data-page-shell] .dg { display: block; width: 100%; height: auto; margin: .6rem 0 .2rem; }
+[data-page-shell] .dg .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+[data-page-shell] .dg .home { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+[data-page-shell] .dg .copies { fill: var(--bad); }
+[data-page-shell] .dg .real { fill: var(--accent); }
+[data-page-shell] .dg .k { font: 600 13px var(--sans); letter-spacing: .06em; fill: var(--faint); }
+[data-page-shell] .dg .n { font: 500 34px var(--serif); fill: var(--ink); }
+[data-page-shell] .dg .s { font: 400 15px var(--sans); fill: var(--muted); }
+[data-page-shell] .dg .w { font: 600 14px var(--sans); fill: var(--bg); }
+[data-page-shell] .dg .ln { stroke: var(--faint); stroke-width: 2; }
+[data-page-shell] .dg .f-faint { fill: var(--faint); }
+[data-page-shell] .dg-narrow { display: none; max-width: 420px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) { [data-page-shell] .dg-wide { display: none; } [data-page-shell] .dg-narrow { display: block; } }
+[data-page-shell] table.t { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: .95rem; }
+[data-page-shell] table.t th, [data-page-shell] table.t td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+[data-page-shell] table.t td.v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-page-shell] .live { font-size: .85rem; color: var(--faint); }
+</style>
+</head>
+<body data-page-shell>
+<main class="ps-page">
+<header class="ps-head"><p class="ps-kicker">Live, measured every 15 minutes</p><h1>Receipts slimmed to fingerprints</h1></header>
+<p class="ps-punch">Your memory shrank from 179 MB to <b data-k="vault.totalMB">36</b> MB. Receipts now keep a short fingerprint, never a whole page copy.</p>
+
+<div class="ps-slot" id="after">
+<svg class="dg dg-wide" viewBox="0 0 1000 330" role="img" aria-label="Before, this morning: 179 MB, of which 161 MB receipts. Now: 36 MB, of which 18 MB receipts.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="20" width="430" height="290" class="box"/>
+  <text x="225" y="55" class="k" text-anchor="middle">BEFORE, 6 DEC 11:22</text>
+  <text x="225" y="100" class="n" text-anchor="middle">179 MB</text>
+  <text x="225" y="128" class="s" text-anchor="middle">server crashed out of memory at start</text>
+  <rect x="40" y="160" width="333" height="44" class="copies"/><text x="52" y="188" class="w">Receipts 161 MB</text>
+  <rect x="373" y="160" width="37" height="44" class="real"/>
+  <text x="40" y="240" class="s">Each receipt held whole copies</text>
+  <text x="40" y="262" class="s">of every page it touched</text>
+  <line x1="448" y1="165" x2="552" y2="165" class="ln" marker-end="url(#ar)"/>
+  <rect x="560" y="20" width="430" height="290" class="home"/>
+  <text x="775" y="55" class="k" text-anchor="middle">NOW, LIVE</text>
+  <text x="775" y="100" class="n" text-anchor="middle"><tspan data-k="vault.totalMB">36</tspan> MB</text>
+  <text x="775" y="128" class="s" text-anchor="middle">server up, <tspan data-k="server.ramUsedMB">200</tspan> of <tspan data-k="server.ramLimitMB">1280</tspan> MB in use</text>
+  <rect x="590" y="160" width="37" height="44" class="copies" id="rbar"/>
+  <rect x="627" y="160" width="37" height="44" class="real" id="nbar"/>
+  <text x="680" y="188" class="s">Receipts <tspan data-k="vault.receiptsMB">18</tspan> MB, notes <tspan data-k="vault.notesMB">18</tspan> MB</text>
+  <text x="590" y="240" class="s">Each receipt keeps a fingerprint</text>
+  <text x="590" y="262" class="s">of the pages it touched</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 360 560" role="img" aria-label="Before: 179 MB. Now: 36 MB.">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="10" width="340" height="230" class="box"/>
+  <text x="180" y="42" class="k" text-anchor="middle">BEFORE, 6 DEC 11:22</text>
+  <text x="180" y="88" class="n" text-anchor="middle">179 MB</text>
+  <text x="180" y="116" class="s" text-anchor="middle">server crashed out of memory</text>
+  <rect x="30" y="140" width="270" height="40" class="copies"/><text x="42" y="166" class="w">Receipts 161 MB</text>
+  <rect x="300" y="140" width="30" height="40" class="real"/>
+  <text x="180" y="215" class="s" text-anchor="middle">receipts held whole page copies</text>
+  <line x1="180" y1="244" x2="180" y2="296" class="ln" marker-end="url(#ar2)"/>
+  <rect x="10" y="304" width="340" height="246" class="home"/>
+  <text x="180" y="336" class="k" text-anchor="middle">NOW, LIVE</text>
+  <text x="180" y="382" class="n" text-anchor="middle"><tspan data-k="vault.totalMB">36</tspan> MB</text>
+  <text x="180" y="410" class="s" text-anchor="middle"><tspan data-k="server.ramUsedMB">200</tspan> of <tspan data-k="server.ramLimitMB">1280</tspan> MB in use</text>
+  <rect x="30" y="434" width="30" height="40" class="copies" id="rbar2"/>
+  <rect x="60" y="434" width="30" height="40" class="real" id="nbar2"/>
+  <text x="180" y="500" class="s" text-anchor="middle">receipts <tspan data-k="vault.receiptsMB">18</tspan> MB, notes <tspan data-k="vault.notesMB">18</tspan> MB</text>
+  <text x="180" y="526" class="s" text-anchor="middle">receipts keep a fingerprint</text>
+</svg>
+<p class="live">Measured <span data-k="at" data-fmt="time">6 Dec 19:00 UTC</span>, every 15 minutes, from your memory on GitHub and the Zenod server.</p>
+</div>
+
+<h2 id="checks">What we checked</h2>
+<table class="t">
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Old receipts that still hold a page copy</td><td class="v">0 of 1300</td></tr>
+  <tr><td>New receipts since the fix, average size</td><td class="v">16 KB, was about 450 KB</td></tr>
+  <tr><td>Server memory at start</td><td class="v">96 MB, was 412 MB</td></tr>
+  <tr><td>Your notes and pages</td><td class="v">all kept, <span data-k="vault.notes">1941</span> files</td></tr>
+</table>
+<p>Nothing was lost. The old page copies stay in your memory's GitHub history and in a backup on our server. Search and saving use your real notes, which did not change.</p>
+<p>The GitHub size barely moved, <span data-k="github.packedMB">30</span> MB, because GitHub keeps every past version. What crashed Zenod was the working copy, and that is the part that shrank.</p>
+</main>
+<script>
+(function () {
+  function get(o, k) { return k.split('.').reduce(function (a, p) { return a == null ? a : a[p]; }, o); }
+  function fmt(v, f) {
+    if (f !== 'time') return String(v);
+    var d = new Date(v); if (isNaN(d)) return String(v);
+    return d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+  fetch('data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    document.querySelectorAll('[data-k]').forEach(function (el) {
+      var v = get(d, el.getAttribute('data-k')); if (v != null) el.textContent = fmt(v, el.getAttribute('data-fmt'));
+    });
+    var r = get(d, 'vault.receiptsMB'), n = get(d, 'vault.notesMB');
+    if (r && n) {
+      var s = 370 / 179; document.getElementById('rbar').setAttribute('width', r * s);
+      var nb = document.getElementById('nbar'); nb.setAttribute('x', 590 + r * s); nb.setAttribute('width', n * s);
+      var s2 = 300 / 179; document.getElementById('rbar2').setAttribute('width', r * s2);
+      var nb2 = document.getElementById('nbar2'); nb2.setAttribute('x', 30 + r * s2); nb2.setAttribute('width', n * s2);
+    }
+  }).catch(function () {});
+})();
+</script>
+</body></html>
