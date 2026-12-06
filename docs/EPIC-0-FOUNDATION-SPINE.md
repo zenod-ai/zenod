@@ -178,6 +178,7 @@ Older decisions (D1–D21): [history](archive/EPIC-0-FOUNDATION-HISTORY-2026-10.
 | — | 2026-12-06 | accepted | E0-S11 holds his words from voice note vn_716e668c (request vn_716e668c): "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub?"; delivered and in his review (http://vps3.taild81fbb.ts.net:9106/?focus=now#now); the fingerprint change is E0-S12 (active) | his words on the row (L-37) | — | — | — |
 | — | 2026-12-06 | accepted | E0-S12 holds his words from chat with screenshot att_838571e1026d (request ch_8be0ba8d): "See error what's up" (WhatsApp: "I couldn't save that voice note yet"); E0-S9 closed, the lasting fix is this row | his words on the row (L-37) | — | — | — |
 | — | 2026-12-06 | accepted | E0-S12 done on live f0e347a: saving restored, his 3 WhatsApp notes saved, receipts slim | Filing receipts keep page fingerprints, never page copies (a ready receipt has no `after` bytes); a save a crash loop killed re-runs once; zenod-mt keeps heap 960 MB and 1.25 GB | Never put whole page copies back into receipts; a crash-looping save path checks the dead capture jobs, not only the vault | docs/evidence/e0-s12-2026-12-06.md | — |
+| — | 2026-12-06 | accepted | E0-S12 holds his words from note e-cdd466 (request e-cdd466): "Just a quick mic, mic check to see if you actually get voice notes again." | answered in chat | — | — | — |
 
 ## Operating Learnings
 
