@@ -4,11 +4,11 @@
   "cardSha": "ff7ae56e80904cd3",
   "inputs": {
     "card": "ff7ae56e80904cd3",
-    "page": "dda8adb40b70ef5e",
+    "page": "2bd7c622fa9f7383",
     "rules": "c1a7854c21d10fb4",
     "words": "b25c09daec164e5e"
   },
-  "checkedAt": "2026-12-06T11:05:17Z",
+  "checkedAt": "2026-12-06T11:05:55Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,31 +16,26 @@
       "said": "I keep getting errors on WhatsApp saying that the memory cannot be saved ... we didn't do anything, and then suddenly, it stops working. Why is that? ... can you give me a diagnostic? ... What happened, man?",
       "where": "vn_d8b32bea",
       "status": "met",
-      "how": "First screen shows Receive and Transcribe passing, Save failing on the memory limit, with a why paragraph explaining the cause."
+      "how": "The first screen shows Receive and Transcribe passing, Save failing on the memory limit, and a why paragraph explaining the crash and the cause."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline: at 390 px the screen shows 127 words and no picture (point the link at a diagram, or draw one there)"
-    ],
+    "pass": true,
+    "problems": [],
     "breaches": [],
-    "summary": "Phone and laptop screens render the timeline, steps and break table without sideways overflow; the punchline box leads the page and content is readable."
+    "summary": "At 390 px the punchline, timeline and sections stack without sideways overflow; at 1280 px the timeline and three-step row read clearly, with small label and sequence-shape issues."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline: at 390 px the screen shows 127 words and no picture (point the link at a diagram, or draw one there)"
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Decide whether to approve the change that stops receipts copying whole pages, to be built this week.",
-    "ambiguous": "",
-    "note": "The decision says 'Do we stop receipts copying whole pages?' while the button says 'Yes: build it this week'; a stranger could not tell whether the team's recommendation binds or whether the fix is already in production."
+    "asked": "The card asks you to approve building the change that stops receipts copying whole pages, this week, or keep watching the memory limit.",
+    "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "dda8adb40b70ef5e",
-    "walkedAt": "2026-12-06T11:05:17Z",
+    "page": "2bd7c622fa9f7383",
+    "walkedAt": "2026-12-06T11:05:55Z",
     "steps": [
       {
         "n": 1,
