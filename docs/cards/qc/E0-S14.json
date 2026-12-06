@@ -1,0 +1,72 @@
+{
+  "row": "E0-S14",
+  "card": "docs/cards/E0-S14.md",
+  "cardSha": "6208bbcf17497c34",
+  "inputs": {
+    "card": "6208bbcf17497c34",
+    "page": "314ca35e726a9b55",
+    "rules": "c1a7854c21d10fb4",
+    "words": "158361c3f06126a1"
+  },
+  "checkedAt": "2026-12-06T19:15:54Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "Yes: plan it",
+      "where": "the card's source",
+      "status": "met",
+      "how": "Evidence page calls the crashes fixed (Called fixed box, 'Fixed. No crash in 6 hours') and adds the live watch ('We keep watching... turns red')."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Both widths show the result: a punchline box, before/after boxes with arrows, a since-live box and a checked table, with no sideways overflow and no breach of the house rules."
+  },
+  "pass": true,
+  "held": [],
+  "reader": {
+    "asked": "Do we keep the crash watch running? We recommend yes.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "314ca35e726a9b55",
+    "walkedAt": "2026-12-06T19:15:54Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9107/?focus=fixed#fixed",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod-ai/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9107/?focus=fixed#fixed",
+      "file": "E0-S14-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9107/?focus=fixed#fixed",
+      "file": "E0-S14-1280.webp"
+    }
+  ]
+}
