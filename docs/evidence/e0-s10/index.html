@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why WhatsApp notes stop saving</title><link rel="stylesheet" href="/_shell/shell.css">
+<style>
+[data-page-shell] .tl-wide { display: block; width: 100%; height: auto; }
+[data-page-shell] .tl-narrow { display: none; }
+@media (max-width: 720px) {
+  [data-page-shell] .tl-wide { display: none; }
+  [data-page-shell] .tl-narrow { display: block; }
+}
+[data-page-shell] .tl-narrow ol { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 2px solid var(--line); }
+[data-page-shell] .tl-narrow li { position: relative; margin: 0 0 1.1rem; }
+[data-page-shell] .tl-narrow li::before { content: ""; position: absolute; left: -1.86rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--warn); }
+[data-page-shell] .tl-narrow li.grew::before { background: var(--bad); border-color: var(--bad); }
+[data-page-shell] .tl-narrow li.ours::before { border-radius: 2px; background: var(--ink); border-color: var(--ink); }
+[data-page-shell] .tl-narrow .d { font: 600 .8rem/1.3 var(--sans); color: var(--muted); letter-spacing: .03em; }
+[data-page-shell] .tl-narrow .s { font: 500 .75rem/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-left: .4rem; }
+[data-page-shell] .tl-narrow { text-align: left; color: var(--ink); }
+[data-page-shell] .tl-narrow p { margin: .15rem 0 0; color: var(--ink); font-size: 1rem; }
+@media (max-width: 720px) { [data-page-shell] .flow .a { display: none; } [data-page-shell] .flow .b { flex-basis: 100%; } }
+[data-page-shell] .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .6rem 0 0; font-size: .9rem; color: var(--muted); }
+[data-page-shell] .legend i { display: inline-block; width: .75rem; height: .75rem; margin-right: .4rem; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--warn); }
+[data-page-shell] .legend i.grew { background: var(--bad); border-color: var(--bad); }
+[data-page-shell] .legend i.ours { border-radius: 2px; background: var(--ink); border-color: var(--ink); }
+[data-page-shell] .flow { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+[data-page-shell] .flow .b { flex: 1 1 9rem; border: 1px solid var(--line); padding: .7rem .8rem; background: var(--bg); }
+[data-page-shell] .flow .b.bad { border: 2px solid var(--bad); }
+[data-page-shell] .flow .b strong { display: block; font: 500 1.05rem/1.3 var(--serif); }
+[data-page-shell] .flow .b span { font-size: .88rem; color: var(--muted); }
+[data-page-shell] .flow .a { align-self: center; color: var(--faint); font-size: 1.2rem; }
+[data-page-shell] .ok { color: var(--accent); font-weight: 600; }
+[data-page-shell] .no { color: var(--bad); font-weight: 600; }
+[data-page-shell] .bar { display: flex; height: 2.2rem; border: 1px solid var(--line); margin: .5rem 0 .3rem; }
+[data-page-shell] .bar div { display: flex; align-items: center; padding: 0 .6rem; font-size: .85rem; white-space: nowrap; overflow: hidden; }
+[data-page-shell] .bar .copies { background: var(--bad); color: var(--bg); }
+[data-page-shell] .bar .real { background: var(--stage); color: var(--ink); }
+[data-page-shell] table { width: 100%; border-collapse: collapse; font-size: .93rem; margin: .8rem 0; }
+[data-page-shell] th, [data-page-shell] td { text-align: left; vertical-align: top; padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+[data-page-shell] th { font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 720px) {
+  [data-page-shell] table, [data-page-shell] tbody, [data-page-shell] tr, [data-page-shell] td { display: block; }
+  [data-page-shell] thead { display: none; }
+  [data-page-shell] tr { border-bottom: 1px solid var(--line); padding: .5rem 0; }
+  [data-page-shell] td { border: 0; padding: .15rem 0; }
+  [data-page-shell] td[data-l]::before { content: attr(data-l) ": "; color: var(--faint); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+}
+[data-page-shell] .decide { border: 2px solid var(--accent); padding: 1rem 1.1rem; margin: 1rem 0; }
+[data-page-shell] .decide h3 { margin-top: 0; }
+[data-page-shell] dl.kv { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem 1rem; margin: .6rem 0 0; }
+[data-page-shell] dl.kv dt { color: var(--muted); font-weight: 600; font-size: .9rem; }
+[data-page-shell] dl.kv dd { margin: 0; }
+@media (max-width: 520px) { [data-page-shell] dl.kv { grid-template-columns: 1fr; } [data-page-shell] dl.kv dd { margin-bottom: .5rem; } }
+</style>
+</head>
+<body data-page-shell>
+<main class="ps-page">
+<header class="ps-head"><p class="ps-kicker">E0-S10 · 2026-12-06</p><h1>Why WhatsApp notes stop saving</h1></header>
+<p class="ps-punch">Today your notes reached Zenod and were turned into text, but the save step failed: your memory has grown past the server's fixed memory limit, so Zenod crashed on every start. Six breaks since 23 Nov, and in four of them we changed nothing. Things around Zenod changed instead.</p>
+
+<div class="ps-slot" id="timeline">
+<svg class="tl-wide" viewBox="0 0 1000 360" role="img" aria-label="Timeline of six breaks of the WhatsApp to memory path from 23 Nov to 6 Dec, by step">
+  <g font-family="Instrument Sans, system-ui, sans-serif" font-size="14" fill="#18211c">
+    <!-- lanes -->
+    <text x="12" y="76" font-weight="600">1 Receive</text><text x="12" y="94" font-size="12" fill="#4a554e">WhatsApp to Zenod</text>
+    <text x="12" y="166" font-weight="600">2 Transcribe</text><text x="12" y="184" font-size="12" fill="#4a554e">voice to text</text>
+    <text x="12" y="256" font-weight="600">3 Save</text><text x="12" y="274" font-size="12" fill="#4a554e">into your memory</text>
+    <line x1="150" y1="80" x2="985" y2="80" stroke="#c9c1ae"/>
+    <line x1="150" y1="170" x2="985" y2="170" stroke="#c9c1ae"/>
+    <line x1="150" y1="260" x2="985" y2="260" stroke="#c9c1ae"/>
+    <!-- axis: x = 170 + (day-23)*60 -->
+    <line x1="150" y1="315" x2="985" y2="315" stroke="#18211c"/>
+    <g font-size="12" fill="#4a554e" text-anchor="middle">
+      <text x="170" y="335">23 Nov</text><text x="290" y="335">25</text><text x="410" y="335">27</text><text x="530" y="335">29</text><text x="650" y="335">1 Dec</text><text x="770" y="335">3</text><text x="950" y="335">6 Dec</text>
+    </g>
+    <g stroke="#18211c"><line x1="170" y1="311" x2="170" y2="319"/><line x1="290" y1="311" x2="290" y2="319"/><line x1="410" y1="311" x2="410" y2="319"/><line x1="530" y1="311" x2="530" y2="319"/><line x1="650" y1="311" x2="650" y2="319"/><line x1="770" y1="311" x2="770" y2="319"/><line x1="950" y1="311" x2="950" y2="319"/></g>
+    <!-- 23 Nov: credits out (outside) -->
+    <circle cx="170" cy="170" r="9" fill="#f6f2e9" stroke="#8a4b1c" stroke-width="3"/>
+    <text x="170" y="140" text-anchor="middle" font-size="13">Paid transcriber</text><text x="170" y="155" text-anchor="middle" font-size="13">ran out of credit</text>
+    <!-- 23 Nov: 2 h cap (ours) -->
+    <rect x="196" y="181" width="16" height="16" fill="#18211c"/>
+    <text x="204" y="214" text-anchor="middle" font-size="13">2-hour note</text><text x="204" y="229" text-anchor="middle" font-size="13">over our limit</text>
+    <!-- 25 Nov: RangeError (ours) -->
+    <rect x="282" y="162" width="16" height="16" fill="#18211c"/>
+    <text x="300" y="140" text-anchor="middle" font-size="13">New transcriber</text><text x="300" y="155" text-anchor="middle" font-size="13">shipped with a bug</text>
+    <!-- 29 Nov: heap (grew) -->
+    <circle cx="530" cy="260" r="10" fill="#8a1f1f"/>
+    <text x="530" y="230" text-anchor="middle" font-size="13">Memory too big:</text><text x="530" y="245" text-anchor="middle" font-size="13">one crash</text>
+    <!-- 1 Dec: 405 (outside) -->
+    <circle cx="650" cy="80" r="9" fill="#f6f2e9" stroke="#8a4b1c" stroke-width="3"/>
+    <text x="650" y="50" text-anchor="middle" font-size="13">WhatsApp changed</text><text x="650" y="65" text-anchor="middle" font-size="13">its app version</text>
+    <!-- 6 Dec: heap loop (grew) -->
+    <circle cx="950" cy="260" r="12" fill="#8a1f1f"/>
+    <text x="935" y="226" text-anchor="end" font-size="13" font-weight="600">Today: memory too big,</text><text x="935" y="241" text-anchor="end" font-size="13" font-weight="600">crash on every start</text>
+    <!-- same ceiling bracket -->
+    <path d="M530 276 Q740 306 950 276" fill="none" stroke="#8a1f1f" stroke-dasharray="4 4"/>
+    <text x="740" y="291" text-anchor="middle" font-size="12" fill="#8a1f1f">same limit, hit again (first time 13 Nov)</text>
+  </g>
+</svg>
+<div class="tl-narrow" aria-label="Timeline of six breaks, by date">
+<ol>
+<li><span class="d">23 Nov</span><span class="s">Transcribe</span><p>Paid transcriber ran out of credit</p></li>
+<li class="ours"><span class="d">23 Nov</span><span class="s">Transcribe</span><p>A 2-hour note was over our own limit</p></li>
+<li class="ours"><span class="d">25 Nov</span><span class="s">Transcribe</span><p>Our new transcriber shipped with a bug</p></li>
+<li class="grew"><span class="d">29 Nov</span><span class="s">Save</span><p>Memory too big for the server: one crash</p></li>
+<li><span class="d">1 Dec</span><span class="s">Receive</span><p>WhatsApp changed its app version</p></li>
+<li class="grew"><span class="d">6 Dec, today</span><span class="s">Save</span><p><strong>Memory too big: crash on every start</strong></p></li>
+</ol>
+</div>
+<p class="legend"><span><i class="grew"></i>Your memory grew</span><span><i></i>A service outside changed</span><span><i class="ours"></i>We changed something</span></p>
+</div>
+
+<div class="ps-body">
+
+<h2 id="today">1. Today: the save step failed</h2>
+<div class="flow">
+  <div class="b"><strong>Receive <span class="ok">✓</span></strong><span>Your 3 notes of 10:17 to 10:28 UTC reached the WhatsApp line</span></div>
+  <div class="a">→</div>
+  <div class="b"><strong>Transcribe <span class="ok">✓</span></strong><span>No transcription failed today</span></div>
+  <div class="a">→</div>
+  <div class="b bad"><strong>Save <span class="no">✗</span></strong><span>Zenod's server crashed every 100 seconds, so you got "Still saving", then "couldn't save"</span></div>
+</div>
+<p><strong>Why.</strong> Each time Zenod starts, it reads your whole memory to build its search index. Since about 03:00 UTC today that read no longer fits in the server's 448 MB memory limit, so Zenod ran out of memory about 100 seconds after each start and restarted. At first only at the top of each hour, without a break since 10:28 UTC. That is exactly when your notes came in. Nothing was deployed: the last release was 3 Dec.</p>
+<p><strong>What grew.</strong> Your memory folder is 180 MB, and 146 MB of it is not your words. Every time a note is filed into a topic page, Zenod keeps a receipt, and the receipt holds a full copy of that page. Your Housing page is 0.5 MB, so every house note adds another 0.5 MB copy. Receipts averaged 45 KB in mid-November and 450 KB in December.</p>
+<div class="bar" role="img" aria-label="180 MB memory folder: 146 MB receipt copies, 34 MB everything else"><div class="copies" style="width:81%">146 MB receipt copies</div><div class="real" style="width:19%">34 MB everything else</div></div>
+<p style="font-size:.88rem;color:var(--muted)">Your memory folder today, 180 MB. In the last week it grew about 7 MB a day, almost all of it copies.</p>
+<p id="now"><strong>Where it stands now.</strong> The read is fixed: it now takes 8 files at a time instead of all at once, and peak memory falls from 243 MB to 100 MB on a copy of your memory. The fix was merged at 10:46 UTC and goes to production as soon as its image is built. Your 3 notes are held on the WhatsApp line and are saved by the team once production takes the fix, then confirmed to you on WhatsApp.</p>
+
+<h2 id="breaks">2. Every break since 23 Nov</h2>
+<table>
+<thead><tr><th>When, UTC</th><th>Step</th><th>What broke and why</th><th>Did we change anything?</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="When">23 Nov</td><td data-l="Step">Transcribe</td><td data-l="Why">Long notes got no reply. The paid transcriber's credit ran out on 22 Nov, and the free backup was very slow.</td><td data-l="Changed">No, the credit ran out</td><td data-l="Fix">23 Nov: long notes go to our own free transcriber in parts. 1 Dec: the paid one is gone for good.</td></tr>
+<tr><td data-l="When">23 Nov</td><td data-l="Step">Transcribe</td><td data-l="Why">Your 2-hour note about the Altamira video never reached your memory. It was over our 2-hour limit.</td><td data-l="Changed">Our own old limit</td><td data-l="Fix">24 Nov: the note was recovered and filed. Notes of any length now go in parts.</td></tr>
+<tr><td data-l="When">25 Nov, 14:47 to 18:45</td><td data-l="Step">Transcribe</td><td data-l="Why">Every voice note failed. The new ElevenLabs transcriber had a bug with notes whose length is not a whole number of seconds, and our tests only used whole numbers.</td><td data-l="Changed">Yes, our release</td><td data-l="Fix">25 Nov 18:45: fixed. Your note was recovered and filed.</td></tr>
+<tr><td data-l="When">29 Nov, 02:47</td><td data-l="Step">Save</td><td data-l="Why">Zenod crashed once, out of memory, after 13 hours up. Overlapping searches each built their own copy of your memory.</td><td data-l="Changed">No, your memory grew</td><td data-l="Fix">29 Nov 10:52: one shared copy instead of many.</td></tr>
+<tr><td data-l="When">1 Dec, 00:17 to 00:57</td><td data-l="Step">Receive</td><td data-l="Why">WhatsApp refused our line as "client too old". WhatsApp moved on, and we were reading its version from an old list.</td><td data-l="Changed">No, WhatsApp changed</td><td data-l="Fix">1 Dec 00:57: we read the version from WhatsApp itself. You sent nothing in that window.</td></tr>
+<tr><td data-l="When">6 Dec, from 02:59</td><td data-l="Step">Save</td><td data-l="Why">Zenod crashed on every start, out of memory. Reading your whole memory at once no longer fits in the limit.</td><td data-l="Changed">No, your memory grew</td><td data-l="Fix">Merged 10:46, going live: read 8 files at a time.</td></tr>
+</tbody>
+</table>
+
+<h2 id="pattern">Why it breaks when nobody touched it</h2>
+<p>Four of the six breaks came with no change from us. Things around Zenod moved: a credit ran out, WhatsApp updated, and your memory kept growing. The biggest pattern is the last one. The server has a fixed memory limit, and your memory grows every day, mostly with copies. We hit that limit on 13 Nov, 29 Nov and today. Each fix made Zenod use less memory, but the folder kept growing toward the limit again.</p>
+
+<h2 id="change">3. The one change that stops it</h2>
+<div class="decide">
+<h3>Stop each receipt from keeping a full copy of the page</h3>
+<dl class="kv">
+<dt>What</dt><dd>When a note is safely filed, its receipt keeps a short fingerprint of each page it touched, not the whole page. The full page is already in your memory's history. We also slim the 860 old receipts the same way.</dd>
+<dt>Effect</dt><dd>Your memory folder drops from about 180 MB to about 30 MB and grows only with what you say, about 0.2 MB a day instead of 7. The memory limit stops coming back closer every week.</dd>
+<dt>Cost</dt><dd>About half a day of team work. No money and no new service.</dd>
+<dt>Rollback</dt><dd>Undo the code change, and restore the old receipts from your memory's history with one step. Nothing of yours is deleted: your notes and pages stay as they are.</dd>
+<dt>Not covered</dt><dd>Outside changes, like WhatsApp updating or a credit running out. The team already gets an alert for those within 15 to 60 minutes.</dd>
+</dl>
+<p style="margin-bottom:0"><strong>Our recommendation: yes, do it this week.</strong> It removes the cause behind the two worst breaks, today's and 29 Nov.</p>
+</div>
+
+<p style="font-size:.88rem;color:var(--muted)">Sources: today's crash logs of Zenod production, read only. The team's notes on each break: <a href="http://vps3.taild81fbb.ts.net:9011/#note">25 Nov</a> and <a href="http://vps3.taild81fbb.ts.net:8921/a12/?focus=what-you-hear#what-you-hear">29 Nov to 1 Dec</a>. Receipt sizes were measured on a copy of your memory folder.</p>
+</div>
+<p class="ps-foot">E0-S10 keeps this page · one shared page shell (E75-S5)</p>
+</main>
+</body></html>
