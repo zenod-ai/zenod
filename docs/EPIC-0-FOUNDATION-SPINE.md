@@ -166,6 +166,7 @@ Older decisions (D1–D21): [history](archive/EPIC-0-FOUNDATION-HISTORY-2026-10.
 |  | 2026-12-06 | accepted | E0-S9 ready on Jordi's ask (L-37, Team desk: "See error what's up 📎 Attachments (1): Jordi attached this file to his message. Open each one before you answer: downlo"; request ch_8be0ba8d) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
 | — | 2026-12-06 | accepted | E0-S9 holds his words from voice note vn_d8b32bea (request vn_d8b32bea): "I keep getting errors on WhatsApp saying that the memory cannot be saved. Um, this happens quite often ... we didn't do anything, and then suddenly, it stops working. Why is that? ... can you give me a diagnostic?" | his words on the row (L-37) | — | — | — |
 | 2026-12-06 | 2026-12-06 | told | E0-S10 ready notice: Jordi was told at 11:08Z by WhatsApp that it is ready, where: The six breaks on one timeline | You asked for it; the card leads its section of his inbox (E48-S125) | none | https://cloud.epicteam.app/api/notify/ready | never |
+| — | 2026-12-06 | accepted | E0-S10 holds his words from voice note vn_d8b32bea (request vn_d8b32bea): "I keep getting errors on WhatsApp saying that the memory cannot be saved ... can you give me a diagnostic?"; delivered and in his review (http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline); the 3 held notes stay on E0-S9 (active) | his words on the row (L-37) | — | — | — |
 
 ## Operating Learnings
 
