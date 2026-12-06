@@ -172,6 +172,7 @@ Older decisions (D1–D21): [history](archive/EPIC-0-FOUNDATION-HISTORY-2026-10.
 |  | 2026-12-06 | accepted | E0-S11 ready on Jordi's ask (L-37, Team desk: "🎙 Voice note (Chat), 2026-12-06 11:19Z · 0 min 25 s · $0.0000 (scribe_v1) · vn_716e668c Audio: https://cloud.epicteam.a"; request vn_716e668c) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
 | — | 2026-12-06 | accepted | E0-S12 holds his words from voice notes vn_0c14d1ed and vn_21571830 (request vn_0c14d1ed, request vn_21571830): "I want to answer yes, go ahead ... It cannot save new memories because it has no room ... What could be more urgent than this, man?" and "Total clarity ... Dispatch the fix, bro. Dispatch it."; readied by the desk on his yes (L-37) | his words on the row (L-37) | — | — | — |
 | — | 2026-12-06 | accepted | E0-S11 holds his words from voice note vn_716e668c (request vn_716e668c): "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub?"; delivered and in his review (http://vps3.taild81fbb.ts.net:9106/?focus=now#now); the fingerprint change is E0-S12 (active) | his words on the row (L-37) | — | — | — |
+| — | 2026-12-06 | accepted | E0-S12 holds his words from chat with screenshot att_838571e1026d (request ch_8be0ba8d): "See error what's up" (WhatsApp: "I couldn't save that voice note yet"); E0-S9 closed, the lasting fix is this row | his words on the row (L-37) | — | — | — |
 
 ## Operating Learnings
 
