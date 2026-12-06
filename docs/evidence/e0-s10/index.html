@@ -120,8 +120,8 @@
 </div>
 <p><strong>Why.</strong> Each time Zenod starts, it reads your whole memory to build its search index. Since about 03:00 UTC today that read no longer fits in the server's 448 MB memory limit, so Zenod ran out of memory about 100 seconds after each start and restarted. At first only at the top of each hour, without a break since 10:28 UTC. That is exactly when your notes came in. Nothing was deployed: the last release was 3 Dec.</p>
 <p><strong>What grew.</strong> Your memory folder is 180 MB, and 146 MB of it is not your words. Every time a note is filed into a topic page, Zenod keeps a receipt, and the receipt holds a full copy of that page. Your Housing page is 0.5 MB, so every house note adds another 0.5 MB copy. Receipts averaged 45 KB in mid-November and 450 KB in December.</p>
-<div class="bar" role="img" aria-label="180 MB memory folder: 146 MB receipt copies, 34 MB everything else"><div class="copies" style="width:81%">146 MB receipt copies</div><div class="real" style="width:19%">34 MB everything else</div></div>
-<p style="font-size:.88rem;color:var(--muted)">Your memory folder today, 180 MB. In the last week it grew about 7 MB a day, almost all of it copies.</p>
+<div class="bar" role="img" aria-label="180 MB memory folder: 146 MB receipt copies, 34 MB everything else"><div class="copies" style="width:81%">146 MB copies</div><div class="real" style="width:19%">34 MB</div></div>
+<p style="font-size:.88rem;color:var(--muted)">Your memory folder today, 180 MB: 146 MB of receipt copies, 34 MB of everything else. In the last week it grew about 7 MB a day, almost all of it copies.</p>
 <p id="now"><strong>Where it stands now.</strong> The read is fixed: it now takes 8 files at a time instead of all at once, and peak memory falls from 243 MB to 100 MB on a copy of your memory. The fix was merged at 10:46 UTC and goes to production as soon as its image is built. Your 3 notes are held on the WhatsApp line and are saved by the team once production takes the fix, then confirmed to you on WhatsApp.</p>
 
 <h2 id="breaks">2. Every break since 23 Nov</h2>
