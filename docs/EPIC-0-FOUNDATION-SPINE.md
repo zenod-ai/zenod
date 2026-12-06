@@ -163,6 +163,7 @@ Older decisions (D1–D21): [history](archive/EPIC-0-FOUNDATION-HISTORY-2026-10.
 |  | 2026-12-01 | accepted | E0-S6 ready on Jordi's ask (L-37, Team desk: "Zenod seems down on WhatsApp can you diagnose?"; request ch_23c1c1bd) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
 | — | 2026-12-01 | accepted | E0-S8 holds his words from note e-80cb3e (request e-80cb3e, 18:38Z): "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes." | his words on the row (L-37) | — | — | — |
 |  | 2026-12-06 | accepted | E0-S9 ready on Jordi's ask (L-37, Team desk: "See error what's up 📎 Attachments (1): Jordi attached this file to his message. Open each one before you answer: downlo"; request ch_8be0ba8d) | Jordi's ask is his ready stamp: the Delivery manager's next wake works it |  | console commit | — |
+| — | 2026-12-06 | accepted | E0-S9 holds his words from voice note vn_d8b32bea (request vn_d8b32bea): "I keep getting errors on WhatsApp saying that the memory cannot be saved. Um, this happens quite often ... we didn't do anything, and then suddenly, it stops working. Why is that? ... can you give me a diagnostic?" | his words on the row (L-37) | — | — | — |
 
 ## Operating Learnings
 
