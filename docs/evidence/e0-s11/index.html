@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your memory's storage now</title><link rel="stylesheet" href="/_shell/shell.css">
+<style>
+[data-page-shell] .flow { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .4rem; }
+[data-page-shell] .flow .b { flex: 1 1 11rem; border: 1px solid var(--line); padding: .8rem .9rem; background: var(--bg); }
+[data-page-shell] .flow .b.home { border: 2px solid var(--accent); }
+[data-page-shell] .flow .b .k { display: block; font: 600 .75rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+[data-page-shell] .flow .b strong { display: block; font: 500 1.15rem/1.3 var(--serif); margin: .2rem 0; }
+[data-page-shell] .flow .b .n { font: 500 1.6rem/1.2 var(--serif); color: var(--ink); }
+[data-page-shell] .flow .b span.s { display: block; font-size: .88rem; color: var(--muted); margin-top: .25rem; }
+[data-page-shell] .flow .a { align-self: center; color: var(--faint); font-size: 1.3rem; }
+@media (max-width: 720px) { [data-page-shell] .flow .a { display: block; width: 100%; text-align: center; transform: rotate(90deg); line-height: 1; } [data-page-shell] .flow .b { flex-basis: 100%; } }
+[data-page-shell] .bar { display: flex; height: 2.3rem; border: 1px solid var(--line); margin: .5rem 0 .3rem; }
+[data-page-shell] .bar div { display: block; line-height: 2.2rem; padding: 0 .6rem; font-size: .85rem; white-space: nowrap; overflow: hidden; }
+[data-page-shell] .bar .copies { background: var(--bad); color: var(--bg); }
+[data-page-shell] .bar .real { background: var(--accent); color: var(--bg); }
+[data-page-shell] .bar .empty { background: transparent; }
+[data-page-shell] .cap { font-size: .9rem; color: var(--muted); margin: 0 0 1rem; }
+[data-page-shell] dl.qa { margin: .6rem 0 0; }
+[data-page-shell] dl.qa dt { font: 500 1.1rem/1.35 var(--serif); margin-top: 1rem; }
+[data-page-shell] dl.qa dd { margin: .25rem 0 0; }
+[data-page-shell] .ok { color: var(--accent); font-weight: 600; }
+[data-page-shell] .no { color: var(--bad); font-weight: 600; }
+[data-page-shell] .live { font-size: .85rem; color: var(--faint); }
+</style>
+</head>
+<body data-page-shell>
+<main class="ps-page">
+<header class="ps-head"><p class="ps-kicker">E0-S11 · live, measured every 15 minutes</p><h1>Your memory's storage now</h1></header>
+<p class="ps-punch">Yes, your memory lives in GitHub, in a private repo, not Google Drive. It holds <b data-k="vault.totalMB">179</b> MB, and <b data-k="vault.receiptsMB">161</b> MB of that is filing receipts copying whole pages. Disk space is fine. What breaks is the server's working memory, which reads that copy.</p>
+
+<div class="ps-slot" id="now">
+<div class="flow" role="img" aria-label="Where your memory lives: WhatsApp note, then the Zenod server's working copy, then GitHub, its home">
+  <div class="b"><span class="k">1 You send</span><strong>A WhatsApp note</strong><span class="s">Zenod turns it into text.</span></div>
+  <div class="a">→</div>
+  <div class="b" id="server"><span class="k">2 Zenod's server</span><strong>A working copy</strong>
+    <span class="n"><span data-k="server.ramUsedMB">120</span> of <span data-k="server.ramLimitMB">640</span> MB</span>
+    <span class="s">working memory in use now. Disk free: <span data-k="server.diskFreeGB">46</span> GB.</span>
+    <span class="s">Right now: <span data-k="server.status">Up 25 seconds</span>. Crashed starts, of its last <span data-k="server.tasksShown">5</span>: <span data-k="server.crashesShown">3</span>.</span></div>
+  <div class="a">→</div>
+  <div class="b home" id="github"><span class="k">3 Its home</span><strong>GitHub, private</strong>
+    <span class="n"><span data-k="github.packedMB">31.7</span> MB</span>
+    <span class="s">stored, compressed, with its history.</span>
+    <span class="s">Last saved: <span data-k="github.lastPush" data-fmt="time">6 Dec 02:02 UTC</span>.</span></div>
+</div>
+<p class="live">Measured <span data-k="at" data-fmt="time">6 Dec 11:22 UTC</span>. Refresh the page for the newest numbers.</p>
+</div>
+
+<h2 id="size">What your memory is made of</h2>
+<div class="bar" id="bar" aria-label="Memory size by kind">
+  <div class="copies" style="flex: 161">Receipts <span data-k="vault.receiptsMB">161</span> MB</div>
+  <div class="real" style="flex: 18">Notes</div>
+</div>
+<p class="cap"><span data-k="vault.receipts">1287</span> filing receipts, <span data-k="vault.receiptsMB">161</span> MB. Your <span data-k="vault.notes">1935</span> real notes and pages, <span data-k="vault.notesMB">17.8</span> MB.</p>
+<p>After the fingerprint change on the last card, receipts keep a short fingerprint instead of whole pages. Your memory would shrink to about the green part.</p>
+<div class="bar" aria-label="Memory size after the fingerprint change">
+  <div class="real" style="flex: 20">About <span data-k="after">20</span> MB</div>
+  <div class="empty" style="flex: 159"></div>
+</div>
+
+<h2 id="answers">Your questions</h2>
+<dl class="qa">
+  <dt>Is the storage saved in GitHub?</dt>
+  <dd><span class="ok">Yes.</span> GitHub is the home of your memory. Every save is a commit there. Nothing was lost.</dd>
+  <dt>Or Google Drive?</dt>
+  <dd><span class="no">No.</span> Drive is an option for hosted customers who pick it. Yours has always been GitHub.</dd>
+  <dt>So what is the storage problem?</dt>
+  <dd>It is not disk space. The server keeps a full working copy, so it can search your notes. To save, it read that whole copy at once. That passed its <span data-k="server.ramLimitMB">640</span> MB working-memory limit, and it crashed.</dd>
+  <dt>Should we keep just a fingerprint locally?</dt>
+  <dd>Almost. Search needs the real notes, so the server keeps those. The receipts are what should become fingerprints. That shrinks both the GitHub copy and the server copy, from <span data-k="vault.totalMB">179</span> MB to about 20.</dd>
+</dl>
+<p class="live" id="saves">Your three held voice notes from this morning are being saved by the fix already under way. Saves resume as soon as it is live.</p>
+</main>
+<script>
+(function () {
+  function get(o, k) { return k.split('.').reduce(function (a, p) { return a == null ? a : a[p]; }, o); }
+  function fmt(v, f) {
+    if (f !== 'time') return String(v);
+    var d = new Date(v); if (isNaN(d)) return String(v);
+    return d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+  fetch('data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.server && d.server.ramUsedMB == null) d.server.ramUsedMB = 'not measured, restarting,';
+    d.after = Math.round((get(d, 'vault.notesMB') || 18) + 2);
+    document.querySelectorAll('[data-k]').forEach(function (el) {
+      var v = get(d, el.getAttribute('data-k')); if (v != null) el.textContent = fmt(v, el.getAttribute('data-fmt'));
+    });
+    var r = get(d, 'vault.receiptsMB'), n = get(d, 'vault.notesMB');
+    if (r && n) { var b = document.querySelectorAll('#bar div'); b[0].style.flex = r; b[1].style.flex = n; }
+  }).catch(function () {});
+})();
+</script>
+</body></html>
