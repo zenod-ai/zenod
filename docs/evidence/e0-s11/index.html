@@ -22,28 +22,72 @@
 [data-page-shell] .ok { color: var(--accent); font-weight: 600; }
 [data-page-shell] .no { color: var(--bad); font-weight: 600; }
 [data-page-shell] .live { font-size: .85rem; color: var(--faint); }
+[data-page-shell] .dg { display: block; width: 100%; height: auto; margin: .6rem 0 .2rem; }
+[data-page-shell] .dg-narrow { display: none; max-width: 420px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) { [data-page-shell] .dg-wide { display: none; } [data-page-shell] .dg-narrow { display: block; } }
+[data-page-shell] .dg .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+[data-page-shell] .dg .box.home { stroke: var(--accent); stroke-width: 3; }
+[data-page-shell] .dg .ln { stroke: var(--faint); stroke-width: 2; }
+[data-page-shell] .dg .f-faint { fill: var(--faint); }
+[data-page-shell] .dg .track { fill: var(--stage); stroke: var(--line); }
+[data-page-shell] .dg .fill { fill: var(--accent); }
+[data-page-shell] .dg text { font-family: var(--sans); fill: var(--ink); }
+[data-page-shell] .dg .k { font-size: 13px; font-weight: 600; letter-spacing: .06em; fill: var(--faint); }
+[data-page-shell] .dg .h { font-family: var(--serif); font-size: 24px; }
+[data-page-shell] .dg .n { font-family: var(--serif); font-size: 34px; }
+[data-page-shell] .dg .s { font-size: 15px; fill: var(--muted); }
+[data-page-shell] .bar .real.after { flex: 0 0 auto; min-width: 7.5rem; }
 </style>
 </head>
 <body data-page-shell>
 <main class="ps-page">
 <header class="ps-head"><p class="ps-kicker">E0-S11 · live, measured every 15 minutes</p><h1>Your memory's storage now</h1></header>
-<p class="ps-punch">Yes, your memory lives in GitHub, in a private repo, not Google Drive. It holds <b data-k="vault.totalMB">179</b> MB, and <b data-k="vault.receiptsMB">161</b> MB of that is filing receipts copying whole pages. Disk space is fine. What breaks is the server's working memory, which reads that copy.</p>
+<p class="ps-punch">Yes, your memory lives in GitHub, not Google Drive. Disk space is fine. What breaks is the server's working memory, which reads a <b data-k="vault.totalMB">179</b> MB copy.</p>
 
 <div class="ps-slot" id="now">
-<div class="flow" role="img" aria-label="Where your memory lives: WhatsApp note, then the Zenod server's working copy, then GitHub, its home">
-  <div class="b"><span class="k">1 You send</span><strong>A WhatsApp note</strong><span class="s">Zenod turns it into text.</span></div>
-  <div class="a">→</div>
-  <div class="b" id="server"><span class="k">2 Zenod's server</span><strong>A working copy</strong>
-    <span class="n"><span data-k="server.ramUsedMB">120</span> of <span data-k="server.ramLimitMB">640</span> MB</span>
-    <span class="s">working memory in use now. Disk free: <span data-k="server.diskFreeGB">46</span> GB.</span>
-    <span class="s">Right now: <span data-k="server.status">Up 25 seconds</span>. Crashed starts, of its last <span data-k="server.tasksShown">5</span>: <span data-k="server.crashesShown">3</span>.</span></div>
-  <div class="a">→</div>
-  <div class="b home" id="github"><span class="k">3 Its home</span><strong>GitHub, private</strong>
-    <span class="n"><span data-k="github.packedMB">31.7</span> MB</span>
-    <span class="s">stored, compressed, with its history.</span>
-    <span class="s">Last saved: <span data-k="github.lastPush" data-fmt="time">6 Dec 02:02 UTC</span>.</span></div>
-</div>
-<p class="live">Measured <span data-k="at" data-fmt="time">6 Dec 11:22 UTC</span>. Refresh the page for the newest numbers.</p>
+<svg class="dg dg-wide" viewBox="0 0 1000 300" role="img" aria-label="Where your memory lives: your WhatsApp note goes to the Zenod server's working copy, which saves to GitHub, its home">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="40" width="250" height="210" class="box"/>
+  <text x="135" y="80" class="k" text-anchor="middle">1 YOU SEND</text>
+  <text x="135" y="125" class="h" text-anchor="middle">A WhatsApp note</text>
+  <text x="135" y="160" class="s" text-anchor="middle">Zenod turns it into text</text>
+  <line x1="262" y1="145" x2="318" y2="145" class="ln" marker-end="url(#ar)"/>
+  <rect x="325" y="40" width="330" height="210" class="box"/>
+  <text x="490" y="80" class="k" text-anchor="middle">2 ZENOD'S SERVER, A WORKING COPY</text>
+  <text x="490" y="130" class="n" text-anchor="middle"><tspan data-k="server.ramUsedMB">108</tspan> of <tspan data-k="server.ramLimitMB">640</tspan> MB</text>
+  <text x="490" y="160" class="s" text-anchor="middle">working memory in use now</text>
+  <rect x="365" y="178" width="250" height="12" class="track"/>
+  <rect x="365" y="178" width="42" height="12" class="fill" id="ramfill"/>
+  <text x="490" y="222" class="s" text-anchor="middle">Disk free <tspan data-k="server.diskFreeGB">46</tspan> GB, not the problem</text>
+  <line x1="657" y1="145" x2="713" y2="145" class="ln" marker-end="url(#ar)"/>
+  <rect x="720" y="40" width="270" height="210" class="box home"/>
+  <text x="855" y="80" class="k" text-anchor="middle">3 ITS HOME, GITHUB</text>
+  <text x="855" y="130" class="n" text-anchor="middle"><tspan data-k="github.packedMB">31.7</tspan> MB</text>
+  <text x="855" y="160" class="s" text-anchor="middle">private, with all its history</text>
+  <text x="855" y="200" class="s" text-anchor="middle">Last saved <tspan data-k="github.lastPush" data-fmt="time">6 Dec 02:02</tspan></text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 360 560" role="img" aria-label="Where your memory lives, top to bottom: WhatsApp note, the server's working copy, GitHub">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="10" width="340" height="110" class="box"/>
+  <text x="180" y="42" class="k" text-anchor="middle">1 YOU SEND</text>
+  <text x="180" y="78" class="h" text-anchor="middle">A WhatsApp note</text>
+  <text x="180" y="104" class="s" text-anchor="middle">Zenod turns it into text</text>
+  <line x1="180" y1="122" x2="180" y2="150" class="ln" marker-end="url(#ar2)"/>
+  <rect x="10" y="156" width="340" height="190" class="box"/>
+  <text x="180" y="188" class="k" text-anchor="middle">2 ZENOD'S SERVER, A WORKING COPY</text>
+  <text x="180" y="232" class="n" text-anchor="middle"><tspan data-k="server.ramUsedMB">108</tspan> of <tspan data-k="server.ramLimitMB">640</tspan> MB</text>
+  <text x="180" y="260" class="s" text-anchor="middle">working memory in use now</text>
+  <rect x="40" y="276" width="280" height="12" class="track"/>
+  <rect x="40" y="276" width="47" height="12" class="fill" id="ramfill2"/>
+  <text x="180" y="324" class="s" text-anchor="middle">Disk free <tspan data-k="server.diskFreeGB">46</tspan> GB, not the problem</text>
+  <line x1="180" y1="348" x2="180" y2="376" class="ln" marker-end="url(#ar2)"/>
+  <rect x="10" y="382" width="340" height="168" class="box home"/>
+  <text x="180" y="414" class="k" text-anchor="middle">3 ITS HOME, GITHUB</text>
+  <text x="180" y="458" class="n" text-anchor="middle"><tspan data-k="github.packedMB">31.7</tspan> MB</text>
+  <text x="180" y="486" class="s" text-anchor="middle">private, with all its history</text>
+  <text x="180" y="520" class="s" text-anchor="middle">Last saved <tspan data-k="github.lastPush" data-fmt="time">6 Dec 02:02</tspan></text>
+</svg>
+<p class="live">Measured <span data-k="at" data-fmt="time">6 Dec 11:22 UTC</span>, every 15 minutes. Zenod right now: <span data-k="server.status">up</span>, and <span data-k="server.crashesShown">3</span> of its last <span data-k="server.tasksShown">5</span> starts crashed.</p>
 </div>
 
 <h2 id="size">What your memory is made of</h2>
@@ -54,7 +98,7 @@
 <p class="cap"><span data-k="vault.receipts">1287</span> filing receipts, <span data-k="vault.receiptsMB">161</span> MB. Your <span data-k="vault.notes">1935</span> real notes and pages, <span data-k="vault.notesMB">17.8</span> MB.</p>
 <p>After the fingerprint change on the last card, receipts keep a short fingerprint instead of whole pages. Your memory would shrink to about the green part.</p>
 <div class="bar" aria-label="Memory size after the fingerprint change">
-  <div class="real" style="flex: 20">About <span data-k="after">20</span> MB</div>
+  <div class="real after">About <span data-k="after">20</span> MB</div>
   <div class="empty" style="flex: 159"></div>
 </div>
 
@@ -85,6 +129,8 @@
     document.querySelectorAll('[data-k]').forEach(function (el) {
       var v = get(d, el.getAttribute('data-k')); if (v != null) el.textContent = fmt(v, el.getAttribute('data-fmt'));
     });
+    var u = get(d, 'server.ramUsedMB'), l = get(d, 'server.ramLimitMB');
+    if (typeof u === 'number' && l) { var f = Math.min(1, u / l); document.getElementById('ramfill').setAttribute('width', 250 * f); document.getElementById('ramfill2').setAttribute('width', 280 * f); }
     var r = get(d, 'vault.receiptsMB'), n = get(d, 'vault.notesMB');
     if (r && n) { var b = document.querySelectorAll('#bar div'); b[0].style.flex = r; b[1].style.flex = n; }
   }).catch(function () {});
