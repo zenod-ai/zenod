@@ -1,0 +1,83 @@
+{
+  "row": "E0-S11",
+  "card": "docs/cards/E0-S11.md",
+  "cardSha": "6166b0fc7ccbaaad",
+  "inputs": {
+    "card": "6166b0fc7ccbaaad",
+    "page": "b507dfe1ad708359",
+    "rules": "c1a7854c21d10fb4",
+    "words": "c4d9b7fd6a0e1706"
+  },
+  "checkedAt": "2026-12-06T11:25:33Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub? ... we should definitely keep just a fingerprint of it locally, but it's really in GitHub or Google Drive, right?",
+      "where": "vn_716e668c",
+      "status": "met",
+      "how": "Live page shows 108 of 640 MB in use now, GitHub private as home, and receipts 161 of 179 MB with fingerprints bringing it to about 20."
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "The green bar label in the fingerprint comparison is clipped to 'About 2' at 390 px, so the 20 MB figure is cut off. (rule 4)",
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9106/?focus=now#now: at 390 px the screen shows 106 words and no picture; at 1280 px the screen shows 183 words and no picture (point the link at a diagram, or draw one there)"
+    ],
+    "breaches": [
+      {
+        "rule": 4,
+        "width": 390,
+        "what": "The green bar label in the fingerprint comparison is clipped to 'About 2' at 390 px, so the 20 MB figure is cut off."
+      }
+    ],
+    "summary": "At 390 px the stacked flow, punchline box and diagram read cleanly, but the 'About 20 MB' bar label is truncated; at 1280 px the layout is clean."
+  },
+  "pass": false,
+  "held": [
+    "failed the visual check: The green bar label in the fingerprint comparison is clipped to 'About 2' at 390 px, so the 20 MB figure is cut off. (rule 4); evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9106/?focus=now#now: at 390 px the screen shows 106 words and no picture; at 1280 px the screen shows 183 words and no picture (point the link at a diagram, or draw one there)"
+  ],
+  "reader": {
+    "asked": "Decide whether the live storage page should stay live for you, with a recommended yes.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "b507dfe1ad708359",
+    "walkedAt": "2026-12-06T11:25:33Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9106/?focus=now#now",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod-ai/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9106/?focus=now#now",
+      "file": "E0-S11-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9106/?focus=now#now",
+      "file": "E0-S11-1280.webp"
+    }
+  ]
+}
