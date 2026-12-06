@@ -1,0 +1,88 @@
+{
+  "row": "E0-S10",
+  "card": "docs/cards/E0-S10.md",
+  "cardSha": "091e9cda3d9bb24c",
+  "inputs": {
+    "card": "091e9cda3d9bb24c",
+    "page": "516fee816ab50fbd",
+    "rules": "c1a7854c21d10fb4",
+    "words": "b25c09daec164e5e"
+  },
+  "checkedAt": "2026-12-06T11:04:03Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "words": [
+    {
+      "said": "I keep getting errors on WhatsApp saying that the memory cannot be saved ... we didn't do anything, and then suddenly, it stops working. Why is that? ... can you give me a diagnostic? ... What happened, man?",
+      "where": "vn_d8b32bea",
+      "status": "met",
+      "how": "Evidence page first screen gives today's failure: transcribe passed, save failed on memory limit, with why paragraph."
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=change#change: at 390 px the screen shows 180 words and no picture; at 1280 px the screen shows 358 words and no picture (point the link at a diagram, or draw one there)"
+    ],
+    "breaches": [],
+    "summary": "Desktop and phone pages open and fit without sideways scroll; the evidence page is readable and carries all three answers, but the card's own button row is not visible on the screenshots."
+  },
+  "pass": false,
+  "held": [
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=change#change: at 390 px the screen shows 180 words and no picture; at 1280 px the screen shows 358 words and no picture (point the link at a diagram, or draw one there)"
+  ],
+  "reader": {
+    "asked": "Decide whether to build the change that stops receipts copying whole pages this week, with the buttons Yes or No.",
+    "ambiguous": ""
+  },
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "516fee816ab50fbd",
+    "walkedAt": "2026-12-06T11:04:03Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Epic deck'",
+        "url": "https://cloud.epicteam.app/deck/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
+        "what": "open the link '25 Nov'",
+        "url": "http://vps3.taild81fbb.ts.net:9011/",
+        "result": "answered 200"
+      },
+      {
+        "n": 5,
+        "what": "open the link '29 Nov to 1 Dec'",
+        "url": "http://vps3.taild81fbb.ts.net:8921/a12/?focus=what-you-hear",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+      "file": "E0-S10-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+      "file": "E0-S10-1280.webp"
+    }
+  ]
+}
