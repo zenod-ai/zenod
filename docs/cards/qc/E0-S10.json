@@ -1,14 +1,14 @@
 {
   "row": "E0-S10",
   "card": "docs/cards/E0-S10.md",
-  "cardSha": "49f29c1e487adc89",
+  "cardSha": "ff7ae56e80904cd3",
   "inputs": {
-    "card": "49f29c1e487adc89",
-    "page": "6b27c448546cea2e",
+    "card": "ff7ae56e80904cd3",
+    "page": "dda8adb40b70ef5e",
     "rules": "c1a7854c21d10fb4",
     "words": "b25c09daec164e5e"
   },
-  "checkedAt": "2026-12-06T11:04:44Z",
+  "checkedAt": "2026-12-06T11:05:17Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,42 +16,36 @@
       "said": "I keep getting errors on WhatsApp saying that the memory cannot be saved ... we didn't do anything, and then suddenly, it stops working. Why is that? ... can you give me a diagnostic? ... What happened, man?",
       "where": "vn_d8b32bea",
       "status": "met",
-      "how": "Evidence page first screen: transcribe passed, save failed on the memory limit, with a why paragraph answering 'why is that'."
+      "how": "First screen shows Receive and Transcribe passing, Save failing on the memory limit, with a why paragraph explaining the cause."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "at 390 px: The bar label '34 MB everything else' is cut off at the right edge of the phone width, so its text is truncated. (rule 4)",
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=change#change: at 390 px the screen shows 142 words and its biggest picture covers 11% of it; at 1280 px the screen shows 269 words and its biggest picture covers 12% of it (point the link at a diagram, or draw one there)"
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline: at 390 px the screen shows 127 words and no picture (point the link at a diagram, or draw one there)"
     ],
-    "breaches": [
-      {
-        "rule": 4,
-        "width": 390,
-        "what": "The bar label '34 MB everything else' is cut off at the right edge of the phone width, so its text is truncated."
-      }
-    ],
-    "summary": "The punchline box opens the page, the timeline and bars carry the story, and the decision block fits at 1280; at 390 two bar labels are clipped at the right edge."
+    "breaches": [],
+    "summary": "Phone and laptop screens render the timeline, steps and break table without sideways overflow; the punchline box leads the page and content is readable."
   },
   "pass": false,
   "held": [
-    "failed the visual check: at 390 px: The bar label '34 MB everything else' is cut off at the right edge of the phone width, so its text is truncated. (rule 4); evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=change#change: at 390 px the screen shows 142 words and its biggest picture covers 11% of it; at 1280 px the screen shows 269 words and its biggest picture covers 12% of it (point the link at a diagram, or draw one there)"
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline: at 390 px the screen shows 127 words and no picture (point the link at a diagram, or draw one there)"
   ],
   "reader": {
-    "asked": "Do you approve stopping receipts from copying whole pages, which the team recommends doing this week (Yes or No).",
-    "ambiguous": ""
+    "asked": "Decide whether to approve the change that stops receipts copying whole pages, to be built this week.",
+    "ambiguous": "",
+    "note": "The decision says 'Do we stop receipts copying whole pages?' while the button says 'Yes: build it this week'; a stranger could not tell whether the team's recommendation binds or whether the fix is already in production."
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "6b27c448546cea2e",
-    "walkedAt": "2026-12-06T11:04:44Z",
+    "page": "dda8adb40b70ef5e",
+    "walkedAt": "2026-12-06T11:05:17Z",
     "steps": [
       {
         "n": 1,
         "what": "open the card's link",
-        "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+        "url": "http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline",
         "result": "opened"
       },
       {
@@ -83,12 +77,12 @@
   "shots": [
     {
       "width": 390,
-      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline",
       "file": "E0-S10-390.webp"
     },
     {
       "width": 1280,
-      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=change#change",
+      "url": "http://vps3.taild81fbb.ts.net:9020/?focus=timeline#timeline",
       "file": "E0-S10-1280.webp"
     }
   ]
