@@ -29,6 +29,8 @@ const IN_FLIGHT_STATE = "running" as const;
 // resumes/retries them to completion with the normal receipt. The retry bound prevents
 // a repeatedly crashing job from looping forever.
 const MAX_CAPTURE_RESUME_ATTEMPTS = 3;
+/** A save that can run again without writing its Log entry twice: a voice note (keyed by its job key) or a store with a sourceId. */
+const RERUNNABLE_CAPTURE = "(kind='media_ingest' OR (kind='store' AND COALESCE(json_extract(input_json, '$.sourceId'), '') <> ''))";
 const MAX_FILING_RESUME_ATTEMPTS = 1;
 export const TASK_JOB_LEASE_MS = 4 * 60_000;
 
@@ -445,12 +447,13 @@ export class TaskJobStore {
       // the caller resends it under the same key, as long as it carries a sourceId: capture finds an entry already
       // written under that sourceId and returns it, so the retry never writes the Log entry twice. Without this a
       // transient failure (a .git/config lock on 2026-11-11) kept the dead receipt for that key forever.
+      // E0-S12: a voice note (media_ingest) too: its Log entry is keyed by this idempotency key (captureIdentity), so
+      // a rerun finds the entry it may have written. Phylax's kept-safe retries got the dead job back for ever.
       this.db
         .prepare(
           `UPDATE task_jobs SET status='queued', attempts=0, error=NULL, owner_id=NULL, claim_token=NULL,
              lease_expires_at=NULL, updated_at=?
-           WHERE tenant_id=? AND idempotency_key=? AND kind='store' AND status IN ('error','interrupted')
-             AND COALESCE(json_extract(input_json, '$.sourceId'), '') <> ''`,
+           WHERE tenant_id=? AND idempotency_key=? AND status IN ('error','interrupted') AND ${RERUNNABLE_CAPTURE}`,
         )
         .run(now, this.tenantId, normalizedKey);
       const existing = this.db
@@ -596,6 +599,18 @@ export class TaskJobStore {
       lease_expires_at=NULL, updated_at=? WHERE tenant_id=? AND status='error'
       AND kind IN ('store','media_ingest','enrich_memory') AND error LIKE '%filing_recovery_pending%'`)
       .run(now, this.tenantId).changes);
+  }
+
+  /**
+   * E0-S12: saves a crash loop killed (each restart retried them until they gave up) run once more after the
+   * service is healthy again. Only recent ones, each at most once (swept_at), and only saves whose rerun finds the
+   * Log entry it may already have written; on 6 Dec three of Jordi's WhatsApp voice notes were lost this way.
+   */
+  requeueCrashInterruptedCaptures(sinceMs: number = 48 * 60 * 60_000, now: number = Date.now()): number {
+    return Number(this.db.prepare(`UPDATE task_jobs SET status='queued', attempts=0, error=NULL, owner_id=NULL, claim_token=NULL,
+      lease_expires_at=NULL, swept_at=?, updated_at=? WHERE tenant_id=? AND status='interrupted' AND swept_at IS NULL
+      AND error LIKE 'interrupted by a server restart (gave up%' AND updated_at>=? AND ${RERUNNABLE_CAPTURE}`)
+      .run(now, now, this.tenantId, now - sinceMs).changes);
   }
 
   /** EPIC-24 M3: the unfiled-entry sweep queued this filing job once; it does not queue it again. */
