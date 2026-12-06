@@ -54,10 +54,14 @@ Phase: tester invites are open on production e0100de1 (2026-11-12): a stranger a
 - [EPIC-11](EPIC-11-WEBMCP-ON-ZENOD-DEV.md) WebMCP on zenod.dev (active, own Delivery Manager): tools shipped; S2 trial token is its own Delivery Manager's.
 Last attempted: 2026-12-03T18:40Z DM roll-up (run_a82dd8cc): docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): the closed test runs: lines.zenod.dev answers to invite codes, sign-up needs no card and asks would-you-pay, 5 builders invited by email and 2 on X on 3 Dec, 3 not contactable; E13-S3 counts through 17 Dec ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): a false red on production health fixed (E24-M46: the smoke check read a lagging GitHub filter) ; docs/whatsapp-first-class-again-same-brain-as.md (active): the line counts itself (A13), A12 folded into agent_team E6-S304 ; this spine's E0-S8 board-memory sketch in review ; docs/EPIC-7-REAL-USER-TEST.md (active): 0 tester voice notes, Nox read 4 Dec ; the other children: no change
 Result: production 95611e0 and staging a88950b healthy, smoke 12 of 12; 3 sign-ups, 1 WhatsApp linked, 0 tester voice notes; closed test of the hosted line started
-Waiting on: nobody blocks: card E0-S8 sits in review ; Nox's first note is read on 4 Dec ; the closed test reads 17 Dec
+Waiting on: Jordi: EPIC-0-A1
 Monitoring: red with nothing moving it: 0 -> 0. Read day 4 Dec: Nox sent no voice note since the 28 Nov welcome (0 captures); counts 3 signed up, 1 linked, 0 notes. Strate… · next check 2026-12-07T12:00:00.000Z
 Next action: read whether Nox sends a first note (4 Dec) ; E13-S3 counts sign-ups and would-you-pay answers ; the WhatsApp streak to 7 clean days
 Verified at: 2026-12-03T18:40Z (cloud.zenod.dev/api/health 95611e0; smoke latest 12 of 12; child Current States read)
+
+## Waiting on
+
+- [ask EPIC-0-A1: decide @Jordi since 2026-12-06] Urgent. Your urgent ask reached the Five testers use Zenod team at 13:11 UTC: E0-S12: send Jordi the one 'saving works' WhatsApp line (worker run ended, send refused run_ended). Your ask: vn_0c14d1ed. Its manager works on it now, and the answer comes here and on WhatsApp. If it cannot answer within 10 minutes, the desk answers you itself. Where the team works on it: https://team.alpha9.io/milestones/ms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56?focus=E0-S12%3A%20send%20Jordi%20the%20one%20'saving%20works'%20WhatsApp%20line%20(wor . — label: urgent — about: E0-S12: send Jordi the one 'saving works' WhatsApp line (worker run ended, send refused run_ended) — options: Got it: nothing more to do | Not enough: say what you still need — context: his urgent ask, desk note desk/inbox/2026-12-06-zenod-e0-s12-send-jordi-the-one-saving-works-w.md — context: raised by the Team desk (urgent ask watch) through the console API; the console wrote this line
 
 ## Spine Map
 
