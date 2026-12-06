@@ -74,21 +74,26 @@ export function nameParts(name: string): string[] {
 }
 
 /** Coined names written anywhere in these texts, by key, with their written forms. */
-export function coinedNames(texts: Iterable<string>): Map<string, { parts: string[]; forms: Map<string, number> }> {
-  const out = new Map<string, { parts: string[]; forms: Map<string, number> }>();
-  for (const text of texts) {
-    for (const re of COINED_RES) {
-      for (const m of text.matchAll(re)) {
-        const parts = nameParts(m[0]);
-        const key = parts.join("");
-        if (parts.length < 2 || key.length > 24 || !parts.every(isNameWord)) continue;
-        const entry = out.get(key) ?? { parts, forms: new Map<string, number>() };
-        entry.forms.set(m[0], (entry.forms.get(m[0]) ?? 0) + 1);
-        out.set(key, entry);
-      }
+export type CoinedNames = Map<string, { parts: string[]; forms: Map<string, number> }>;
+
+export function coinedNames(texts: Iterable<string>): CoinedNames {
+  const out: CoinedNames = new Map();
+  for (const text of texts) addCoinedNames(out, text);
+  return out;
+}
+
+/** Count one text's coined names into `out` (E0-S9: a page at a time, so the vault is never held whole). */
+function addCoinedNames(out: CoinedNames, text: string): void {
+  for (const re of COINED_RES) {
+    for (const m of text.matchAll(re)) {
+      const parts = nameParts(m[0]);
+      const key = parts.join("");
+      if (parts.length < 2 || key.length > 24 || !parts.every(isNameWord)) continue;
+      const entry = out.get(key) ?? { parts, forms: new Map<string, number>() };
+      entry.forms.set(m[0], (entry.forms.get(m[0]) ?? 0) + 1);
+      out.set(key, entry);
     }
   }
-  return out;
 }
 
 /** Every spelling of a name: its words joined by nothing, a space, `_` or `-`, any case. */
@@ -144,13 +149,14 @@ export async function findNamedSubjects(vaultPath: string, today: string, files?
   const all = files ?? (await listMarkdownFiles(vaultPath));
   const captures = await readLogCaptures(vaultPath, all);
   // The vault's vocabulary of coined names: pages and every Log entry (an agent report spells a product name as well as anyone).
-  const texts: string[] = [];
+  // E0-S9: counted one page at a time. Collecting every page's text first held the whole vault on the heap (176 MB
+  // of Markdown on 6 Dec, a 400-640 MB peak), and the weekly sweep crashed production at its 448 MB guard.
+  const names: CoinedNames = new Map();
   for (const path of all) {
     if (!path.endsWith(".md") || path.startsWith("Log/")) continue;
-    texts.push(await readFile(join(vaultPath, path), "utf8").catch(() => ""));
+    addCoinedNames(names, await readFile(join(vaultPath, path), "utf8").catch(() => ""));
   }
-  for (const capture of captures.values()) texts.push(`${capture.title}\n${capture.content}`);
-  const names = coinedNames(texts);
+  for (const capture of captures.values()) addCoinedNames(names, `${capture.title}\n${capture.content}`);
 
   const recent = [...captures.values()]
     .filter(c => c.origin === "user")
