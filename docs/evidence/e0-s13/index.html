@@ -18,12 +18,16 @@
 [data-page-shell] table.t th, [data-page-shell] table.t td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
 [data-page-shell] table.t td.v { font-variant-numeric: tabular-nums; white-space: nowrap; }
 [data-page-shell] .live { font-size: .85rem; color: var(--faint); }
+[data-page-shell] .dg .good { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+[data-page-shell] .dg .bad { fill: var(--bg); stroke: var(--bad); stroke-width: 2; }
+[data-page-shell] .verdict { font: 500 1.35rem var(--serif); margin: .4rem 0; }
+[data-page-shell] .verdict.red { color: var(--bad); }
 </style>
 </head>
 <body data-page-shell>
 <main class="ps-page">
 <header class="ps-head"><p class="ps-kicker">Live, measured every 15 minutes</p><h1>Receipts slimmed to fingerprints</h1></header>
-<p class="ps-punch">Your memory shrank from 179 MB to <b data-k="vault.totalMB">36</b> MB. Receipts now keep a short fingerprint, never a whole page copy.</p>
+<p class="ps-punch">Your memory shrank from 179 MB to <b data-k="vault.totalMB">36</b> MB. Receipts now keep a short fingerprint, and Zenod has not crashed since.</p>
 
 <div class="ps-slot" id="after">
 <svg class="dg dg-wide" viewBox="0 0 1000 330" role="img" aria-label="Before, this morning: 179 MB, of which 161 MB receipts. Now: 36 MB, of which 18 MB receipts.">
@@ -69,6 +73,49 @@
 <p class="live">Measured <span data-k="at" data-fmt="time">6 Dec 19:00 UTC</span>, every 15 minutes, from your memory on GitHub and the Zenod server.</p>
 </div>
 
+
+<h2 id="fixed">Called fixed: the out-of-memory crashes</h2>
+<p class="verdict" id="verdict">Fixed. No crash in <b data-h="since">6</b> hours, since the fix went live.</p>
+<svg class="dg dg-wide" viewBox="0 0 1000 220" role="img" aria-label="Before 13:06: a crash about every 100 seconds. Fix live 6 Dec 13:06. After: no crash since.">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="20" width="300" height="180" class="bad"/>
+  <text x="160" y="55" class="k" text-anchor="middle">BEFORE, 6 DEC MORNING</text>
+  <text x="160" y="105" class="n" text-anchor="middle">every 100 s</text>
+  <text x="160" y="140" class="s" text-anchor="middle">a crash, out of memory at start</text>
+  <text x="160" y="168" class="s" text-anchor="middle">last one 11:30 UTC</text>
+  <line x1="316" y1="110" x2="372" y2="110" class="ln" marker-end="url(#ar3)"/>
+  <rect x="380" y="20" width="240" height="180" class="box"/>
+  <text x="500" y="55" class="k" text-anchor="middle">FIX LIVE</text>
+  <text x="500" y="105" class="n" text-anchor="middle">13:06</text>
+  <text x="500" y="140" class="s" text-anchor="middle">receipts keep fingerprints</text>
+  <text x="500" y="168" class="s" text-anchor="middle">start memory 412 to 96 MB</text>
+  <line x1="626" y1="110" x2="682" y2="110" class="ln" marker-end="url(#ar3)"/>
+  <rect x="690" y="20" width="300" height="180" class="good" id="afterbox"/>
+  <text x="840" y="55" class="k" text-anchor="middle">SINCE, LIVE</text>
+  <text x="840" y="105" class="n" text-anchor="middle"><tspan data-k="watch.crashes">0</tspan> crashes</text>
+  <text x="840" y="140" class="s" text-anchor="middle">up <tspan data-h="up">6</tspan> hours without a restart</text>
+  <text x="840" y="168" class="s" text-anchor="middle">peak <tspan data-k="watch.ramPeakMB">321</tspan> of <tspan data-k="server.ramLimitMB">1280</tspan> MB</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 360 520" role="img" aria-label="Before: a crash every 100 seconds. Fix live 13:06. Since: no crash.">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="f-faint"/></marker></defs>
+  <rect x="10" y="10" width="340" height="130" class="bad"/>
+  <text x="180" y="40" class="k" text-anchor="middle">BEFORE, 6 DEC MORNING</text>
+  <text x="180" y="84" class="n" text-anchor="middle">every 100 s</text>
+  <text x="180" y="114" class="s" text-anchor="middle">a crash, last one 11:30 UTC</text>
+  <line x1="180" y1="144" x2="180" y2="180" class="ln" marker-end="url(#ar4)"/>
+  <rect x="10" y="188" width="340" height="130" class="box"/>
+  <text x="180" y="218" class="k" text-anchor="middle">FIX LIVE</text>
+  <text x="180" y="262" class="n" text-anchor="middle">13:06</text>
+  <text x="180" y="292" class="s" text-anchor="middle">start memory 412 to 96 MB</text>
+  <line x1="180" y1="322" x2="180" y2="358" class="ln" marker-end="url(#ar4)"/>
+  <rect x="10" y="366" width="340" height="144" class="good" id="afterbox2"/>
+  <text x="180" y="396" class="k" text-anchor="middle">SINCE, LIVE</text>
+  <text x="180" y="440" class="n" text-anchor="middle"><tspan data-k="watch.crashes">0</tspan> crashes</text>
+  <text x="180" y="470" class="s" text-anchor="middle">up <tspan data-h="up">6</tspan> hours, no restart</text>
+  <text x="180" y="494" class="s" text-anchor="middle">peak <tspan data-k="watch.ramPeakMB">321</tspan> of <tspan data-k="server.ramLimitMB">1280</tspan> MB</text>
+</svg>
+<p>You called it fixed on 6 Dec. We keep watching: every 15 minutes this page counts crashes since the fix. If one appears, this section turns red and we reopen the problem.</p>
+
 <h2 id="checks">What we checked</h2>
 <table class="t">
   <tr><th>Check</th><th>Result</th></tr>
@@ -92,6 +139,15 @@
     document.querySelectorAll('[data-k]').forEach(function (el) {
       var v = get(d, el.getAttribute('data-k')); if (v != null) el.textContent = fmt(v, el.getAttribute('data-fmt'));
     });
+    var w = d.watch || {}, now = new Date(d.at);
+    function hrs(t) { var x = new Date(t); return isNaN(x) || isNaN(now) ? null : Math.max(0, Math.floor((now - x) / 36e5)); }
+    var hs = { since: hrs(w.fixAt), up: hrs(w.upSince) };
+    document.querySelectorAll('[data-h]').forEach(function (el) { var v = hs[el.getAttribute('data-h')]; if (v != null) el.textContent = v; });
+    if (w.crashes > 0) {
+      var vd = document.getElementById('verdict'); vd.className = 'verdict red';
+      vd.textContent = 'Not fixed: ' + w.crashes + ' crash' + (w.crashes > 1 ? 'es' : '') + ' since the fix. We reopened the problem.';
+      ['afterbox', 'afterbox2'].forEach(function (id) { document.getElementById(id).setAttribute('class', 'bad'); });
+    }
     var r = get(d, 'vault.receiptsMB'), n = get(d, 'vault.notesMB');
     if (r && n) {
       var s = 370 / 179; document.getElementById('rbar').setAttribute('width', r * s);
