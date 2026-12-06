@@ -12,8 +12,12 @@ export type FrozenTopic = ClassificationTopic & { ideaId: string };
 export type FilingOutcome = TopicFilingResult & { ideaId?: string; appliedOperationIds?: string[] };
 export interface PreparedFilingFile {
   beforeHash: string | null;
-  /** Exact approved bytes, persisted before the corresponding page mutation. */
-  after: string | null;
+  /**
+   * Exact approved bytes, persisted before the corresponding page mutation. Only a
+   * `prepared` plan replays them; a `ready` receipt keeps the fingerprint alone (E0-S12:
+   * whole page copies in every receipt grew the vault ~7 MB a day and ran the heap out).
+   */
+  after?: string | null;
   afterHash: string | null;
 }
 export interface FilingReceipt {
@@ -50,6 +54,22 @@ export function sealFilingReceipt(receipt: Omit<FilingReceipt, "filingRevision">
   return { ...receipt, filingRevision: digest(receipt) };
 }
 
+/** A ready receipt keeps each page's fingerprints, never its bytes (E0-S12). */
+export function slimFilingFiles(files: Record<string, PreparedFilingFile>): Record<string, PreparedFilingFile> {
+  return Object.fromEntries(Object.entries(files).map(([path, { beforeHash, afterHash }]) => [path, { beforeHash, afterHash }]));
+}
+
+/**
+ * E0-S12 migration: the same receipt with page copies dropped, re-sealed; null when the text is not a
+ * structurally valid ready receipt or holds no copies (prepared plans keep their bytes for replay).
+ */
+export function slimFilingReceiptText(content: string): string | null {
+  const receipt = parseFilingReceiptEnvelope(content);
+  if (!receipt || receipt.phase !== "ready" || !Object.values(receipt.files).some(file => "after" in file)) return null;
+  const { filingRevision: _previous, ...payload } = receipt;
+  return renderFilingReceipt(sealFilingReceipt({ ...payload, files: slimFilingFiles(receipt.files) }));
+}
+
 export function renderFilingReceipt(receipt: FilingReceipt): string {
   const resolved = receipt.phase === "ready" && receipt.outcomes.length > 0 && receipt.outcomes.every(topic => topic.status === "filed");
   return ["---", `status: ${resolved ? "filing-resolved" : "filing-record"}`, `evidence: ${JSON.stringify(receipt.evidenceRef)}`, "---", "",
@@ -76,7 +96,10 @@ export function parseFilingReceiptEnvelope(content: string): FilingReceipt | nul
     const ids = value.classification.topics.map(topic => topic.ideaId);
     if (ids.some(id => typeof id !== "string" || !id) || new Set(ids).size !== ids.length) return null;
     for (const [path, file] of Object.entries(value.files)) {
-      if (!safeFilingPath(path) || typeof file.after !== "string" || file.afterHash !== publicationContentHash(file.after)) return null;
+      if (!safeFilingPath(path) || !file || typeof file !== "object") return null;
+      // A prepared plan must carry the exact bytes it replays; a ready receipt may keep only the fingerprint.
+      if (file.after === undefined && value.phase === "ready") { if (typeof file.afterHash !== "string") return null; continue; }
+      if (typeof file.after !== "string" || file.afterHash !== publicationContentHash(file.after)) return null;
     }
     return value;
   } catch { return null; }

@@ -37,7 +37,7 @@ export async function recoverInterruptedFiling(deps: VaultRecoveryDeps): Promise
   if (!engine.inspectInterruptedFiling) return { status: "unsupported" };
   let state = await engine.inspectInterruptedFiling();
   if (!state.interrupted) {
-    const requeued = deps.store.requeueFilingRecoveryBlocked();
+    const requeued = (deps.store.requeueFilingRecoveryBlocked() + deps.store.requeueCrashInterruptedCaptures());
     if (requeued) { log("vault clean; retried blocked jobs", { requeued }); deps.kick(); }
     return { status: "clean", requeued };
   }
@@ -81,14 +81,14 @@ export async function recoverInterruptedFiling(deps: VaultRecoveryDeps): Promise
     state = await engine.inspectInterruptedFiling();
     if (!state.interrupted) break;
     if (deps.isClosed() || Date.now() >= deadline) {
-      const requeued = deps.store.requeueFilingRecoveryBlocked();
+      const requeued = (deps.store.requeueFilingRecoveryBlocked() + deps.store.requeueCrashInterruptedCaptures());
       if (requeued) deps.kick();
       log("UNRESOLVED: filing still interrupted", state);
       return { status: "unresolved", state, requeued };
     }
     await new Promise(resolve => setTimeout(resolve, pollMs).unref?.());
   }
-  const requeued = deps.store.requeueFilingRecoveryBlocked();
+  const requeued = (deps.store.requeueFilingRecoveryBlocked() + deps.store.requeueCrashInterruptedCaptures());
   log("recovered; writes unblocked", { requeued });
   deps.kick();
   return { status: "recovered", requeued };

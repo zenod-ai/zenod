@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, renderFilingReceipt, sealFilingReceipt, unfinishedFilingTopics, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "../src/engine/filingReceipt.js";
+import { filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, parseFilingReceiptEnvelope, renderFilingReceipt, sealFilingReceipt, slimFilingFiles, slimFilingReceiptText, unfinishedFilingTopics, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "../src/engine/filingReceipt.js";
 import { publicationContentHash as hash } from "../src/vault/publicationGuard.js";
 import type { EnrichEvidenceInput } from "../src/types.js";
 const input: EnrichEvidenceInput = { evidenceRef: "Log/2026-09-13.md#^e-fixture", source: "selftest", content: "  Two ideas.\r\n", sourceId: "fixture" };
@@ -50,5 +50,23 @@ describe("durable filing plan", () => {
     const frozen = freezeFilingClassification(receipt.classification);
     expect(frozen.topics[0]!.sourcePassages).toBeUndefined();
     expect(receipt.classification.topics[0]!.sourcePassages).toHaveLength(1);
+  });
+  it("E0-S12: a ready receipt keeps fingerprints, never page copies; prepared plans keep their bytes", () => {
+    const prepared = fixture(); const { filingRevision: _old, ...payload } = prepared;
+    const fat = sealFilingReceipt({ ...payload, phase: "ready" }); const fatText = renderFilingReceipt(fat);
+    const slimText = slimFilingReceiptText(fatText)!;
+    expect(slimText).not.toContain("approved exact bytes");
+    expect(slimText.length).toBeLessThan(fatText.length);
+    const slim = parseFilingReceipt(slimText, input)!;
+    expect(slim.phase).toBe("ready");
+    expect(slim.files["Notes/A.md"]).toEqual({ beforeHash: hash("old\r\n"), afterHash: hash("approved exact bytes\r\n") });
+    expect(slim.outcomes).toEqual(fat.outcomes);
+    expect(slimFilingReceiptText(slimText)).toBeNull();
+    expect(slimFilingReceiptText(renderFilingReceipt(prepared))).toBeNull();
+    // A prepared plan without its bytes cannot be replayed, so it never parses.
+    const strippedPrepared = sealFilingReceipt({ ...payload, files: slimFilingFiles(payload.files) });
+    expect(parseFilingReceiptEnvelope(renderFilingReceipt(strippedPrepared))).toBeNull();
+    // Tampering with a slim receipt still fails the seal.
+    expect(parseFilingReceipt(slimText.replace(hash("old\r\n"), hash("other")), input)).toBeNull();
   });
 });

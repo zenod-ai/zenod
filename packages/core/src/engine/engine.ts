@@ -11,7 +11,7 @@ import { recentIntent, zoneOffsetMs } from "../vault/recentIntent.js";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, normalize } from "node:path";
 import { withVaultWriteLock, VaultWriteBusyError } from "../git/vaultWriteLock.js";
-import { assertFilingTarget, filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, parseFilingReceiptEnvelope, renderFilingReceipt, sealFilingReceipt, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "./filingReceipt.js";
+import { assertFilingTarget, filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, parseFilingReceiptEnvelope, renderFilingReceipt, sealFilingReceipt, slimFilingFiles, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "./filingReceipt.js";
 import { publicationContentHash } from "../vault/publicationGuard.js";
 import { sourceWindows, semanticBounds, resolveTopicSpans, reviewedSourceSpans } from "./sourcePassages.js";
 import { AnswerSupportRegistry, ANSWER_SUPPORT_INSTRUCTION } from "./answerSupport.js";
@@ -1915,7 +1915,7 @@ export function createEngine(options: EngineOptions): BrainEngine {
       receipt = sealFilingReceipt({ version: 1, evidenceRef, inputFingerprint: filingInputFingerprint(filingPlan.input),
         baseRevision: filingPlan.baseRevision, phase,
         classification: freezeFilingClassification(classification as Classification & { topics: FrozenTopic[] }),
-        outcomes: structuredClone(outcomes), files: receipt?.files ?? {} });
+        outcomes: structuredClone(outcomes), files: phase === "ready" ? slimFilingFiles(receipt?.files ?? {}) : receipt?.files ?? {} });
       await mkdir(join(vaultPath, "Inbox"), { recursive: true });
       const absolute = join(vaultPath, receiptPath); const temporary = join(vaultPath, ".git", "zenod-filing-receipt.tmp");
       await writeFile(temporary, renderFilingReceipt(receipt)); await rename(temporary, absolute);
@@ -2600,12 +2600,13 @@ export function createEngine(options: EngineOptions): BrainEngine {
             await assertFilingTarget(vaultPath, path);
             input.assertActive?.();
             if (file.after === null) await rm(join(vaultPath, path), { force: true });
-            else { await mkdir(dirname(join(vaultPath, path)), { recursive: true }); await writeFile(join(vaultPath, path), file.after); }
+            else if (typeof file.after === "string") { await mkdir(dirname(join(vaultPath, path)), { recursive: true }); await writeFile(join(vaultPath, path), file.after); }
+            else throw new Error("filing_prepared_plan_validation_failed");
           }
           const validation = await lintVault(vaultPath, Object.keys(prior.files));
           if (validation.errors.length || checkEvidenceImmutability(await repo.pendingChanges()).length) throw new Error("filing_prepared_plan_validation_failed");
           const { filingRevision: _previous, ...payload } = prior;
-          prior = sealFilingReceipt({ ...payload, phase: "ready" });
+          prior = sealFilingReceipt({ ...payload, phase: "ready", files: slimFilingFiles(payload.files) });
           input.assertActive?.();
           const temporary = join(vaultPath, ".git", "zenod-filing-receipt.tmp");
           await writeFile(temporary, renderFilingReceipt(prior)); await rename(temporary, receiptAbsolute);

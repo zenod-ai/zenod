@@ -154,6 +154,35 @@ describe("TaskJobStore restart durability (C-27 / #580)", () => {
     store.close();
   });
 
+  it("E0-S12: a voice note a crash loop killed runs again once, and a resent one re-runs under its key", () => {
+    const path = tmpDb();
+    let store = new TaskJobStore(path, "tenant-alpha");
+    const key = "tenant-alpha:whatsapp:voice-1";
+    const voice = store.enqueue("media_ingest", { mediaType: "audio", bytesRef: "staged-1", providedTranscript: "words" }, key);
+    const chat = store.enqueue("chat", { text: "hi", source: "whatsapp", conversationKey: "k" }, "tenant-alpha:whatsapp:chat-1");
+    for (let i = 0; i < 4; i += 1) {
+      store.update(voice.id, { status: "running" });
+      store.update(chat.id, { status: "running" });
+      store = new TaskJobStore(path, "tenant-alpha"); // the crash loop
+    }
+    expect(store.get(voice.id)).toMatchObject({ status: "interrupted", error: expect.stringMatching(/gave up/) });
+    // a resend under the same key runs the same job again (it used to return the dead job for ever)
+    expect(store.enqueue("media_ingest", { mediaType: "audio", bytesRef: "ignored" }, key)).toMatchObject({ id: voice.id, status: "queued", input: { bytesRef: "staged-1" } });
+    for (let i = 0; i < 4; i += 1) { store.update(voice.id, { status: "running" }); store = new TaskJobStore(path, "tenant-alpha"); }
+    expect(store.get(voice.id)!.status).toBe("interrupted");
+    // once healthy, recovery queues it once more; the ambiguous chat is never re-run
+    expect(store.requeueCrashInterruptedCaptures()).toBe(1);
+    expect(store.get(voice.id)).toMatchObject({ status: "queued", attempts: 0, error: null });
+    expect(store.get(chat.id)!.status).toBe("interrupted");
+    for (let i = 0; i < 4; i += 1) { store.update(voice.id, { status: "running" }); store = new TaskJobStore(path, "tenant-alpha"); }
+    expect(store.requeueCrashInterruptedCaptures()).toBe(0); // at most once: no endless loop
+    // nothing older than the window
+    const old = store.enqueue("media_ingest", { mediaType: "audio", bytesRef: "old" }, "tenant-alpha:whatsapp:voice-old");
+    store.update(old.id, { status: "interrupted", error: "interrupted by a server restart (gave up after 3 retries)" }, Date.now() - 3 * 24 * 60 * 60_000);
+    expect(store.requeueCrashInterruptedCaptures()).toBe(0);
+    store.close();
+  });
+
   it("returns the original durable store job for a repeated tenant idempotency key", () => {
     const path = tmpDb();
     let store = new TaskJobStore(path, "tenant-alpha");
