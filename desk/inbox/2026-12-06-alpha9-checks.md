@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Checks: 5 of your checks need you today (one note a day, updated in place)
+about: Checks: 4 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -12,4 +12,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 03:06Z)
 - ✗ `alert:zenod-health-page/alerts`: alert since 2026-12-06 03:06 UTC: zenod health page: Alerts: zenod health page: Alerts: app errors (5xx and errors in the browser) is red: 2 app errors in the last 15 min, newest 2026-12-06 03:01:24 UTC (96 s ago) (http_5xx 2) (since 03:06Z)
 - ✓ ~~`alert:zenod-health-page/readiness-keeper-and-watch`: alert since 2026-12-06 07:57 UTC: zenod health page: Readiness keeper and watch: zenod health page: Readiness keeper and watch is red: smoke check failed: Production readiness gate: 502, ready unreadable~~ (cleared 08:17Z)
-- ✗ `alert:zenod-health-page/tester-watch`: alert since 2026-12-06 07:57 UTC: zenod health page: Tester watch: zenod health page: Tester watch is red: smoke check failed: tester-watch --check: exit 2: ALERT tester-watch cannot read prod: service zenod-mt-fxpzoo: expected 1 running (since 07:57Z)
+- ✓ ~~`alert:zenod-health-page/tester-watch`: alert since 2026-12-06 07:57 UTC: zenod health page: Tester watch: zenod health page: Tester watch is red: smoke check failed: tester-watch --check: exit 2: ALERT tester-watch cannot read prod: service zenod-mt-fxpzoo: expected 1 running~~ (cleared 08:17Z)
