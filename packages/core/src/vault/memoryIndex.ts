@@ -199,6 +199,8 @@ const BLOCKED_WARN_MS = 1_000;
  * in progress, so no search reads a half-written index and results are exactly what the single block gave.
  */
 const WRITE_SLICE_MS = 20;
+/** E0-S9: how many changed files one sync reads and parses at once (bounds the heap on a big vault). */
+const SYNC_READ_BATCH = 8;
 
 /** Hand the event loop back for one macrotask (timers, sockets and the healthcheck run before we continue). */
 const pause = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
@@ -1642,7 +1644,14 @@ export class MemoryIndex {
     this.dirty = this.dirtyGen !== gen;
     if (!full && changed.length === 0 && removed.length === 0) return { changed: 0, removed: 0 };
 
-    const parsed = await Promise.all(changed.map(async (file) => ({ ...file, ...(await rowsOf(vaultPath, file.path)) })));
+    // E0-S9: read and parse the changed files a few at a time. Reading them all at once held the whole vault (176 MB
+    // of Markdown, ~880 one-megabyte filing receipts each JSON-parsed) on the heap together: a near-full sync peaked
+    // at ~250-360 MB and, on top of the server's baseline, crossed the 448 MB guard (production crash loop, 6 Dec).
+    const parsed: Array<{ path: string; mtimeMs: number; size: number } & Awaited<ReturnType<typeof rowsOf>>> = [];
+    for (let i = 0; i < changed.length; i += SYNC_READ_BATCH) {
+      const batch = changed.slice(i, i + SYNC_READ_BATCH);
+      parsed.push(...(await Promise.all(batch.map(async (file) => ({ ...file, ...(await rowsOf(vaultPath, file.path)) })))));
+    }
     // Lineage depends on other pages' parents, so any change re-derives it for every row.
     const lineage = await lineageResolver(vaultPath);
 

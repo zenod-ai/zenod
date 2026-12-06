@@ -45,6 +45,24 @@ function indexFor(vaultPath: string, path: string, tenantId = "tenant-a"): Memor
 }
 
 describe("tier-0 memory index (E9-5a)", { timeout: 20_000 }, () => {
+  it("indexes every changed file when a sync reads them in batches (E0-S9 heap bound)", async () => {
+    const days: Record<string, string> = {};
+    for (let d = 1; d <= 29; d++) {
+      const day = `2026-11-${String(d).padStart(2, "0")}`;
+      const anchor = `e-${String(d).padStart(6, "0")}`;
+      days[`Log/${day}.md`] = `# ${day}\n\n## 10:00 Note ${d}  ^${anchor}\n- source: test\n- verbatim: yes\n\n> batchword${d} heron\n`;
+    }
+    const vault = await vaultFrom(days, TREE_FIXTURE);
+    const index = indexFor(vault, join(dirname(vault), "memory-index.sqlite"));
+    const before = await index.rebuild();
+    for (const d of [1, 8, 9, 17, 29]) {
+      const hits = await index.search(`batchword${d}`);
+      expect(hits.some((hit) => hit.path === `Log/2026-11-${String(d).padStart(2, "0")}.md#^e-${String(d).padStart(6, "0")}`)).toBe(true);
+    }
+    // A second full rebuild gives the same rows: batching changes memory use, not what is indexed.
+    expect((await index.rebuild()).rows).toBe(before.rows);
+  });
+
   it("lives beside the vault, not inside it, and ranks the right page first with its tree path", async () => {
     const vault = await vaultFrom({}, TREE_FIXTURE);
     const path = join(dirname(vault), "memory-index.sqlite");
