@@ -1,14 +1,14 @@
 {
   "row": "E0-S13",
   "card": "docs/cards/E0-S13.md",
-  "cardSha": "0dcc26b0df4653a5",
+  "cardSha": "22f195636f1d5342",
   "inputs": {
-    "card": "0dcc26b0df4653a5",
+    "card": "22f195636f1d5342",
     "page": "4c4a2627d9690f58",
     "rules": "c1a7854c21d10fb4",
     "words": "522bda9b6db03035"
   },
-  "checkedAt": "2026-12-06T19:09:58Z",
+  "checkedAt": "2026-12-06T19:10:27Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,28 +16,26 @@
       "said": "Yes, build it this week",
       "where": "WhatsApp diagnostic card](http://vps3.",
       "status": "met",
-      "how": "Live page shows the chosen fix: receipts keep fingerprints, server memory 179 MB to 35.7 MB, notes kept."
+      "how": "Evidence page shows receipts keeping fingerprints, server memory 179 MB to 35.7 MB, and notes kept, matching the chosen fix."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Both widths show a before and after comparison with the punchline first, no sideways scroll, readable text, and the delivered result on the page itself."
+    "summary": "At 390 and 1280 px the punchline sits first, followed by a before/after diagram with an arrow, and no sideways scroll; the evidence page needs no feedback block."
   },
-  "pass": false,
-  "held": [
-    "ambiguous: \"Do we call the storage problem fixed?\" could mean the server's memory crash, which the card's goal covers, or the storage size, where GitHub only went from 31.7 MB to 30.1 MB. Read as storage size, the answer would be no."
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Confirm that the storage problem is fixed, given the memory drop from 179 MB to 36 MB and the card's three delivered lines.",
-    "ambiguous": "\"Do we call the storage problem fixed?\" could mean the server's memory crash, which the card's goal covers, or the storage size, where GitHub only went from 31.7 MB to 30.1 MB. Read as storage size, the answer would be no."
+    "asked": "Do you agree that the out-of-memory crashes caused by receipts are fixed, so the team can call them fixed?",
+    "ambiguous": ""
   },
   "clicks": {
     "dead": null,
     "end": "a page to read",
     "page": "4c4a2627d9690f58",
-    "walkedAt": "2026-12-06T19:09:58Z",
+    "walkedAt": "2026-12-06T19:10:27Z",
     "steps": [
       {
         "n": 1,
