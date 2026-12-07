@@ -4,38 +4,54 @@
   "cardSha": "e7290c6431414c0c",
   "inputs": {
     "card": "e7290c6431414c0c",
-    "page": "43ce4851fa3c4427",
+    "page": "93e5e34aca04d70f",
     "rules": "c1a7854c21d10fb4",
-    "words": "b7a7e101938783fe"
+    "words": "e93f86a89f20cbf4"
   },
-  "checkedAt": "2026-12-01T18:53:37Z",
-  "origins": [],
+  "checkedAt": "2026-12-07T14:17:49Z",
+  "origins": [
+    "e-80cb3e"
+  ],
   "by": "card_qc.py (console judge)",
   "words": [
     {
       "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into company knowledge. A one-page sketch: who buys, what they get, what it takes. Core: reuses wheel",
       "where": "the row's ask (no quote of his found)",
       "status": "met",
-      "how": "Evidence page shows a one-page sketch with who buys, what they get, what it takes, price check and open questions."
+      "how": "Evidence page shows one page with who buys, what they get, what it takes, price check and open questions."
+    },
+    {
+      "said": "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes.",
+      "where": "e-80cb3e a9: the note this row came from (Zenod as board corporate memory, one-time sale)",
+      "origin": "e-80cb3e",
+      "placed": true,
+      "status": "met",
+      "how": "The page shows the one-inbox flow: members' WhatsApp voice notes feed one board line, transcribed into one board memory."
     }
   ],
   "visual": {
-    "pass": true,
-    "problems": [],
+    "pass": false,
+    "problems": [
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9016/#takes: at 390 px the screen shows 165 words and no picture; at 1280 px the screen shows 257 words and no picture (point the link at a diagram, or draw one there)"
+    ],
     "breaches": [],
-    "summary": "Desktop and phone pages both load with a punchline, a boxed diagram of the idea and the tables; phone table columns are tight but readable."
+    "summary": "Both widths show the page opening with the punchline box under the title, a boxed flow diagram, and tables for buys, gets and takes; no sideways overflow and text is readable at 390 px."
   },
-  "pass": true,
-  "held": [],
+  "pass": false,
+  "held": [
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9016/#takes: at 390 px the screen shows 165 words and no picture; at 1280 px the screen shows 257 words and no picture (point the link at a diagram, or draw one there)"
+  ],
   "reader": {
-    "asked": "Decide whether to explore Zenod as a board's shared voice-note memory further, with a mock-up and no build: Yes or No.",
-    "ambiguous": ""
+    "asked": "Decide whether to explore Zenod as a board memory further, with a mock-up and no build.",
+    "ambiguous": "",
+    "note": "The card's first line says the one-page sketch 'showed how a board could buy Zenod as memory', which a stranger could read as a finished sale, while the decision asks only whether to explore further."
   },
+  "textFirstMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "43ce4851fa3c4427",
-    "walkedAt": "2026-12-01T18:53:37Z",
+    "page": "93e5e34aca04d70f",
+    "walkedAt": "2026-12-07T14:17:49Z",
     "steps": [
       {
         "n": 1,
@@ -46,11 +62,17 @@
       {
         "n": 2,
         "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
-        "url": "https://cloud.epicteam.app/pages",
+        "url": "https://cloud.epicteam.app/pages?focus=Zenod%20as%20a%20board%27s%20memory",
         "result": "answered 200"
       },
       {
         "n": 3,
+        "what": "open the link 'Zenod: Get to Zenod MVP › Pages'",
+        "url": "https://cloud.epicteam.app/sets/zenod-live?tab=pages&focus=Zenod%20as%20a%20board%27s%20memory",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
         "what": "open the link 'Epic deck'",
         "url": "https://cloud.epicteam.app/deck/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
         "result": "answered 200"

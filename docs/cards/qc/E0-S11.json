@@ -4,11 +4,11 @@
   "cardSha": "6166b0fc7ccbaaad",
   "inputs": {
     "card": "6166b0fc7ccbaaad",
-    "page": "579954d191a191c3",
+    "page": "73af347093291e05",
     "rules": "c1a7854c21d10fb4",
     "words": "c4d9b7fd6a0e1706"
   },
-  "checkedAt": "2026-12-06T11:26:49Z",
+  "checkedAt": "2026-12-07T14:18:04Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,26 +16,30 @@
       "said": "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub? ... we should definitely keep just a fingerprint of it locally, but it's really in GitHub or Google Drive, right?",
       "where": "vn_716e668c",
       "status": "met",
-      "how": "Live page shows 108 of 640 MB working memory in use now, measured every 15 minutes, with GitHub as home."
+      "how": "Live page shows working memory in use now, measured every 15 minutes, GitHub as home, and receipts-to-fingerprint sizes."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Both widths open on the punchline box under the title, then a three-box sequence with arrows, no sideways overflow, and the page text is readable; the card's own feedback row is not shown in the screenshots."
+    "summary": "At 390 and 1280 the punchline box opens the content, the three-step sequence reads as boxes with arrows, and nothing is cut off or scrolls sideways."
   },
-  "pass": true,
-  "held": [],
+  "pass": false,
+  "held": [
+    "asks what he already said: \"can you produce a URL with the storage consumed right now?\": act on his words, show it done, and ask only what is still open"
+  ],
+  "asksBack": "can you produce a URL with the storage consumed right now?",
   "reader": {
-    "asked": "Do you want this live storage page kept running for you, which we recommend, yes or no?",
+    "asked": "Do you want this live page kept running for you, and the team recommends yes.",
     "ambiguous": ""
   },
+  "textFirstMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "579954d191a191c3",
-    "walkedAt": "2026-12-06T11:26:49Z",
+    "page": "73af347093291e05",
+    "walkedAt": "2026-12-07T14:18:04Z",
     "steps": [
       {
         "n": 1,
@@ -46,7 +50,7 @@
       {
         "n": 2,
         "what": "open the link '↑ Menu › Tools › Pages › docs/EPIC-0-FOUNDATION-SPINE.md'",
-        "url": "https://cloud.epicteam.app/pages",
+        "url": "https://cloud.epicteam.app/pages?focus=Your%20memory%27s%20storage%20now",
         "result": "answered 200"
       },
       {
