@@ -152,5 +152,60 @@
     "depth": 6
    }
   }
+ },
+ {
+  "date": "2026-12-10",
+  "at": "2026-12-10T06:25Z",
+  "depth": 6,
+  "results": {
+   "zenod": {
+    "pos": null,
+    "ours": 0,
+    "first": "Zenodo",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   },
+   "zenod memory": {
+    "pos": 4,
+    "ours": 5,
+    "first": "Zenodo",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   },
+   "zenod ai": {
+    "pos": 6,
+    "ours": 1,
+    "first": "Zenode.ai - Electronic Component Search Engine.",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   },
+   "zenod mcp": {
+    "pos": null,
+    "ours": 3,
+    "first": "Zenod by zenod-ai",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   },
+   "zenod memory app": {
+    "pos": 3,
+    "ours": 3,
+    "first": "Looking for 10 testers for Zenod, a memory your AI tools ...",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   },
+   "zenod.dev": {
+    "pos": 1,
+    "ours": 5,
+    "first": "Zenod Memory — a digital memory that organizes itself",
+    "read": true,
+    "engine": "google",
+    "depth": 6
+   }
+  }
  }
 ]
