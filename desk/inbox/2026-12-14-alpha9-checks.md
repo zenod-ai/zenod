@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Urgent: 5 of your checks need you today (one note a day, updated in place)
+about: Urgent: 4 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -13,4 +13,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 04:08Z)
 - ✓ ~~`alert:zenod-watchdog/zenod-s-whatsapp`: alert since 2026-12-14 04:20 UTC: zenod watchdog: Zenod's WhatsApp: zenod watchdog: Zenod's WhatsApp is down: not receiving for 16 min, since 04:03 UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed.~~ (cleared 11:36Z)
 - ✓ ~~`alert:zenod-health-page/whatsapp-relay-phylax`: alert since 2026-12-14 08:15 UTC: zenod health page: WhatsApp relay Phylax: zenod health page: WhatsApp relay Phylax is red: /api/health → 200 “degraded”, WhatsApp error; smoke check failed: Phylax health and worker heartbeat: 200, status degraded; WhatsApp transport connected: state error, receive path terminal (WhatsApp session is invalid. Reset the session and pair again~~ (cleared 11:46Z)
-- ✗ `alert:zenod-health-page/alerts`: alert since 2026-12-14 23:27 UTC: zenod health page: Alerts: zenod health page: Alerts: chat and ask_brain answers that fail is red: 1 failed or timed-out answers in the last 15 min, newest 2026-12-14 23:20:46 UTC (5 min ago) (ask_brain_error 1) (since 23:27Z)
+- ✓ ~~`alert:zenod-health-page/alerts`: alert since 2026-12-14 23:27 UTC: zenod health page: Alerts: zenod health page: Alerts: chat and ask_brain answers that fail is red: 1 failed or timed-out answers in the last 15 min, newest 2026-12-14 23:20:46 UTC (5 min ago) (ask_brain_error 1)~~ (cleared 23:41Z)
