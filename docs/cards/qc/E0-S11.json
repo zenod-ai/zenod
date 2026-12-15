@@ -4,11 +4,11 @@
   "cardSha": "6166b0fc7ccbaaad",
   "inputs": {
     "card": "6166b0fc7ccbaaad",
-    "page": "73af347093291e05",
+    "page": "13be5ddfec9cb7ee",
     "rules": "c1a7854c21d10fb4",
     "words": "c4d9b7fd6a0e1706"
   },
-  "checkedAt": "2026-12-07T14:18:04Z",
+  "checkedAt": "2026-12-15T21:41:06Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "words": [
@@ -16,30 +16,28 @@
       "said": "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub? ... we should definitely keep just a fingerprint of it locally, but it's really in GitHub or Google Drive, right?",
       "where": "vn_716e668c",
       "status": "met",
-      "how": "Live page shows working memory in use now, measured every 15 minutes, GitHub as home, and receipts-to-fingerprint sizes."
+      "how": "The live page shows GitHub as home (34.3 MB), working memory in use now (140 of 1280 MB), no Drive, and the receipts-to-fingerprint sizes, refreshed every 15 minutes."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "At 390 and 1280 the punchline box opens the content, the three-step sequence reads as boxes with arrows, and nothing is cut off or scrolls sideways."
+    "summary": "The page opens with a punchline box, then a three-box diagram (you send, server, GitHub) with live numbers. Below it are a size bar and short questions and answers. It fits at 390 px and at 1280 px."
   },
-  "pass": false,
-  "held": [
-    "asks what he already said: \"can you produce a URL with the storage consumed right now?\": act on his words, show it done, and ask only what is still open"
-  ],
-  "asksBack": "can you produce a URL with the storage consumed right now?",
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Do you want this live page kept running for you, and the team recommends yes.",
+    "asked": "Whether he wants this live storage page kept running, with the team recommending yes.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
+  "linkMatchMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "73af347093291e05",
-    "walkedAt": "2026-12-07T14:18:04Z",
+    "page": "13be5ddfec9cb7ee",
+    "walkedAt": "2026-12-15T21:41:06Z",
     "steps": [
       {
         "n": 1,
@@ -55,6 +53,12 @@
       },
       {
         "n": 3,
+        "what": "open the link 'Zenod: Get to Zenod MVP › Pages'",
+        "url": "https://cloud.epicteam.app/sets/zenod-live?tab=pages&focus=Your%20memory%27s%20storage%20now",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
         "what": "open the link 'Epic deck'",
         "url": "https://cloud.epicteam.app/deck/zenod-ai/zenod/docs/EPIC-0-FOUNDATION-SPINE.md",
         "result": "answered 200"
@@ -72,5 +76,27 @@
       "url": "http://vps3.taild81fbb.ts.net:9106/?focus=now#now",
       "file": "E0-S11-1280.webp"
     }
-  ]
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-15T21:41:14Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://vps3.taild81fbb.ts.net:9106/?focus=now#now",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "can you produce a URL with the storage consumed right now? And isn't the storage saved in GitHub? ... we should definitely keep just a fingerprint of it locally, but it's really in GitHub or Google Drive, right?",
+        "where": "vn_716e668c",
+        "status": "met",
+        "how": "Live page shows current storage (140/1280 MB, 34.3 MB GitHub, 37.8 MB copy), says GitHub not Drive, and explains the fingerprint idea (receipts only, about 20 MB)."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "fa91f951f2e090f8"
+  }
 }

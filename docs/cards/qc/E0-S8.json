@@ -90,5 +90,34 @@
       "url": "http://vps3.taild81fbb.ts.net:9016/#takes",
       "file": "E0-S8-1280.webp"
     }
-  ]
+  ],
+  "linkMatchMeasured": true,
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-15T21:40:49Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://vps3.taild81fbb.ts.net:9016/#takes",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into",
+        "where": "the row's ask (no quote of his found)",
+        "status": "met",
+        "how": "Page is a one-page sketch of who buys, what they get, what it takes; about $1,000 once, WhatsApp links, any-length notes, explore-only recommendation."
+      },
+      {
+        "said": "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes.",
+        "where": "e-80cb3e a9: the note this row came from (Zenod as board corporate memory, one-time sale)",
+        "status": "met",
+        "how": "Diagram and tables show members dropping WhatsApp voice notes into one shared board line and one memory, with 'kept' reply only."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "d03a8c0fbe77156a"
+  }
 }
