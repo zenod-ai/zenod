@@ -1,14 +1,14 @@
 {
   "row": "E20-A14",
   "card": "docs/cards/E20-A14.md",
-  "cardSha": "e458069ec167bd28",
+  "cardSha": "56efbb40977c1f46",
   "inputs": {
-    "card": "e458069ec167bd28",
-    "page": "758707ad00f069c2",
+    "card": "56efbb40977c1f46",
+    "page": "b5e6558db0c176e3",
     "rules": "c1a7854c21d10fb4",
     "words": "586730ba09719de9"
   },
-  "checkedAt": "2026-12-20T13:06:53Z",
+  "checkedAt": "2026-12-20T13:07:46Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "bornWith": "Context built by code: role checker, row E20-A14, objective none, layers ask, question, company, department, ticket, born (28cae212e582).",
@@ -17,52 +17,34 @@
       "said": "I just sent a voice note to Zenot, and it doesn't even show, uh, received. So Zenot is offline.",
       "where": "vn_9c918815",
       "status": "met",
-      "how": "Page says the line retries every minute and emails him after 15 minutes down. A TEST outage sent both emails to his inbox."
+      "how": "Page explains the line was down, the note showed as not received, the line now retries every minute, and a 15-minute outage emails him (TEST proven)."
     },
     {
       "said": "Is the voice note I sent being processed?",
       "where": "vn_9c918815",
       "status": "met",
-      "how": "Page says the 11:15 note never reached Zenod, so it was not processed. The card's ✗ line says the same."
+      "how": "Page says the 11:15 note never reached Zenod, so it is not being processed, and asks him to resend. The card's ✗ line says the same."
     },
     {
       "said": "it doesn't even show received",
       "where": "the card's source",
       "status": "met",
-      "how": "Page explains the note showed as not received because the line was down. Retry and outage emails are now in place."
+      "how": "Page says WhatsApp showed the note as not received because the line was down, and shows the retry and email flow that now covers it."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "at 390 px: A dashed red placeholder, 'The diagram goes here: boxes and arrows...', is still on the page above the real diagram. It looks unfinished. (rule 6)",
-      "at 1280 px: The same dashed placeholder is still on the page above the real diagram. It looks unfinished. (rule 6)"
-    ],
-    "breaches": [
-      {
-        "rule": 6,
-        "width": 390,
-        "what": "A dashed red placeholder, 'The diagram goes here: boxes and arrows...', is still on the page above the real diagram. It looks unfinished."
-      },
-      {
-        "rule": 6,
-        "width": 1280,
-        "what": "The same dashed placeholder is still on the page above the real diagram. It looks unfinished."
-      }
-    ],
-    "summary": "The page opens with a punchline and a four-box flow diagram, but a leftover placeholder box sits above the diagram. The text below it is short."
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Punchline first, then a four-box top-to-bottom flow with arrows, then short text. Fits at 390 px and 1280 px with no sideways scroll."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: at 390 px: A dashed red placeholder, 'The diagram goes here: boxes and arrows...', is still on the page above the real diagram. It looks unfinished. (rule 6); at 1280 px: The same dashed placeholder is still on the page above the real diagram. It looks unfinished. (rule 6)",
-    "not on the live thing: \"Is the voice note I sent being processed?\": Page never says whether that voice note is being processed. It says only that the note never reached Zenod, and it gives no status for it."
-  ],
+  "pass": true,
+  "held": [],
   "sendBackNotes": [
-    "text-not-visual: The leftover 'The diagram goes here' placeholder makes the first screen look unfinished.",
-    "unapproved: The 15-minute outage threshold and the every-minute retry were never named in his words."
+    "unapproved: The card and page set a 15-minute outage wait and a one-minute retry timer. None of his words named either."
   ],
   "reader": {
-    "asked": "Whether email is the right way for him to hear about a WhatsApp outage (Yes: keep email / No: tell us another way).",
+    "asked": "Confirm that an email is the right way to hear about a WhatsApp outage, or name another way.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -70,8 +52,8 @@
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "758707ad00f069c2",
-    "walkedAt": "2026-12-20T13:06:53Z",
+    "page": "b5e6558db0c176e3",
+    "walkedAt": "2026-12-20T13:07:46Z",
     "steps": [
       {
         "n": 1,
@@ -101,7 +83,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T13:07:07Z",
+    "checkedAt": "2026-12-20T13:08:00Z",
     "by": "judge",
     "urls": [
       {
@@ -113,26 +95,24 @@
       {
         "said": "I just sent a voice note to Zenot, and it doesn't even show, uh, received. So Zenot is offline.",
         "where": "vn_9c918815",
-        "status": "declared",
-        "how": "Page explains the 14 Dec note never reached Zenod because the line was down, and the ✗ line plainly says that point is not delivered."
+        "status": "met",
+        "how": "Page explains the note never reached Zenod because the line was down 04:03–11:34 UTC, so WhatsApp showed it not received; Zenod was offline."
       },
       {
         "said": "Is the voice note I sent being processed?",
         "where": "vn_9c918815",
-        "status": "missed",
-        "how": "Page never says whether that voice note is being processed. It says only that the note never reached Zenod, and it gives no status for it."
+        "status": "met",
+        "how": "Page says it is not being processed and cannot be, since Zenod never got it; asks him to resend."
       },
       {
         "said": "it doesn't even show received",
         "where": "the card's source",
-        "status": "met",
-        "how": "Page explains WhatsApp showed the note as not received because it never reached Zenod, and it states the cause (line down, no alert)."
+        "status": "declared",
+        "how": "✗ line says the 14 Dec 11:15 note never reached Zenod because the line was down; page explains why it showed not received."
       }
     ],
-    "pass": false,
-    "held": [
-      "not on the live thing: \"Is the voice note I sent being processed?\": Page never says whether that voice note is being processed. It says only that the note never reached Zenod, and it gives no status for it."
-    ],
-    "inputs": "3a6df29bd1e269cb"
+    "pass": true,
+    "held": [],
+    "inputs": "4fa42f067bf8c0cc"
   }
 }
