@@ -5,7 +5,7 @@ title: Zenod was found listed in ten AI tool and MCP directories.
 goal: People and AI agents can find Zenod in the directories they search.
 delivered:
   - ✓ Ten directories list Zenod today, up from four on 25 November.
-  - ✓ The Gemini CLI gallery picked up our extension with the approved wording.
+  - ✓ The Gemini CLI gallery lists our extension with the wording you chose.
   - ✗ mcp.so, awesome-mcp-servers, PulseMCP and MCP Market do not list Zenod yet.
 source: 'You said on 25 Nov: "getting listed on all MCPs, that''s another key result".'
 decision: Do these ten directories count as the ten you meant? We recommend yes.
