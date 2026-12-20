@@ -7,6 +7,7 @@ import { derivedNodeId } from "../vault/memoryWeights.js";
 import { extractCitations, pageRevision, catalogSections, SUMMARY_MAX_CHARS, type PageIndexEntry, type VaultSnapshot } from "../vault/pages.js";
 import { buildTreeIndex, type TreeIndex } from "../vault/tree.js";
 import { outsideOpsRollup } from "../vault/captureOrigin.js";
+import { sliceClock } from "./sliceClock.js";
 
 /** Character budgets, not provider token counts. Historical bodies remain untouched. */
 export { SUMMARY_MAX_CHARS } from "../vault/pages.js";
@@ -61,24 +62,38 @@ export function withTreePlaces(pages: PageIndexEntry[], snapshot: VaultSnapshot,
  * Repeated wrapper words have no frequency advantage. No prefix truncation of the source.
  */
 export async function candidatePages(vaultPath: string, snapshot: VaultSnapshot, content: string, hints: string[], exclude: string[] = []): Promise<PageIndexEntry[]> {
+  // E24-M47: terms x pages substring tests; a long capture over the big vault held the event loop 6.8 s in the weekly
+  // sweep (`scorePages`/`candidatePages`, infra-vps E15-R57). Same results, handed back every ~20 ms (sliceClock).
+  const slice = sliceClock();
   const terms = words(content);
   const documents = snapshot.pages.map(page => ({ page, metadata: `${page.path} ${page.title} ${page.tags.join(" ")} ${(page.aliases ?? []).join(" ")} ${page.summary} ${(page.sections ?? []).map(section => `${section.heading} ${section.scope}`).join(" ")}`.toLowerCase() }));
-  const weight = new Map(terms.map(term => [term, Math.log(1 + documents.length / (1 + documents.filter(doc => doc.metadata.includes(term)).length))]));
+  const weight = new Map<string, number>();
+  for (const term of terms) {
+    await slice();
+    weight.set(term, Math.log(1 + documents.length / (1 + documents.filter(doc => doc.metadata.includes(term)).length)));
+  }
   // Bound the OS search expression using discriminating terms selected over the entire source.
   const searchTerms = [...terms].sort((a, b) => weight.get(b)! - weight.get(a)! || a.localeCompare(b)).slice(0, 128);
   const hits = await searchVault(vaultPath, [...hints, ...searchTerms].join(" "));
   const hitScores = new Map(hits.map((hit, index) => [hit.path, (20 - index) / 20]));
-  const scorePages = (queryTerms: string[]) => documents.filter(({page}) => !exclude.includes(page.path)).map(({page, metadata}) => {
-    const identity = `${page.path} ${page.title} ${(page.aliases ?? []).join(" ")}`.toLowerCase();
-    const hinted = hints.some(hint => key(hint).includes(key(page.path.replace(/\.md$/, ""))) || (key(page.title).length > 0 && key(hint).includes(key(page.title))));
-    return { page, score: (hinted ? 10000 : 0) + (hitScores.get(page.path) ?? 0) + queryTerms.reduce((score, term) => score + (metadata.includes(term) ? (weight.get(term) ?? 1) * (identity.includes(term) ? 5 : 1) : 0), 0) };
-  }).sort((a, b) => b.score - a.score || a.page.path.localeCompare(b.page.path));
-  const ranked = scorePages(terms);
+  const scorePages = async (queryTerms: string[]) => {
+    const rows: Array<{ page: PageIndexEntry; score: number }> = [];
+    for (const {page, metadata} of documents) {
+      if (exclude.includes(page.path)) continue;
+      await slice();
+      const identity = `${page.path} ${page.title} ${(page.aliases ?? []).join(" ")}`.toLowerCase();
+      const hinted = hints.some(hint => key(hint).includes(key(page.path.replace(/\.md$/, ""))) || (key(page.title).length > 0 && key(hint).includes(key(page.title))));
+      rows.push({ page, score: (hinted ? 10000 : 0) + (hitScores.get(page.path) ?? 0) + queryTerms.reduce((score, term) => score + (metadata.includes(term) ? (weight.get(term) ?? 1) * (identity.includes(term) ? 5 : 1) : 0), 0) });
+    }
+    return rows.sort((a, b) => b.score - a.score || a.page.path.localeCompare(b.page.path));
+  };
+  const ranked = await scorePages(terms);
   const selected = new Map(ranked.slice(0, 2).map(({page}) => [page.path, page]));
   // Reserve room for late/smaller ideas. Engine source chunks are bounded; evenly
   // distributed windows also cover callers supplying a longer capture directly.
   const windows = Math.min(8, Math.max(1, Math.ceil(content.length / 800)));
-  const local = Array.from({length: windows}, (_, index) => scorePages(words(content.slice(Math.floor(index * content.length / windows), Math.floor((index + 1) * content.length / windows)))));
+  const local: Array<Array<{ page: PageIndexEntry; score: number }>> = [];
+  for (let index = 0; index < windows; index++) local.push(await scorePages(words(content.slice(Math.floor(index * content.length / windows), Math.floor((index + 1) * content.length / windows)))));
   for (let rank = 0; rank < 2; rank++) for (const window of local) {
     const row = window[rank]; if (row && row.score > 0) selected.set(row.page.path, row.page);
   }

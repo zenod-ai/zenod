@@ -2,6 +2,7 @@ import {
   LlmAllowanceExceededError,
   VaultPublicationError,
   isLlmAllowanceExceededError,
+  stopSlicedWork,
   type BrainEngine,
   type Reply,
   type StoreResult,
@@ -69,6 +70,8 @@ const liveQueues = new Set<TaskJobQueue>();
 /** SIGTERM: no queue claims another job (a job already queued stays in the database for the replacement). */
 export function stopTakingJobs(): void {
   for (const queue of liveQueues) queue.stopTakingJobs();
+  // E24-M47: a running tree sweep stops at its next ~20 ms slice and reverts its writes (sliceClock.ts).
+  stopSlicedWork();
 }
 
 /** Shortly before the stop grace ends: every running filing job goes back to its queue. Returns how many. */

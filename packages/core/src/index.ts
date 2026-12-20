@@ -93,6 +93,7 @@ export {
   type TreeSweepCounts,
   type TreeSweepOptions,
 } from "./engine/treeSweep.js";
+export { sliceClock, stopSlicedWork, resumeSlicedWork, SLICE_BUDGET_MS, SLICED_WORK_STOPPED } from "./engine/sliceClock.js";
 export { discoverTree, applyTreeDiscovery, type DiscoveredRoot, type TreeDiscoveryPlan, type TreeDiscoveryOptions } from "./engine/treeDiscover.js";
 export { captureOrigin, readLogCaptures, type CaptureOrigin, type LogCapture } from "./vault/captureOrigin.js";
 export { ensureSchemaV1 } from "./vault/migrate.js";

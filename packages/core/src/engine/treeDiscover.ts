@@ -503,7 +503,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   const idf = idfOf(docs);
   const vectors = docs.map(d => tfidf(d.vector, idf));
   // E7-S57: every long loop below hands the event loop back every ~20 ms (see sliceClock.ts).
-  const slice = sliceClock();
+  const slice = sliceClock(undefined, { stoppable: true });
   const sim = await similarityMatrix(docs, vectors, slice);
   const avgSim = (i: number, members: number[]) => {
     const others = members.filter(j => j !== i);
@@ -728,8 +728,12 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
     const keys = ownKeys(members);
     return keys.length ? keys.filter(key => terms.every(t => captureTerms(key).has(t))).length / keys.length : 0;
   };
-  /** Runs of one to three meaningful words from the group's own page titles (never a seeded one), as written. */
-  const titlePhrases = (members: number[], contentWords = false) => {
+  /**
+   * Runs of one to three meaningful words from the group's own page titles (never a seeded one), as written.
+   * E24-M47: every phrase is scored against the whole vault, so a large area's titles held the event loop 6 s (the
+   * 20 Dec 03:06Z health-check kill, `captureTerms`/`phraseScore`/`titlePhrases`): it hands the loop back every ~20 ms.
+   */
+  const titlePhrases = async (members: number[], contentWords = false) => {
     const phrases = new Map<string, { phrase: string; value: number; cover: number; reach: number; titled: number; terms: string[] }>();
     for (const i of realOf(members)) {
       const words = cleanTopicName(docs[i]!.title).replace(/[()[\]{}:;,.!?"“”·|/]+/g, " ").split(/\s+/).filter(Boolean);
@@ -742,6 +746,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
           if (!meaningful[0] || !meaningful[len - 1] || meaningful.filter(Boolean).length > NAME_MAX_PHRASE_WORDS) continue;
           const phrase = run.join(" ");
           if (phrases.has(phrase.toLowerCase())) continue;
+          await slice();
           phrases.set(phrase.toLowerCase(), { phrase, ...phraseScore(phrase, members), terms: [...new Set(tokenList(phrase))] });
         }
       }
@@ -751,7 +756,9 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
     if (contentWords) for (const [term] of rankedTerms(members).slice(0, NAME_CONTENT_WORDS)) {
       const word = surfaceOf(term, members);
       const phrase = word.charAt(0).toUpperCase() + word.slice(1);
-      if (!phrases.has(phrase.toLowerCase())) phrases.set(phrase.toLowerCase(), { phrase, ...phraseScore(phrase, members), terms: [term] });
+      if (phrases.has(phrase.toLowerCase())) continue;
+      await slice();
+      phrases.set(phrase.toLowerCase(), { phrase, ...phraseScore(phrase, members), terms: [term] });
     }
     return [...phrases.values()].filter(p => p.value > 0)
       .sort((a, b) => b.value - a.value || a.terms.length - b.terms.length || a.phrase.localeCompare(b.phrase));
@@ -763,9 +770,9 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
    * three quarters of its pages gets two or three ("Moss Lantern and Tide-Cart"). `used` holds the
    * names other roots took.
    */
-  const nameGroup = (members: number[], used: Set<string>, hub?: number, mixed = false): { name: string; value: number; terms: string[] } => {
+  const nameGroup = async (members: number[], used: Set<string>, hub?: number, mixed = false): Promise<{ name: string; value: number; terms: string[] }> => {
     // A mixed area is named from its titles only (a shared content word there is usually generic).
-    const phrases = titlePhrases(members, !mixed).filter(p => !used.has(p.phrase.toLowerCase()));
+    const phrases = (await titlePhrases(members, !mixed)).filter(p => !used.has(p.phrase.toLowerCase()));
     // A root's name describes most of its group: the best phrase on at least half its pages, if any is.
     let chosen = phrases.find(p => p.cover >= NAME_PAIR_COVERAGE) ?? phrases[0];
     // A longer phrase that holds the best one and covers about as much says more ("Boat repair", not "Boat").
@@ -833,10 +840,10 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   // E7-S57: a topic's naming terms never change while topics only merge, yet the pair loop below asked for them again for
   // every pair (topics x topics naming passes, the 100 s block on the big vault): worked out once per group.
   const nameTermsCache = new Map<string, string[]>();
-  const nameTerms = (members: number[]) => {
+  const nameTerms = async (members: number[]) => {
     const cacheKey = members.join(",");
     let terms = nameTermsCache.get(cacheKey);
-    if (!terms) nameTermsCache.set(cacheKey, terms = nameGroup(members, new Set(), rankRoots(members)[0]).terms);
+    if (!terms) nameTermsCache.set(cacheKey, terms = (await nameGroup(members, new Set(), rankRoots(members)[0])).terms);
     return terms;
   };
   // Near-duplicate subjects (E9-2h): two warm topics are one subject when one's name refines the
@@ -847,8 +854,8 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
     for (let a = 0; a < topics.length; a++) for (let b = a + 1; b < topics.length; b++) {
       await slice();
       if (Math.min(topics[a]!.heat, topics[b]!.heat) < demote || subjects.has(topics[a]!) || subjects.has(topics[b]!)) continue;
-      const ta = nameTerms(topics[a]!.members);
-      const tb = nameTerms(topics[b]!.members);
+      const ta = await nameTerms(topics[a]!.members);
+      const tb = await nameTerms(topics[b]!.members);
       // One is part of the other's subject: its name refines the other's, or most of its pages are titled with the other's name.
       const titledAs = (members: number[], terms: string[]) => {
         const real = realOf(members);
@@ -913,7 +920,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   const memory = new Map<string, MemoryKind>();
   const roots: DiscoveredRoot[] = [];
 
-  const placeCluster = (cluster: Cluster, kind: MemoryKind, subTopics: Cluster[]) => {
+  const placeCluster = async (cluster: Cluster, kind: MemoryKind, subTopics: Cluster[]) => {
     const pages = cluster.members;
     const inCluster = new Set(pages);
     const parentIn = (i: number) => {
@@ -954,12 +961,12 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
     }
 
     const mixed = kind === "long-term" && subTopics.length > 1;
-    let derived = nameGroup(pages, usedNames, rootIndex, mixed);
+    let derived = await nameGroup(pages, usedNames, rootIndex, mixed);
     // A long-term area about the subject a working root carries is that subject's earlier work: its own best
     // name is that root's, or that root's name is on more of its pages than any other phrase (and on a third at least).
     if (kind === "long-term") {
-      const alone = nameGroup(pages, new Set(), rootIndex, mixed);
-      const phrases = titlePhrases(pages);
+      const alone = await nameGroup(pages, new Set(), rootIndex, mixed);
+      const phrases = await titlePhrases(pages);
       const subject = workingNames.has(alone.name.toLowerCase()) ? alone.name
         : [...workingNames].map(name => {
           const terms = [...new Set(tokenList(name))];
@@ -994,11 +1001,12 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
       .map(i => cleanTopicName(docs[i]!.title)).filter(t => t.toLowerCase() !== name.toLowerCase()).slice(0, 3);
     const also = kind === "working" ? busiest : topicList.length ? topicList : busiest;
     const summary = `${pageWord(pages.length)}${also.length ? `, incl. ${also.join(", ")}` : ""}; ${ownText}.`;
+    const terms = (await titlePhrases(pages)).filter(p => p.terms.length === 1).slice(0, 5).map(p => p.phrase);
     roots.push({
       name, kind, path: rootPath, summary: summary.replace(/\s*\|\s*/g, " / "), pages: pages.length,
       heat: cluster.heat, ownCaptures: cluster.ownCaptures, lastOwnCapture: cluster.lastOwn,
       topics: topicNames.map(t => t.name), continues: prior?.name ?? null,
-      terms: titlePhrases(pages).filter(p => p.terms.length === 1).slice(0, 5).map(p => p.phrase),
+      terms,
       id: "", members: pages.map(i => docs[i]!.path).sort(),
     });
   };
@@ -1012,7 +1020,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   // continuing roots first, then the larger.
   const continues = (cluster: Cluster) => previousIn(cluster.members).length > 0 ? 0 : 1;
   for (const [cluster, kind, subTopics] of [...jobs].sort((a, b) => MEMORY_KINDS.indexOf(a[1]) - MEMORY_KINDS.indexOf(b[1])
-    || continues(a[0]) - continues(b[0]) || b[0].members.length - a[0].members.length)) { await slice(); placeCluster(cluster, kind, subTopics); }
+    || continues(a[0]) - continues(b[0]) || b[0].members.length - a[0].members.length)) { await slice(); await placeCluster(cluster, kind, subTopics); }
 
   roots.sort((a, b) => MEMORY_KINDS.indexOf(a.kind) - MEMORY_KINDS.indexOf(b.kind)
     || (a.kind === "working" ? b.heat - a.heat : b.pages - a.pages) || a.name.localeCompare(b.name));
