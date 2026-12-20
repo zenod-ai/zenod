@@ -7,6 +7,7 @@ import { outsideOpsRollup, readLogCaptures, type LogCapture } from "../vault/cap
 import { isTreePage, TREE_PARENT } from "../vault/tree.js";
 import { tokens, type TrackedWrites } from "./treePlacement.js";
 import { isFillerTerm, SUBJECT_GENERATOR } from "./treeDiscover.js";
+import { sliceClock } from "./sliceClock.js";
 
 export { SUBJECT_GENERATOR };
 
@@ -164,12 +165,23 @@ export async function findNamedSubjects(vaultPath: string, today: string, files?
     .sort((a, b) => a.key.localeCompare(b.key));
   const titles = await pageTitles(vaultPath, all);
   const out: NamedSubject[] = [];
+  // E7-S57: what a capture says is worked out once, not once per name (names x captures times, 100 s on the big
+  // vault). A name's spellings join its words with at most one space, `_` or `-`, so a capture can only name it
+  // when the capture's letters, set without those separators, hold the name's key: the regex runs on those only.
+  const said = recent.map(capture => {
+    const text = spokenText(capture);
+    return { capture, text, flat: text.toLowerCase().replace(/[\s_-]+/g, "") };
+  });
+  const slice = sliceClock();
   for (const [key, { parts, forms }] of names) {
+    await slice();
     const re = mentionRe(parts);
+    const lowerKey = parts.join("").toLowerCase();
     const spoken = new Map<string, number>();
     const hits: NamedSubject["captures"] = [];
-    for (const capture of recent) {
-      const found = [...spokenText(capture).matchAll(re)].map(m => m[0]);
+    for (const { capture, text, flat } of said) {
+      if (!flat.includes(lowerKey)) continue;
+      const found = [...text.matchAll(re)].map(m => m[0]);
       if (!found.length) continue;
       for (const form of found) spoken.set(form, (spoken.get(form) ?? 0) + 1);
       hits.push({ capture, mentions: found.length });
