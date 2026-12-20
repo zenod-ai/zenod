@@ -22,7 +22,7 @@ Zenod is listed in Anthropic's MCP directory, Google's, and every other MCP list
 ## Done means
 
 - [ ] E10-1 Zenod is live in the **Anthropic Connectors Directory** (Community or Verified) with its listing URL recorded, and every listed tool works there from a customer account.
-- [ ] E10-2 Zenod (`io.github.zenod-ai/zenod`, title Zenod, website https://zenod.dev) is published in the **official MCP Registry** (API search returns it) and Zenod is listed on at least **five more** directories (target: Smithery, Glama, mcp.so, MCP Market, Gemini CLI gallery, awesome-mcp-servers), each with a working link in the ledger.
+- [x] E10-2 (met 2026-12-20: the registry plus nine more directories list Zenod, each link in [R-S8 evidence](evidence/r-s8-2026-12-20.md)) Zenod (`io.github.zenod-ai/zenod`, title Zenod, website https://zenod.dev) is published in the **official MCP Registry** (API search returns it) and Zenod is listed on at least **five more** directories (target: Smithery, Glama, mcp.so, MCP Market, Gemini CLI gallery, awesome-mcp-servers), each with a working link in the ledger.
 - [ ] E10-3 Every listing uses the approved copy (name, one-liner, description, keywords, example prompts) and a public "connect Zenod" page at zenod.dev; the directory tool surface is the customer memory tools only, with descriptions that pass Anthropic's review criteria.
 - [ ] E10-4 Findability measured: for "memory" Zenod appears on the first results page of the Anthropic directory and Smithery, and for "whatsapp memory" in the top 3 of every directory with full-text search; positions recorded with date.
 - [ ] E10-5 The **ChatGPT directory** submission is approved, or its blocker is recorded with OpenAI's reason.
@@ -31,14 +31,14 @@ Zenod is listed in Anthropic's MCP directory, Google's, and every other MCP list
 
 Owner: Delivery manager
 Status: active
-Last attempted: 2026-11-13 06:10Z ticket worker run_0ee2419e: E10-S3 to review — Glama scores the new listing io.github.zenod-ai/zenod A 4/5 (8 tools, all A), same as the old one; no fix needed
+Last attempted: 2026-12-20 ticket worker run_c1601e16 (R-S8 in docs/zenod-online-reputation.md): re-counted the directories, 10 list Zenod, E10-2 ticked; before that 2026-11-13 06:10Z run_0ee2419e: E10-S3 to review — Glama scores the new listing io.github.zenod-ai/zenod A 4/5 (8 tools, all A), same as the old one; no fix needed
 Result: Zenod is in the official MCP Registry, the connect kit is live, Glama is claimed with a health-check profile, and the repo About box points to zenod.dev
 Evidence: [P1 plan](epic10/P1-mcp-directory-plan.md), [server.json](epic10/server.json)
 Waiting on: nobody (R11 folded into E10-S1, approved; E10-S3 in his review as a card; E10-S4 waits on an awesome-mcp-servers maintainer; R9 on 2026-12-07)
 Approved work: none
 Next action: integrate R1; R4 recheck of Gemini gallery and mcp.so; EPIC-11 S2 trial token by its own Delivery Manager now that the team sign-in exists
 Source revision: uncommitted scaffold
-Verified at: 2026-11-13T06:02Z (Glama connector page read, TDQS A 4/5.0 scored 02:32Z)
+Verified at: 2026-12-20 (ten listings opened live); 2026-11-13T06:02Z (Glama connector page read, TDQS A 4/5.0 scored 02:32Z)
 
 ## Waiting on
 
