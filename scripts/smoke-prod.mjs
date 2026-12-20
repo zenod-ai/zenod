@@ -87,6 +87,7 @@ export function checks() {
         const j = json(r.body);
         if (r.status !== 200 || j?.status !== "ok") return fail(`${r.status || r.error}, status ${j?.status ?? "unreadable"}`);
         ctx.cloudSha = j.sha || null;
+        ctx.cloudHealth = j;
         const p99 = j.eventLoop?.p99Ms;
         return pass(`ok, sha ${String(j.sha || "?").slice(0, 7)}${p99 != null ? `, event loop p99 ${p99} ms` : ""}`);
       },
@@ -99,6 +100,15 @@ export function checks() {
         ctx.stagingSha = j.sha || null;
         return pass(`ok, sha ${String(j.sha || "?").slice(0, 7)}`);
       },
+    },
+    {
+      // E7-S59: 20 Dec 2026, production's Anthropic key had expired (the console's 30-day default) and every
+      // account's answers, filing and desk work failed with 401 invalid x-api-key for days while /api/health said
+      // status ok. Production's own tally of the route (creditRoute.ts, never an account, prompt or key) is red when
+      // its last call failed; idle (no call since start) and ok pass.
+      id: "cloud.ai-route", component: "cloud", title: "Production's AI route answers", kind: "local",
+      run: () => ({}),
+      judge: (_r, ctx) => judgeAiRoute(ctx.cloudHealth),
     },
     {
       // Root D28: staging (not production) follows main; production moves only on scripts/promote-production.sh.
@@ -477,3 +487,16 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   console.log(args.json ? JSON.stringify(result, null, 1) : table(result));
   process.exitCode = result.ok ? 0 : 1;
 }
+/** E7-S59: production's /api/health says whether its last AI call worked (background.state, credit.anthropic.calls). */
+export function judgeAiRoute(health) {
+  if (!health) return fail("no production health to read the AI route from");
+  const calls = health.credit?.anthropic?.calls;
+  const state = health.background?.state ?? calls?.state;
+  if (state === "failing" || calls?.state === "failing") {
+    const err = calls?.lastError ? `, last error ${calls.lastError}` : "";
+    const since = calls?.since ? ` since ${calls.since}` : "";
+    return fail(`the last AI call failed${since}${err} (${calls?.failed ?? "?"} failed, ${calls?.calls ?? "?"} ok); ${health.credit?.anthropic?.on ? "the Anthropic key is rejected or the route is down" : "the background route is down"}`);
+  }
+  return pass(`last AI call ${state ?? "state unknown"}${calls ? `, ${calls.calls ?? 0} ok, ${calls.failed ?? 0} failed since start` : ""}`);
+}
+
