@@ -32,7 +32,7 @@ Status: active
 Last attempted: 2026-12-20T07:50Z S3 ticket worker (run_1b3d74ab): the closed-test count
 Result: S3 in review: 0 of 10 builders signed up, 0 live lines, 0 would pay 15 dollars (key result 10: 0 of 3), so the rule says park; only 4 invites were delivered (2 X invites never sent, 3 builders with no contact, 1 email bounced); nothing charged. Before: S6 done: 5 invites emailed 3 Dec, 2 handed to zenod-social, 3 not sent
 Evidence: [Jordi's 7 Nov note](https://github.com/AlfaBlok/obsidian-brain/blob/main/Log/2026-11-07.md#%5Ee-5fc46c); [agent_team E73-S2 map](https://github.com/AlfaBlok/agent_team/blob/main/docs/status/e73-s2-tickets.md) item 32
-Waiting on: Jordi's verdict on the E13-S3 card (park the test); nobody blocks
+Waiting on: nobody (the E13-S3 review card is Jordi's to judge)
 Approved work: S2 (Jordi's Try it, 1 Dec)
 Next action: Jordi agrees to park the closed test (E13-S3 card); nothing else runs
 Source revision: see git log
