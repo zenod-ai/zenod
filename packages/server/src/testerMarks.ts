@@ -27,6 +27,23 @@ export function looksLikeOurTest(contact: string, use: string, teamEmails: Reado
   return Boolean(domain) && (OUR_DOMAINS.has(domain) || TEST_TLDS.test(domain));
 }
 
+/**
+ * E7-S56: what an account is for counting, not for the tester funnel. "test" is left out everywhere; "team" is ours
+ * (the team list, our own domains) and counts as a real account; "real" is anyone else. The operator's own mark wins.
+ */
+export type AccountKind = "test" | "team" | "real";
+const TEST_ADDRESS = /\btest\b|\+test/i;
+const EXAMPLE_DOMAINS = new Set(["example.com", "example.org", "example.net"]);
+const TEAM_DOMAINS = new Set(["alpha9.io", "zenod.dev", "zenod.ai"]);
+
+export function addressKind(contact: string, teamEmails: ReadonlySet<string> = new Set()): AccountKind {
+  const key = applicantKey(contact);
+  const domain = key.includes("@") ? key.slice(key.lastIndexOf("@") + 1) : "";
+  if (TEST_ADDRESS.test(contact) || EXAMPLE_DOMAINS.has(domain) || TEST_TLDS.test(domain)) return "test";
+  if (teamEmails.has(key) || TEAM_DOMAINS.has(domain)) return "team";
+  return "real";
+}
+
 export function teamEmailsFromEnv(env: Record<string, string | undefined>): Set<string> {
   return new Set((env.ZENOD_TEAM_EMAILS ?? "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean));
 }
@@ -53,6 +70,13 @@ export class TesterMarks {
     const own = this.read()[applicantKey(contact)];
     if (own) return { test: own === "test", byHand: true };
     return { test: looksLikeOurTest(contact, use, this.teamEmails), byHand: false };
+  }
+
+  /** E7-S56: test, team or real, by the operator's mark first, then the address (testers' own funnel keeps isTest). */
+  kind(contact: string): AccountKind {
+    const own = this.read()[applicantKey(contact)];
+    if (own) return own === "test" ? "test" : "real";
+    return addressKind(contact, this.teamEmails);
   }
 
   isTest(contact: string, use = ""): boolean {

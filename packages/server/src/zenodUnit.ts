@@ -79,6 +79,7 @@ import { mountMailSenderRoutes } from "./mailSenderPage.js";
 import { cloudflareMailConfigured, mailerFromEnv } from "./zenodMail.js";
 import { TesterMarks, teamEmailsFromEnv } from "./testerMarks.js";
 import { mountTesterWhatsAppSetupRoute } from "./testerWhatsAppSetup.js";
+import { mountMemoriesDayRoute } from "./memoriesDay.js";
 import { mountTesterProgressRoute, TesterLastSeen, tenantJobCounts, tenantMcpReads, vaultState } from "./testerProgress.js";
 import { mountTesterFeedbackRoutes, readTesterFeedback } from "./testerFeedback.js";
 import { mountTesterWelcomeOnceRoutes, TesterWelcomeOnce } from "./testerWelcomeOnce.js";
@@ -1572,6 +1573,18 @@ export function createZenodUnit(options: CreateZenodUnitOptions) {
         mcpReads: (tenantId) => tenantMcpReads(join(storage.dataDir, "usage.sqlite"), tenantId),
         // E7-S27: the link welcome (the earlier of the two) or the first-note message, whichever reached this account.
         welcomeSentAt: (accountId) => onboarding.welcomeSentAt(accountId) ?? testerFirstNoteNudge?.sentAt(accountId) ?? null,
+      });
+      // E7-S56: the memories saved in the last 24 hours on every real account (testers, paying, team; test accounts left
+      // out), split by who saved them, for the team's key-result check; counts only.
+      mountMemoriesDayRoute(app, {
+        isOps: (c) => bearerMatches(c.req.header("authorization"), env.ZENOD_TESTER_OPS_TOKEN),
+        accounts: () => customer.accounts.list(),
+        kind: (account) => {
+          const email = accountEmail(account);
+          return email ? onboardingMarks.kind(email) : "real";
+        },
+        isTester,
+        counts: (tenantId, sinceMs) => tenantJobCounts(join(storage.dataDir, tenantId, "tasks.sqlite"), tenantId, sinceMs),
       });
       // E7-S9: each tester's own voice feedback link, made on the team console by a vps3 timer and kept here; the app
       // shows it as one "Tell us what you think" entry to testers only.
