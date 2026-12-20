@@ -1,0 +1,94 @@
+{
+  "row": "E13-S3",
+  "card": "docs/cards/E13-S3.md",
+  "cardSha": "693e23e74ff6089d",
+  "inputs": {
+    "card": "693e23e74ff6089d",
+    "page": "50533adecadc009a",
+    "rules": "c1a7854c21d10fb4",
+    "words": "a986fad71761c907"
+  },
+  "checkedAt": "2026-12-20T05:59:37Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "bornWith": "Context built by code: role checker, row E13-S3, objective none, layers ask, question, company, department, ticket, born (e0fdd2cf9f45).",
+  "words": [
+    {
+      "said": "Try it, Zenod invites 10 builders",
+      "where": "WhatsApp line card](http://vps3.taild8",
+      "status": "declared",
+      "how": "The test was run and counted. Only 5 invites were sent and 4 arrived, not 10. The card says 'Only 4 invites arrived', and the page lists every builder."
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "evidence opens on text, not a diagram: http://100.86.141.63:9838/#builders: at 390 px the screen shows 90 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
+    ],
+    "breaches": [],
+    "summary": "The first screen has a one-line answer box, then a bar chart funnel (10, 5, 4, 1, 0, 0), then a per-builder table. Nothing overflows sideways. A red 'no parent yet' bar sits at the top."
+  },
+  "pass": false,
+  "held": [
+    "he would send it back: unclear: The ✗ line reports an intended outcome as if it were a failure, and the card says 'arrived' rather than that 10 were never invited.",
+    "failed the visual check: evidence opens on text, not a diagram: http://100.86.141.63:9838/#builders: at 390 px the screen shows 90 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
+  ],
+  "sendBack": [
+    "unclear: The ✗ line reports an intended outcome as if it were a failure, and the card says 'arrived' rather than that 10 were never invited."
+  ],
+  "reader": {
+    "asked": "Agree to park the WhatsApp line test, since 0 of 10 builders signed up or said they would pay.",
+    "ambiguous": "",
+    "note": "The line '✗ Opening sign-up is not proposed, because fewer than 3 said yes' uses a cross. A stranger could read it as a failed deliverable or as the rule's intended outcome. His answer stays the same."
+  },
+  "textFirstMeasured": true,
+  "linkMatchMeasured": true,
+  "clicks": {
+    "dead": null,
+    "end": "another site's page, opened and read",
+    "page": "50533adecadc009a",
+    "walkedAt": "2026-12-20T05:59:37Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://100.86.141.63:9838/#builders",
+        "result": "opened"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://100.86.141.63:9838/#builders",
+      "file": "E13-S3-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://100.86.141.63:9838/#builders",
+      "file": "E13-S3-1280.webp"
+    }
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-20T05:59:50Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://100.86.141.63:9838/#builders",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "Try it, Zenod invites 10 builders",
+        "where": "WhatsApp line card](http://vps3.taild8",
+        "status": "declared",
+        "how": "The test ran, but only 4 of 10 builders got a working invite. The page says so plainly. No ✗ line covers it, though."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "19f1b0d0f131ddd9"
+  }
+}
