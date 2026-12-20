@@ -52,12 +52,12 @@ Phase: tester invites are open on production e0100de1 (2026-11-12): a stranger a
 - [EPIC-8](EPIC-8-WEB3-VENICE-RESEARCH.md) Web3/Venice: brainstorm only, draft until Jordi stamps it ready (E8-A3).
 - [EPIC-10](zenod-in-every-mcp-directory-listing-spr.md) MCP directory listings (active): in the official MCP Registry and on Glama; E10-S4 waits on an awesome-mcp-servers maintainer, R9 on 2026-12-07.
 - [EPIC-11](EPIC-11-WEBMCP-ON-ZENOD-DEV.md) WebMCP on zenod.dev (active, own Delivery Manager): tools shipped; S2 trial token is its own Delivery Manager's.
-Last attempted: 2026-12-03T18:40Z DM roll-up (run_a82dd8cc): docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): the closed test runs: lines.zenod.dev answers to invite codes, sign-up needs no card and asks would-you-pay, 5 builders invited by email and 2 on X on 3 Dec, 3 not contactable; E13-S3 counts through 17 Dec ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): a false red on production health fixed (E24-M46: the smoke check read a lagging GitHub filter) ; docs/whatsapp-first-class-again-same-brain-as.md (active): the line counts itself (A13), A12 folded into agent_team E6-S304 ; this spine's E0-S8 board-memory sketch in review ; docs/EPIC-7-REAL-USER-TEST.md (active): 0 tester voice notes, Nox read 4 Dec ; the other children: no change
-Result: production 95611e0 and staging a88950b healthy, smoke 12 of 12; 3 sign-ups, 1 WhatsApp linked, 0 tester voice notes; closed test of the hosted line started
-Waiting on: Jordi: EPIC-0-A3
+Last attempted: 2026-12-20T12:05Z DM roll-up (run_a1de7d2c): docs/EPIC-7-REAL-USER-TEST.md (active): production healthy again (E7-S59), real payment proof waits on his card ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): E24-M47 running, the weekly Sunday loop hold that killed production 13 and 20 Dec ; docs/whatsapp-first-class-again-same-brain-as.md (active): 14 Dec WhatsApp down 04:03-11:34Z, one note lost; E20-A14 running so Phylax keeps retrying and an outage reaches him off WhatsApp ; docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): the builders test parked by its rule, 4 invites arrived, 0 sign-ups (E13-S3 card) ; docs/zenod-in-every-mcp-directory-listing-spr.md and docs/zenod-online-reputation.md (active): 10 directories list Zenod (R-S8 card) ; this spine's E0-S8 board-memory sketch card passes the gate ; all Zenod posting stopped by his 7 Dec word
+Result: production 459dfb9 and Phylax e7274b8 healthy; 2 sign-ups, 1 WhatsApp linked, 0 tester voice notes; 10 directory listings
+Waiting on: nobody blocks the team: cards E0-S8, E7-S52, E13-S3, R-S8 sit in review ; the real payment proof (E7-S53) is his ; posting waits on his word
 Monitoring: held until the phone egress is back · next check 2026-12-20T12:02:46.000Z
-Next action: read whether Nox sends a first note (4 Dec) ; E13-S3 counts sign-ups and would-you-pay answers ; the WhatsApp streak to 7 clean days
-Verified at: 2026-12-03T18:40Z (cloud.zenod.dev/api/health 95611e0; smoke latest 12 of 12; child Current States read)
+Next action: E24-M47 live before Sun 27 Dec ; E20-A14 live ; read his cards' answers
+Verified at: 2026-12-20T12:05Z (cloud.zenod.dev/api/health 459dfb9; phylax e7274b8 connected; child Current States read)
 
 ## Waiting on
 
