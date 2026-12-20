@@ -1,14 +1,14 @@
 {
   "row": "E7-S52",
   "card": "docs/cards/E7-S52.md",
-  "cardSha": "908fc38f06b64bef",
+  "cardSha": "70cea5defee071f5",
   "inputs": {
-    "card": "908fc38f06b64bef",
-    "page": "e6188a63a13fc46c",
+    "card": "70cea5defee071f5",
+    "page": "cf265f338ecd275f",
     "rules": "c1a7854c21d10fb4",
     "words": "b4fd8021e48824de"
   },
-  "checkedAt": "2026-12-20T05:43:24Z",
+  "checkedAt": "2026-12-20T11:40:34Z",
   "origins": [],
   "placedElsewhere": [
     {
@@ -128,77 +128,71 @@
       "said": "Zenod production is healthy",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Page shows Zenod health live: cloud app, site and Phylax green, 19/20 smoke pass. The card says the key result reads green with 12 of 12 checks passing."
+      "how": "Card says 12 of 12 pass and green. Page shows 20/21 smoke pass, 2 red rows (deploy path, alerts watchdog undelivered), 3 amber. Only the deploy poller is declared. (shown on the evidence page: the card's three short lines need not hold it)"
     },
     {
       "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
       "where": "2026-12-20",
       "status": "met",
-      "how": "The card names the health check as the product's key result and the page reads the live service. It does not say the check is reused for every product."
+      "how": "Card names a health check as the Zenod key result reading the live service. The page is the live health view. Same reading as the last check."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "at 390 px: The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue. (rule 4)",
-      "at 1280 px: The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green. (rule 1)",
-      "http://vps3.taild81fbb.ts.net:8742/ scrolls sideways by 1161 px on a phone",
-      "http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
-      "http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/: at 390 px the screen shows 1925 words and no picture; at 1280 px the screen shows 595 words and no picture (point the link at a diagram, or draw one there)"
+      "at 390 px: The wide table scrolls the whole page sideways (1161 px overflow). Only the first columns show and the health signal and error columns are cut off. (rule 4)",
+      "http://vps3.taild81fbb.ts.net:8742/#cloud scrolls sideways by 1161 px on a phone",
+      "http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
+      "http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/#cloud: at 390 px the screen shows 1945 words and no picture; at 1280 px the screen shows 505 words and no picture (point the link at a diagram, or draw one there)"
     ],
     "breaches": [
       {
         "rule": 4,
         "width": 390,
-        "what": "The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue."
-      },
-      {
-        "rule": 1,
-        "width": 1280,
-        "what": "The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green."
+        "what": "The wide table scrolls the whole page sideways (1161 px overflow). Only the first columns show and the health signal and error columns are cut off."
       }
     ],
-    "summary": "The page is the live Zenod health table. It has a sign-in note on top, a dense table and a red 19/20 pill. It scrolls sideways on the phone."
+    "summary": "A live health table with green, amber and red rows. The cloud app row is green, but deploy path and host watchdog are red, and at 390 px the table runs off the screen."
   },
   "pass": false,
   "held": [
-    "he would send it back: unclear: The card mentions 'the 15 minute check' and 'deploy poller on the second server'. These are team jargon with no plain explanation.",
-    "failed the visual check: at 390 px: The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue. (rule 4); at 1280 px: The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green. (rule 1); http://vps3.taild81fbb.ts.net:8742/ scrolls sideways by 1161 px on a phone; http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/: at 390 px the screen shows 1925 words and no picture; at 1280 px the screen shows 595 words and no picture (point the link at a diagram, or draw one there)",
-    "not on the live thing: \"Zenod production is healthy\": Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20.",
-    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+    "he would send it back: unclear: Wording like 'The 15 minute check', 'deploy poller on the second server' and 'key result reads green' is team jargon a stranger must decode.",
+    "failed the visual check: at 390 px: The wide table scrolls the whole page sideways (1161 px overflow). Only the first columns show and the health signal and error columns are cut off. (rule 4); http://vps3.taild81fbb.ts.net:8742/#cloud scrolls sideways by 1161 px on a phone; http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/#cloud: at 390 px the screen shows 1945 words and no picture; at 1280 px the screen shows 505 words and no picture (point the link at a diagram, or draw one there)",
+    "not on the live thing: \"Zenod production is healthy\": Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this.",
+    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
   ],
   "sendBack": [
-    "unclear: The card mentions 'the 15 minute check' and 'deploy poller on the second server'. These are team jargon with no plain explanation."
+    "unclear: Wording like 'The 15 minute check', 'deploy poller on the second server' and 'key result reads green' is team jargon a stranger must decode."
   ],
   "sendBackNotes": [
-    "unproven: The card says 12 of 12 pass and green. The evidence page shows 19/20 pass, one red row and three amber, and no 12-of-12 figure.",
-    "unapproved: The card cites a '15 minute check' interval that none of Jordi's words named.",
-    "text-not-visual: The first screen is a sign-in notice, paragraphs and a dense table. It has no diagram or one-line answer."
+    "unproven: Card claims 12 of 12 pass and green; the evidence page shows 20/21 pass, 2 red and 3 amber, so the claim is not shown.",
+    "broken: At 390 px the page scrolls sideways and the table is cut off, so the delivered page is hard to read.",
+    "unapproved: The card cites a '15 minute check' that none of his words named."
   ],
   "reader": {
-    "asked": "Confirm that the health-zenod check is the right way to call Zenod production healthy.",
+    "asked": "Confirm that this health check is the right way to call Zenod production healthy.",
     "ambiguous": "",
-    "note": "The card says 'reads green' and '12 of 12 live checks pass', but the page shows 19/20 pass and a red deploy path. A stranger could read this as healthy or as not healthy."
+    "note": "\"The key result reads green now, 12 of 12 live checks pass\" while the page shows 20/21 pass and red rows. A stranger could read it as production being healthy, or as only one narrow check being green."
   },
   "textFirstMeasured": true,
   "linkMatchMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "e6188a63a13fc46c",
-    "walkedAt": "2026-12-20T05:43:24Z",
+    "page": "cf265f338ecd275f",
+    "walkedAt": "2026-12-20T11:40:34Z",
     "steps": [
       {
         "n": 1,
         "what": "open the card's link",
-        "url": "http://vps3.taild81fbb.ts.net:8742/",
+        "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
         "result": "opened"
       },
       {
         "n": 2,
         "what": "open the link 'sign in to health.zenod.dev'",
-        "url": "https://health.zenod.dev/login/7f6107c0c8422531f2e6c2740f89fe6f1e34add78353d7efe2d52642b827ca7d",
+        "url": "https://health.zenod.dev/login/dc8d8057c8e41a88b1f23b41ddbf0beb396e43aa08771cef1558b2418b3cc5db",
         "result": "answered 200"
       },
       {
@@ -230,22 +224,22 @@
   "shots": [
     {
       "width": 390,
-      "url": "http://vps3.taild81fbb.ts.net:8742/",
+      "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
       "file": "E7-S52-390.webp"
     },
     {
       "width": 1280,
-      "url": "http://vps3.taild81fbb.ts.net:8742/",
+      "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
       "file": "E7-S52-1280.webp"
     }
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T05:43:35Z",
+    "checkedAt": "2026-12-20T11:40:45Z",
     "by": "judge",
     "urls": [
       {
-        "url": "http://vps3.taild81fbb.ts.net:8742/",
+        "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
         "status": 200
       }
     ],
@@ -254,20 +248,20 @@
         "said": "Zenod production is healthy",
         "where": "2026-12-20",
         "status": "missed",
-        "how": "Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20."
+        "how": "Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-20",
         "status": "missed",
-        "how": "No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+        "how": "Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
       }
     ],
     "pass": false,
     "held": [
-      "not on the live thing: \"Zenod production is healthy\": Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20.",
-      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+      "not on the live thing: \"Zenod production is healthy\": Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this.",
+      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
     ],
-    "inputs": "6fc75621a42a8bfb"
+    "inputs": "e909fe7908a5e2d7"
   }
 }
