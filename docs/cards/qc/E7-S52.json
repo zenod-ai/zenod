@@ -1,0 +1,273 @@
+{
+  "row": "E7-S52",
+  "card": "docs/cards/E7-S52.md",
+  "cardSha": "908fc38f06b64bef",
+  "inputs": {
+    "card": "908fc38f06b64bef",
+    "page": "e6188a63a13fc46c",
+    "rules": "c1a7854c21d10fb4",
+    "words": "b4fd8021e48824de"
+  },
+  "checkedAt": "2026-12-20T05:43:24Z",
+  "origins": [],
+  "placedElsewhere": [
+    {
+      "origin": "call_edd801b7",
+      "ask": "a1",
+      "what": "call voice pacing and listening",
+      "said": "you're going too fast ... in the middle of me talking, you ask me if I'm here ... when I go on a long thing ... you never reply to it, even if I end up with a question mark",
+      "placedOn": [
+        "E84-S92",
+        "E84-S93"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a2",
+      "what": "12 objectives, each one MVP, all on autopilot",
+      "said": "I think we have too many objectives ... a single objective for each of these products ... having the MVP ... eight to ten is probably the limit ... The twelve are gonna be on autopilot",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a3",
+      "what": "freeze objectives and KRs for a week",
+      "said": "we need to stabilize the root ... lock ... and then we literally monitor for one week",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a4",
+      "what": "payment and configuration matrix on his inbox",
+      "said": "I want a matrix of payment options and what is live, what is planned, what is decided against ... I already asked for this before ... why don't you put something in my inbox to look at",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a5",
+      "what": "shared MVP key results per product; Zenod extras",
+      "said": "the production environment is healthy ... the payment channel is live, and the capped service is live ... no errors ... sign in ... register ... pay ... in the last 72 hours, that's a red ... the What",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a6",
+      "what": "engine objective KRs",
+      "said": "the common kernel ... I think we need an objectives just for that ... the engine is being used by Epic Team ... Epic Social ... Epic Books ... Epic Leads ... the pricing and configurations matrix ... ",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a7",
+      "what": "KR-change WhatsApp as one clear card",
+      "said": "the messages that I'm getting about the key results turning green, they're not effective ... one card about the key result ... a big picture explaining what just happened",
+      "placedOn": [
+        "E6-S284"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a8",
+      "what": "money buttons live, soon, blocked",
+      "said": "which of these buttons are live today ... which ones are gonna come online ... what's stopping us",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a9",
+      "what": "what is most promising to monetize",
+      "said": "dispatch somewhere this task of let's look at everything that we're building and ... what is the most promising ... for Znote ... the launch is really not being successful",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a10",
+      "what": "EpicSocial: campaign read, low burner, comms set",
+      "said": "Zenot, we need to be on a low burner ... in Reddit ... we're overusing it ... spamming ... a full summary ... comparative analysis of the performance of the channels ... the style ... communicate Zeno",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a11",
+      "what": "cars promotion and Telegram activity",
+      "said": "why are we not promoting already more heavily on the car? ... my activity on the Telegram ... why is that stuck?",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a12",
+      "what": "waitlist tracked in a tracker",
+      "said": "another key result is that we're able to track the waitlist in one of the trackers ... a chapter in the product",
+      "placedOn": [
+        "E40-S135"
+      ]
+    }
+  ],
+  "by": "card_qc.py (console judge)",
+  "bornWith": "Context built by code: role checker, row E7-S52, objective none, layers ask, question, company, department, ticket, born (eb0b4e2886e2).",
+  "words": [
+    {
+      "said": "Zenod production is healthy",
+      "where": "2026-12-20",
+      "status": "met",
+      "how": "Page shows Zenod health live: cloud app, site and Phylax green, 19/20 smoke pass. The card says the key result reads green with 12 of 12 checks passing."
+    },
+    {
+      "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
+      "where": "2026-12-20",
+      "status": "met",
+      "how": "The card names the health check as the product's key result and the page reads the live service. It does not say the check is reused for every product."
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "at 390 px: The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue. (rule 4)",
+      "at 1280 px: The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green. (rule 1)",
+      "http://vps3.taild81fbb.ts.net:8742/ scrolls sideways by 1161 px on a phone",
+      "http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
+      "http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/: at 390 px the screen shows 1925 words and no picture; at 1280 px the screen shows 595 words and no picture (point the link at a diagram, or draw one there)"
+    ],
+    "breaches": [
+      {
+        "rule": 4,
+        "width": 390,
+        "what": "The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue."
+      },
+      {
+        "rule": 1,
+        "width": 1280,
+        "what": "The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green."
+      }
+    ],
+    "summary": "The page is the live Zenod health table. It has a sign-in note on top, a dense table and a red 19/20 pill. It scrolls sideways on the phone."
+  },
+  "pass": false,
+  "held": [
+    "he would send it back: unclear: The card mentions 'the 15 minute check' and 'deploy poller on the second server'. These are team jargon with no plain explanation.",
+    "failed the visual check: at 390 px: The page scrolls sideways by 1161 px. The wide table is cut off at the right edge and has no visible cue. (rule 4); at 1280 px: The first screen opens with a sign-in notice and text, with no one-line answer. The page shows 19/20 pass in red and a red deploy row, which contradicts the card's '12 of 12' green. (rule 1); http://vps3.taild81fbb.ts.net:8742/ scrolls sideways by 1161 px on a phone; http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; http://vps3.taild81fbb.ts.net:8742/ shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/: at 390 px the screen shows 1925 words and no picture; at 1280 px the screen shows 595 words and no picture (point the link at a diagram, or draw one there)",
+    "not on the live thing: \"Zenod production is healthy\": Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20.",
+    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+  ],
+  "sendBack": [
+    "unclear: The card mentions 'the 15 minute check' and 'deploy poller on the second server'. These are team jargon with no plain explanation."
+  ],
+  "sendBackNotes": [
+    "unproven: The card says 12 of 12 pass and green. The evidence page shows 19/20 pass, one red row and three amber, and no 12-of-12 figure.",
+    "unapproved: The card cites a '15 minute check' interval that none of Jordi's words named.",
+    "text-not-visual: The first screen is a sign-in notice, paragraphs and a dense table. It has no diagram or one-line answer."
+  ],
+  "reader": {
+    "asked": "Confirm that the health-zenod check is the right way to call Zenod production healthy.",
+    "ambiguous": "",
+    "note": "The card says 'reads green' and '12 of 12 live checks pass', but the page shows 19/20 pass and a red deploy path. A stranger could read this as healthy or as not healthy."
+  },
+  "textFirstMeasured": true,
+  "linkMatchMeasured": true,
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "e6188a63a13fc46c",
+    "walkedAt": "2026-12-20T05:43:24Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:8742/",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link 'sign in to health.zenod.dev'",
+        "url": "https://health.zenod.dev/login/7f6107c0c8422531f2e6c2740f89fe6f1e34add78353d7efe2d52642b827ca7d",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Set or change your password'",
+        "url": "https://health.zenod.dev/password",
+        "result": "answered 200"
+      },
+      {
+        "n": 4,
+        "what": "open the link 'smoke.json'",
+        "url": "http://vps3.taild81fbb.ts.net:8742/smoke.json",
+        "result": "answered 200"
+      },
+      {
+        "n": 5,
+        "what": "open the link 'Host VPS1: disk and observatory'",
+        "url": "https://health.alpha9.io/",
+        "result": "answered 200"
+      },
+      {
+        "n": 6,
+        "what": "open the link 'probe.json'",
+        "url": "http://vps3.taild81fbb.ts.net:8742/probe.json",
+        "result": "answered 200"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:8742/",
+      "file": "E7-S52-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:8742/",
+      "file": "E7-S52-1280.webp"
+    }
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-20T05:43:35Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://vps3.taild81fbb.ts.net:8742/",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "Zenod production is healthy",
+        "where": "2026-12-20",
+        "status": "missed",
+        "how": "Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20."
+      },
+      {
+        "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
+        "where": "2026-12-20",
+        "status": "missed",
+        "how": "No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+      }
+    ],
+    "pass": false,
+    "held": [
+      "not on the live thing: \"Zenod production is healthy\": Page shows 1 red (deploy path), 3 amber, smoke 19/20; not healthy. Team's claim '12 of 12 pass' contradicts the live 19/20.",
+      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": No common production-health key result is shown as green; page shows red deploy path, failing smoke check, and the team's 12/12 claim is false."
+    ],
+    "inputs": "6fc75621a42a8bfb"
+  }
+}
