@@ -4,11 +4,11 @@
   "cardSha": "e1994da04f6994fd",
   "inputs": {
     "card": "e1994da04f6994fd",
-    "page": "8b7ab579e01eca78",
+    "page": "33065de99140b338",
     "rules": "c1a7854c21d10fb4",
     "words": "b4fd8021e48824de"
   },
-  "checkedAt": "2026-12-20T11:48:52Z",
+  "checkedAt": "2026-12-20T11:49:54Z",
   "origins": [],
   "placedElsewhere": [
     {
@@ -128,32 +128,28 @@
       "said": "Zenod production is healthy",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Title 'Zenod is healthy' and the punchline say all 13 live checks pass across website, cloud app and WhatsApp line."
+      "how": "Title 'Zenod is healthy' and punchline say all 13 live checks pass, with 2/2, 9/9 and 2/2 boxes."
     },
     {
       "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Card names a health check on Zenod's live service. The page shows it as the shared health key result. The ✗ line says other products keep their own check."
+      "how": "Card names a health check on Zenod's live service; a ✗ line says other products keep their own check."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#health: at 390 px the screen shows 99 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
-    ],
+    "pass": true,
+    "problems": [],
     "breaches": [],
-    "summary": "Answer-first page: title, punchline, three boxes (website, cloud app, WhatsApp line) with pass counts, then the list of the 13 checks. It fits at 390 and 1280 px."
+    "summary": "Title, one-line answer, then a three-box sequence with arrows showing 2/2, 9/9 and 2/2 pass; short list below; fits at 390 px."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#health: at 390 px the screen shows 99 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
-  ],
+  "pass": true,
+  "held": [],
   "sendBackNotes": [
-    "unapproved: Card and page set 'checked every 15 minutes', a timer none of Jordi's words named."
+    "unapproved: Card and page set 'checked every 15 minutes', a timer none of his words named."
   ],
   "reader": {
-    "asked": "Whether the 13-check health reading is the right way to call Zenod production healthy.",
+    "asked": "Confirm whether this health check is the right one to call Zenod production healthy.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -161,8 +157,8 @@
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "8b7ab579e01eca78",
-    "walkedAt": "2026-12-20T11:48:52Z",
+    "page": "33065de99140b338",
+    "walkedAt": "2026-12-20T11:49:54Z",
     "steps": [
       {
         "n": 1,
@@ -192,7 +188,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:49:05Z",
+    "checkedAt": "2026-12-20T11:50:04Z",
     "by": "judge",
     "urls": [
       {
@@ -205,17 +201,17 @@
         "said": "Zenod production is healthy",
         "where": "2026-12-20",
         "status": "met",
-        "how": "Page reads 'Zenod is healthy', all 13 live checks pass, including production answering with its version and production following the newest build."
+        "how": "Page headline says \"Zenod is healthy\" with all 13 live checks passing, covering production and staging."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-20",
         "status": "declared",
-        "how": "The ✗ line says this covers Zenod only and each other product keeps its own check, so the common key result across products is not delivered here."
+        "how": "The ✗ line says this covers Zenod only and each other product keeps its own check, so the common key result is not done here."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "55760d2747053a7f"
+    "inputs": "a4d55829119903fc"
   }
 }
