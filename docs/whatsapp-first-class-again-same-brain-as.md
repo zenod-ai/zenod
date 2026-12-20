@@ -30,14 +30,14 @@ Goal sentence: WhatsApp answers with the cloud chat's brain: it saves, answers o
 
 Owner: Delivery Manager (Zenod launch)
 Status: active
-Last attempted: 2026-12-20T13:05Z E20-A14 worker (run_5839c909): Phylax no longer goes terminal on a network outage (a 500 that is not WhatsApp's own frame keeps retrying) and a 15-min WhatsApp outage mails Jordi, once down and once back; live, TEST drop proven, row in review ; earlier, 2026-12-03T06:10Z DM roll-up (run_470eb162): A13 done: the line counts itself every 10 min (vps3 :9017), Jordi's notes received against filed, streak toward 7 clean days ; A12 in review: a note not filed in 45 min gets a WhatsApp line, the watchdog pages Zenod's desk after 15 min without receiving ; A11 done: the 1 Dec 405 outage fixed (Phylax reads the live WhatsApp Web version) ; A10 done ; A3 and A7 live ; A2 parked
-Result: Phylax e7274b8 healthy and connected; every WhatsApp voice note of Jordi's since the 1 Dec fix filed
+Last attempted: 2026-12-20T14:58Z DM roll-up (run_248c34be): E20-A14 in review: Phylax keeps retrying after handshake timeouts instead of going terminal, and a 15-minute outage emails Jordi (and again when back), after the 14 Dec outage 04:03-11:34Z lost one note (#1798, Phylax c53b63c9) ; A13 done: the line counts itself daily, one 14 Dec outage on the count ; A12 superseded (folded into agent_team E6-S304) ; A11 done (1 Dec 405 fix)
+Result: Phylax c53b63c9 healthy and connected; every note that reached Zenod since 1 Dec was filed; the one lost note (14 Dec 11:15) never reached it
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
-Waiting on: nobody blocks: card E20-A14 (outage email, no more terminal) sits in review ; the streak counts itself
+Waiting on: nobody blocks: card E20-A14 sits in review
 Approved work: L-6 mandate (vn_14cb0d46)
-Next action: key result 9 reads green since 2026-12-20 (A13 streak 19 of 7; the A13 timer, stopped 16 Dec, restarted; check `zenod-whatsapp-line`, E7-S54); keep the counter running ; new rows here carry the E20- prefix (A12 and A13 share codes with rows in another spine)
+Next action: the next real outage proves the two emails reach him ; A3 and A7 are read on first use
 Source revision: main `c53b63c9`; Phylax `c53b63c` live (2026-12-20 13:00Z, E20-A14)
-Verified at: 2026-12-03T06:10Z (phylax.zenod.dev/api/health; vps3 :9017 read)
+Verified at: 2026-12-20T14:58Z (phylax.zenod.dev/api/health c53b63c9 connected; rows A11 to E20-A14 read)
 
 ## Waiting on
 - [answered EPIC-20-A3 2026-12-01 @Delivery-Manager] Zenod on WhatsApp is down since 1 Dec 00:17 UTC — update 00:57 UTC (A11): fixed and back up; WhatsApp had refused Zenod's line because it announced an outdated WhatsApp Web version; Zenod now reads the current version from WhatsApp itself; same session, no re-link; nothing you sent was lost (your last note, 30 Nov 21:03 UTC, is filed; the team sent you nothing during the 40 minutes) ([evidence](evidence/e20-a11-2026-12-01.md)) — first answer: Zenod itself is up, but WhatsApp has refused Zenod's WhatsApp line (Phylax) since 00:17 UTC with error 405; a restart at 00:26 did not fix it, so a fix is being built now (row A11); your last note that reached Zenod was 30 Nov 21:03 UTC, so notes sent after 00:17 have not arrived — why: you asked "Zenod seems down on WhatsApp can you diagnose?" — rollback: none needed, nothing was changed beyond one restart — about: Zenod on WhatsApp is down — proof: your WhatsApp voice notes of 1 Dec 11:25 and 12:37 UTC reached your Log
