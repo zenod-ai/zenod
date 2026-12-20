@@ -2,7 +2,8 @@
 from: alpha9
 about: E6-S304: a WhatsApp relay outage should reach Jordi himself
 reply-to: AlfaBlok/epic-team
-status: open
+status: answered
+answered: Placed on Zenod row E20-A14 with his 14 Dec words (L-37), worker running.
 kind: product-feedback
 source: vn_9c918815
 ---
