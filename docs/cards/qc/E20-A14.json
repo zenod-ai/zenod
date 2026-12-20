@@ -1,0 +1,126 @@
+{
+  "row": "E20-A14",
+  "card": "docs/cards/E20-A14.md",
+  "cardSha": "295b3acb7a5637b8",
+  "inputs": {
+    "card": "295b3acb7a5637b8",
+    "page": "9fd394e71e6bc46d",
+    "rules": "c1a7854c21d10fb4",
+    "words": "586730ba09719de9"
+  },
+  "checkedAt": "2026-12-20T13:03:32Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "bornWith": "Context built by code: role checker, row E20-A14, objective none, layers ask, question, company, department, ticket, born (2ce82b6c0ccf).",
+  "words": [
+    {
+      "said": "I just sent a voice note to Zenot, and it doesn't even show, uh, received. So Zenot is offline.",
+      "where": "vn_9c918815",
+      "status": "met",
+      "how": "A watchdog now emails him when WhatsApp is down 15 minutes. A TEST drop put both mails in his inbox. Phylax also keeps reconnecting after network errors."
+    },
+    {
+      "said": "Is the voice note I sent being processed?",
+      "where": "vn_9c918815",
+      "status": "met",
+      "how": "The back-up email tells him to resend anything that got no reply. The page doesn't say whether the 11:15Z voice note was processed."
+    },
+    {
+      "said": "it doesn't even show received",
+      "where": "the card's source",
+      "status": "met",
+      "how": "Same complaint as point 1. An outage no longer hides, and the TEST drop proved the emails arrive. The card says no real outage was staged."
+    }
+  ],
+  "visual": {
+    "pass": false,
+    "problems": [
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail: at 390 px the screen shows 183 words and no picture; at 1280 px the screen shows 225 words and no picture (point the link at a diagram, or draw one there)"
+    ],
+    "breaches": [],
+    "summary": "The page opens with a punchline box and a four-step arrow diagram. Below it are before/after and TEST-mail tables and Live and Not proven sections. Nothing overflows at 390 or 1280 px."
+  },
+  "pass": false,
+  "held": [
+    "he would send it back: unclear: The card names Phylax with no explanation, and 'reconnect itself' and 'network errors' are jargon he must decode.",
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail: at 390 px the screen shows 183 words and no picture; at 1280 px the screen shows 225 words and no picture (point the link at a diagram, or draw one there)",
+    "card needs rewriting: its button \"Telegram too: add a Telegram message\" names what the card does not show: name it on the card or drop the button",
+    "not on the live thing: \"Is the voice note I sent being processed?\": Nothing on the page says whether the voice note vn_9c918815 was received or is being processed; the page only covers outage handling.",
+    "not on the live thing: \"it doesn't even show received\": The page doesn't address why a sent voice note shows no 'received' indicator; it only covers reconnect and outage emails."
+  ],
+  "sendBack": [
+    "unclear: The card names Phylax with no explanation, and 'reconnect itself' and 'network errors' are jargon he must decode."
+  ],
+  "sendBackNotes": [
+    "unapproved: The card and page set a 15-minute outage threshold and a 2-minute check. None of his words named either, and he has queried such timers before."
+  ],
+  "reader": {
+    "asked": "Whether an email is the right way to hear about a WhatsApp outage, or whether to add Telegram too.",
+    "ambiguous": ""
+  },
+  "textFirstMeasured": true,
+  "linkMatchMeasured": true,
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "9fd394e71e6bc46d",
+    "walkedAt": "2026-12-20T13:03:32Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail",
+        "result": "opened"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail",
+      "file": "E20-A14-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail",
+      "file": "E20-A14-1280.webp"
+    }
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-20T13:03:46Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://vps3.taild81fbb.ts.net:8921/e20-a14/#mail",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "I just sent a voice note to Zenot, and it doesn't even show, uh, received. So Zenot is offline.",
+        "where": "vn_9c918815",
+        "status": "met",
+        "how": "The page covers WhatsApp being down/offline: reconnects through network errors and emails after 15 minutes down and again when back, tested live with TEST mails."
+      },
+      {
+        "said": "Is the voice note I sent being processed?",
+        "where": "vn_9c918815",
+        "status": "missed",
+        "how": "Nothing on the page says whether the voice note vn_9c918815 was received or is being processed; the page only covers outage handling."
+      },
+      {
+        "said": "it doesn't even show received",
+        "where": "the card's source",
+        "status": "missed",
+        "how": "The page doesn't address why a sent voice note shows no 'received' indicator; it only covers reconnect and outage emails."
+      }
+    ],
+    "pass": false,
+    "held": [
+      "not on the live thing: \"Is the voice note I sent being processed?\": Nothing on the page says whether the voice note vn_9c918815 was received or is being processed; the page only covers outage handling.",
+      "not on the live thing: \"it doesn't even show received\": The page doesn't address why a sent voice note shows no 'received' indicator; it only covers reconnect and outage emails."
+    ],
+    "inputs": "969d2f87ea2f04f1"
+  }
+}
