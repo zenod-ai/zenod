@@ -152,12 +152,16 @@ export async function findNamedSubjects(vaultPath: string, today: string, files?
   // The vault's vocabulary of coined names: pages and every Log entry (an agent report spells a product name as well as anyone).
   // E0-S9: counted one page at a time. Collecting every page's text first held the whole vault on the heap (176 MB
   // of Markdown on 6 Dec, a 400-640 MB peak), and the weekly sweep crashed production at its 448 MB guard.
+  // E24-M47: every loop below hands the event loop back every ~20 ms (sliceClock): on 13 and 20 Dec this function
+  // held it 6-7 s on the big vault and Swarm killed production as unhealthy (infra-vps E15-R57).
+  const slice = sliceClock(undefined, { stoppable: true });
   const names: CoinedNames = new Map();
   for (const path of all) {
     if (!path.endsWith(".md") || path.startsWith("Log/")) continue;
     addCoinedNames(names, await readFile(join(vaultPath, path), "utf8").catch(() => ""));
+    await slice();
   }
-  for (const capture of captures.values()) addCoinedNames(names, `${capture.title}\n${capture.content}`);
+  for (const capture of captures.values()) { await slice(); addCoinedNames(names, `${capture.title}\n${capture.content}`); }
 
   const recent = [...captures.values()]
     .filter(c => c.origin === "user")
@@ -168,11 +172,12 @@ export async function findNamedSubjects(vaultPath: string, today: string, files?
   // E7-S57: what a capture says is worked out once, not once per name (names x captures times, 100 s on the big
   // vault). A name's spellings join its words with at most one space, `_` or `-`, so a capture can only name it
   // when the capture's letters, set without those separators, hold the name's key: the regex runs on those only.
-  const said = recent.map(capture => {
+  const said: Array<{ capture: LogCapture; text: string; flat: string }> = [];
+  for (const capture of recent) {
+    await slice();
     const text = spokenText(capture);
-    return { capture, text, flat: text.toLowerCase().replace(/[\s_-]+/g, "") };
-  });
-  const slice = sliceClock();
+    said.push({ capture, text, flat: text.toLowerCase().replace(/[\s_-]+/g, "") });
+  }
   for (const [key, { parts, forms }] of names) {
     await slice();
     const re = mentionRe(parts);
@@ -181,6 +186,7 @@ export async function findNamedSubjects(vaultPath: string, today: string, files?
     const hits: NamedSubject["captures"] = [];
     for (const { capture, text, flat } of said) {
       if (!flat.includes(lowerKey)) continue;
+      await slice();
       const found = [...text.matchAll(re)].map(m => m[0]);
       if (!found.length) continue;
       for (const form of found) spoken.set(form, (spoken.get(form) ?? 0) + 1);
