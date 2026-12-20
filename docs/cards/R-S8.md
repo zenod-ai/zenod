@@ -8,12 +8,12 @@ delivered:
   - ✓ The Gemini CLI gallery picked up our extension with the approved wording.
   - ✗ mcp.so, awesome-mcp-servers, PulseMCP and MCP Market do not list Zenod yet.
 source: 'You said on 25 Nov: "getting listed on all MCPs, that''s another key result".'
-decision: Do these ten directories count as the ten you meant? The team recommends yes, since each link opens.
-evidence: '[Open the listing table](http://vps3.taild81fbb.ts.net:9994/#listed)'
-look: Ten rows with a tick, each name opens that directory's Zenod page.
+decision: Do these ten directories count as the ten you meant? We recommend yes.
+evidence: '[Open the listing table](http://vps3.taild81fbb.ts.net:9994/#map)'
+look: The three boxes show where the ten listings come from.
 screenshot: R-S8.png
 name: Ten directories list Zenod
-after: The team keeps checking the four queued directories and never pings their maintainers.
+after: The team keeps watching the four queued directories, never pinging maintainers.
 next: "park: Submit to Docker MCP Catalog, AIBase and mcpservers.org — outside the directories you approved"
 confirm: yes — Jordi can open each listing and see Zenod there
 options:

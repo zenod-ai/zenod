@@ -1,0 +1,205 @@
+{
+  "row": "R-S8",
+  "card": "docs/cards/R-S8.md",
+  "cardSha": "12e69960fcb54946",
+  "inputs": {
+    "card": "12e69960fcb54946",
+    "page": "47075ec9cb96e97a",
+    "rules": "c1a7854c21d10fb4",
+    "words": "6b319f03a0d4fda7"
+  },
+  "checkedAt": "2026-12-20T05:51:30Z",
+  "origins": [],
+  "by": "card_qc.py (console judge)",
+  "bornWith": "Context built by code: role checker, row R-S8, objective none, layers ask, question, company, department, ticket, born (cd024e5a2a19).",
+  "words": [
+    {
+      "said": "Zenod is listed in 10 AI tool and MCP directories where people and agents look",
+      "where": "2026-12-20",
+      "status": "met",
+      "how": "Evidence page headline and table list 10 directories, each linked and checked 2026-12-20; the card says up from four."
+    },
+    {
+      "said": "getting listed on all MCPs, that''s another key result",
+      "where": "the card's source",
+      "status": "declared",
+      "how": "Card's ✗ line says mcp.so, awesome-mcp-servers, PulseMCP and MCP Market are not listed; the page's queued table gives each reason."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Punchline box first, then a 3-box top-down sequence with arrows (1, 2, 7 = 10 listings) and a readable table of directories. No sideways scroll at 390 or 1280."
+  },
+  "pass": true,
+  "held": [],
+  "reader": {
+    "asked": "Whether the ten listed directories count as the ten he meant for the key result, yes or no.",
+    "ambiguous": ""
+  },
+  "textFirstMeasured": true,
+  "linkMatchMeasured": true,
+  "clicks": {
+    "dead": null,
+    "end": "a page to read",
+    "page": "47075ec9cb96e97a",
+    "walkedAt": "2026-12-20T05:51:30Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://vps3.taild81fbb.ts.net:9994/#map",
+        "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link 'All pages'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
+      },
+      {
+        "n": 3,
+        "what": "open the link 'Official MCP Registry'",
+        "url": "https://registry.modelcontextprotocol.io/v0/servers/io.github.zenod-ai%2Fzenod/versions/latest",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 4,
+        "what": "open the link 'Glama'",
+        "url": "https://glama.ai/mcp/connectors/io.github.zenod-ai/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 5,
+        "what": "open the link 'Gemini CLI extensions gallery'",
+        "url": "https://geminicli.com/extensions.json",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 6,
+        "what": "open the link 'zenod-gemini'",
+        "url": "https://github.com/zenod-ai/zenod-gemini",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 7,
+        "what": "open the link 'AI-Powered'",
+        "url": "https://ai-powered.com/mcp/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 8,
+        "what": "open the link 'addrbook'",
+        "url": "https://addrbook.com/agents/zenod-memory-3d7ff202",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 9,
+        "what": "open the link 'MCP Toplist'",
+        "url": "https://mcptoplist.com/server/io.github.zenod-ai%2Fzenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 10,
+        "what": "open the link 'Every MCP'",
+        "url": "https://everymcp.ai/servers/io.github.zenod-ai/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 11,
+        "what": "open the link 'MCP Central'",
+        "url": "https://mcpcentral.io/servers/io.github.zenod-ai/zenod",
+        "result": "answered 403 (another site)"
+      },
+      {
+        "n": 12,
+        "what": "open the link 'Claude Code Agents'",
+        "url": "https://www.claudecodeagents.com/mcp/zenod",
+        "result": "answered 403 (another site)"
+      },
+      {
+        "n": 13,
+        "what": "open the link 'Inite AI Atlas'",
+        "url": "https://inite.ai/en/atlas/zenod.dev",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 14,
+        "what": "open the link 'Datacensus'",
+        "url": "https://agents.datacensus.org/mcp/server/io.github.zenod-ai-zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 15,
+        "what": "open the link 'the Glama repo page'",
+        "url": "https://glama.ai/mcp/servers/zenod-ai/zenod",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 16,
+        "what": "open the link 'mcp.so'",
+        "url": "https://github.com/chatmcp/mcpso/issues/6906",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 17,
+        "what": "open the link 'awesome-mcp-servers'",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/18864",
+        "result": "answered 200 (another site)"
+      },
+      {
+        "n": 18,
+        "what": "open the link 'PulseMCP'",
+        "url": "https://www.pulsemcp.com/servers?q=zenod",
+        "result": "answered 403 (another site)"
+      },
+      {
+        "n": 19,
+        "what": "open the link 'MCP Market'",
+        "url": "https://mcpmarket.com/",
+        "result": "answered 429 (another site)"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://vps3.taild81fbb.ts.net:9994/#map",
+      "file": "R-S8-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://vps3.taild81fbb.ts.net:9994/#map",
+      "file": "R-S8-1280.webp"
+    }
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-20T05:51:41Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://vps3.taild81fbb.ts.net:9994/#map",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "Zenod is listed in 10 AI tool and MCP directories where people and agents look",
+        "where": "2026-12-20",
+        "status": "met",
+        "how": "The page lists 10 directories, each checked live on 2026-12-20 and naming Zenod; the headline says 'listed in 10 AI tool and MCP directories'."
+      },
+      {
+        "said": "getting listed on all MCPs, that''s another key result",
+        "where": "the card's source",
+        "status": "declared",
+        "how": "The page declares mcp.so, awesome-mcp-servers, PulseMCP and MCP Market as not listed, with reasons. Ten are listed, but 'all MCPs' is not reached."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "d75b10908c5af43c"
+  }
+}
