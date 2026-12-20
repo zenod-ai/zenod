@@ -159,8 +159,8 @@
   "held": [
     "he would send it back: unclear: Wording like 'The 15 minute check', 'deploy poller on the second server' and 'key result reads green' is team jargon a stranger must decode.",
     "failed the visual check: at 390 px: The wide table scrolls the whole page sideways (1161 px overflow). Only the first columns show and the health signal and error columns are cut off. (rule 4); http://vps3.taild81fbb.ts.net:8742/#cloud scrolls sideways by 1161 px on a phone; http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/#cloud: at 390 px the screen shows 1945 words and no picture; at 1280 px the screen shows 505 words and no picture (point the link at a diagram, or draw one there)",
-    "not on the live thing: \"Zenod production is healthy\": Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this.",
-    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
+    "not on the live thing: \"Zenod production is healthy\": Page shows 2 red, 3 amber: deploy poller failing, alerts not reaching Jordi, smoke 20/21 with a failed check. Not healthy, and the page doesn't say otherwise.",
+    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": The key result should show production healthy. Live page shows reds (deploy path, alerts) and the smoke battery at 20/21, not 12/12 green; the claim isn't what the page shows."
   ],
   "sendBack": [
     "unclear: Wording like 'The 15 minute check', 'deploy poller on the second server' and 'key result reads green' is team jargon a stranger must decode."
@@ -235,7 +235,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:40:45Z",
+    "checkedAt": "2026-12-20T11:41:54Z",
     "by": "judge",
     "urls": [
       {
@@ -248,20 +248,20 @@
         "said": "Zenod production is healthy",
         "where": "2026-12-20",
         "status": "missed",
-        "how": "Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this."
+        "how": "Page shows 2 red, 3 amber: deploy poller failing, alerts not reaching Jordi, smoke 20/21 with a failed check. Not healthy, and the page doesn't say otherwise."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-20",
         "status": "missed",
-        "how": "Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
+        "how": "The key result should show production healthy. Live page shows reds (deploy path, alerts) and the smoke battery at 20/21, not 12/12 green; the claim isn't what the page shows."
       }
     ],
     "pass": false,
     "held": [
-      "not on the live thing: \"Zenod production is healthy\": Page shows 2 red (deploy path, alert watchdog not reaching Jordi), 3 amber, smoke 20/21; production is not shown healthy, and no ✗ line covers this.",
-      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Key result claimed green '12 of 12', but page shows 2 red rows, a failed smoke check and a production/staging promote mismatch. Only the poller is declared stopped."
+      "not on the live thing: \"Zenod production is healthy\": Page shows 2 red, 3 amber: deploy poller failing, alerts not reaching Jordi, smoke 20/21 with a failed check. Not healthy, and the page doesn't say otherwise.",
+      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": The key result should show production healthy. Live page shows reds (deploy path, alerts) and the smoke battery at 20/21, not 12/12 green; the claim isn't what the page shows."
     ],
-    "inputs": "e909fe7908a5e2d7"
+    "inputs": "03758c59ba0bcfbe"
   }
 }
