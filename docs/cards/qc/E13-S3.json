@@ -1,14 +1,14 @@
 {
   "row": "E13-S3",
   "card": "docs/cards/E13-S3.md",
-  "cardSha": "c989905084346a90",
+  "cardSha": "b2e7308083d5f6b6",
   "inputs": {
-    "card": "c989905084346a90",
+    "card": "b2e7308083d5f6b6",
     "page": "98c58ad87e39ea52",
     "rules": "c1a7854c21d10fb4",
     "words": "a986fad71761c907"
   },
-  "checkedAt": "2026-12-20T11:45:31Z",
+  "checkedAt": "2026-12-20T11:47:42Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "bornWith": "Context built by code: role checker, row E13-S3, objective none, layers ask, question, company, department, ticket, born (e0fdd2cf9f45).",
@@ -17,19 +17,19 @@
       "said": "Try it, Zenod invites 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "declared",
-      "how": "The card's ✗ line says only 4 of 10 invites arrived and 6 builders had no working contact. The page's funnel shows 10 on the list, 5 sent, 4 delivered."
+      "how": "The card's ✗ line says only 4 of 10 invites arrived. The page funnel shows 10 on the list, 5 sent, 4 delivered, 0 live, 0 paying."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Punchline box first, then a drawn funnel of bars (10, 5, 4, 1, 0, 0), a per-builder table and short notes. It fits at 390 px with no sideways scroll."
+    "summary": "The first screen opens with the punchline (0 of 10 signed up, parked) and then a funnel bar chart. A per-builder table, the rule and how it was counted follow. There is no sideways overflow at 390 px."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "Whether he agrees to park the WhatsApp line test, with a recommendation of yes.",
+    "asked": "Whether he agrees to park the WhatsApp line test, since fewer than 3 of 10 builders said they would pay.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -38,7 +38,7 @@
     "dead": null,
     "end": "a page to read",
     "page": "98c58ad87e39ea52",
-    "walkedAt": "2026-12-20T11:45:31Z",
+    "walkedAt": "2026-12-20T11:47:42Z",
     "steps": [
       {
         "n": 1,
@@ -68,7 +68,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:45:44Z",
+    "checkedAt": "2026-12-20T11:47:56Z",
     "by": "judge",
     "urls": [
       {
@@ -81,11 +81,11 @@
         "said": "Try it, Zenod invites 10 builders",
         "where": "WhatsApp line card](http://vps3.taild8",
         "status": "declared",
-        "how": "The page shows only 4 of 10 builders were invited with working invites; the ✗ line says 6 had no working contact, so the 10 invites were not all sent."
+        "how": "Test ran with 10 builders planned, but only 4 invites arrived; the ✗ line says the rest had no contact. Narrower than asked, and declared."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "45941cace27b7772"
+    "inputs": "24324758e6eb810a"
   }
 }
