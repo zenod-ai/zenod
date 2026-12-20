@@ -1,14 +1,14 @@
 {
   "row": "E7-S52",
   "card": "docs/cards/E7-S52.md",
-  "cardSha": "48cbaa5d93327c71",
+  "cardSha": "89fb917e113bf276",
   "inputs": {
-    "card": "48cbaa5d93327c71",
-    "page": "34ac69617c824267",
+    "card": "89fb917e113bf276",
+    "page": "94a735cc2d8db8bf",
     "rules": "c1a7854c21d10fb4",
     "words": "b4fd8021e48824de"
   },
-  "checkedAt": "2026-12-20T11:44:54Z",
+  "checkedAt": "2026-12-20T11:47:07Z",
   "origins": [],
   "placedElsewhere": [
     {
@@ -128,92 +128,54 @@
       "said": "Zenod production is healthy",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Cloud row is green and the card says it reads healthy. The page shows 20/21 smoke pass and two red rows, which the card only partly declares."
+      "how": "Page title and punchline say Zenod is healthy, all 13 live checks pass across website, cloud app and WhatsApp line."
     },
     {
       "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
       "where": "2026-12-20",
       "status": "met",
-      "how": "The card names a health check for Zenod production that reads the live service, and the page is the live health view."
+      "how": "Card names a health check reading Zenod's live service, and the page shows it as the shared health key result view."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "at 390 px: The table is cut off at the right edge ('7-da', 'prob'). No visible cue shows it scrolls inside its own box, and large blank gaps sit between rows. (rule 4)",
-      "http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
-      "http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev",
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/#cloud: at 390 px the screen shows 108 words and no picture; at 1280 px the screen shows 505 words and no picture (point the link at a diagram, or draw one there)"
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#checks: at 390 px the screen shows 97 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
     ],
-    "breaches": [
-      {
-        "rule": 4,
-        "width": 390,
-        "what": "The table is cut off at the right edge ('7-da', 'prob'). No visible cue shows it scrolls inside its own box, and large blank gaps sit between rows."
-      }
-    ],
-    "summary": "A dense live health table. Cloud is green, Database is amber, and the page shows red rows for deploy path and alerts. The first screens have no answer line."
+    "breaches": [],
+    "summary": "Punchline first, then a three-box sequence (arrows across at 1280, down at 390), then the list of checks; nothing cut off and no sideways scroll."
   },
   "pass": false,
   "held": [
-    "he would send it back: unclear: 'until you lift the stop' and 'the check that runs every 15 minutes' use team jargon he must decode.",
-    "failed the visual check: at 390 px: The table is cut off at the right edge ('7-da', 'prob'). No visible cue shows it scrolls inside its own box, and large blank gaps sit between rows. (rule 4); http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 390 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; http://vps3.taild81fbb.ts.net:8742/#cloud shows a URL as plain text he cannot tap at 1280 px: https://zenod.dev/, https://cloud.zenod.dev/mcp, https://cloud.zenod.dev; evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:8742/#cloud: at 390 px the screen shows 108 words and no picture; at 1280 px the screen shows 505 words and no picture (point the link at a diagram, or draw one there)",
-    "not on the live thing: \"Zenod production is healthy\": Page shows 2 red, 3 amber; smoke 20/21 with deploy poller failing, alerts undelivered to Jordi. Claim 'all 12 live checks pass' contradicts it."
-  ],
-  "sendBack": [
-    "unclear: 'until you lift the stop' and 'the check that runs every 15 minutes' use team jargon he must decode."
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#checks: at 390 px the screen shows 97 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)",
+    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
   ],
   "sendBackNotes": [
-    "unproven: The card says all 12 live checks pass. The page shows 20/21 smoke pass, and the alerts watchdog row is red but not declared on the card.",
-    "unapproved: The card says the check runs every 15 minutes. None of his words named that interval."
+    "unapproved: Card and page set a check every 15 minutes, a timer none of his words named.",
+    "unproven: Card says 12 live checks pass but the page shows 13; the counts disagree and it is unclear which is right."
   ],
   "reader": {
-    "asked": "Confirm whether the health-zenod check is the right way to call Zenod production healthy.",
-    "ambiguous": "",
-    "note": "'New code does not roll out until you lift the stop.' A stranger could read this as a stop on the health check or as a stop on deploys, and could not tell what 'the stop' is or how to lift it."
+    "asked": "Confirm whether this health check is the right way to call Zenod production healthy.",
+    "ambiguous": ""
   },
   "textFirstMeasured": true,
   "linkMatchMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "34ac69617c824267",
-    "walkedAt": "2026-12-20T11:44:54Z",
+    "page": "94a735cc2d8db8bf",
+    "walkedAt": "2026-12-20T11:47:07Z",
     "steps": [
       {
         "n": 1,
         "what": "open the card's link",
-        "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
+        "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
         "result": "opened"
       },
       {
         "n": 2,
-        "what": "open the link 'sign in to health.zenod.dev'",
-        "url": "https://health.zenod.dev/login/3a837ec684c4fa4e379ee5148f5591bfac3a3b348cc5cc93abf204eb104a67d6",
-        "result": "answered 200"
-      },
-      {
-        "n": 3,
-        "what": "open the link 'Set or change your password'",
-        "url": "https://health.zenod.dev/password",
-        "result": "answered 200"
-      },
-      {
-        "n": 4,
-        "what": "open the link 'smoke.json'",
-        "url": "http://vps3.taild81fbb.ts.net:8742/smoke.json",
-        "result": "answered 200"
-      },
-      {
-        "n": 5,
-        "what": "open the link 'Host VPS1: disk and observatory'",
-        "url": "https://health.alpha9.io/",
-        "result": "answered 200"
-      },
-      {
-        "n": 6,
-        "what": "open the link 'probe.json'",
-        "url": "http://vps3.taild81fbb.ts.net:8742/probe.json",
+        "what": "open the link 'All pages'",
+        "url": "https://cloud.epicteam.app/pages",
         "result": "answered 200"
       }
     ]
@@ -221,22 +183,22 @@
   "shots": [
     {
       "width": 390,
-      "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
+      "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
       "file": "E7-S52-390.webp"
     },
     {
       "width": 1280,
-      "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
+      "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
       "file": "E7-S52-1280.webp"
     }
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:45:09Z",
+    "checkedAt": "2026-12-20T11:47:20Z",
     "by": "judge",
     "urls": [
       {
-        "url": "http://vps3.taild81fbb.ts.net:8742/#cloud",
+        "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
         "status": 200
       }
     ],
@@ -244,20 +206,20 @@
       {
         "said": "Zenod production is healthy",
         "where": "2026-12-20",
-        "status": "missed",
-        "how": "Page shows 2 red, 3 amber; smoke 20/21 with deploy poller failing, alerts undelivered to Jordi. Claim 'all 12 live checks pass' contradicts it."
+        "status": "met",
+        "how": "Page headline reads 'Zenod is healthy' with all 13 live checks passing, including production checks, as of 20 Dec 11:41 UTC."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-20",
-        "status": "unseen",
-        "how": "A company-wide key result across products is a planning objective; the health page can't show it."
+        "status": "missed",
+        "how": "Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
       }
     ],
     "pass": false,
     "held": [
-      "not on the live thing: \"Zenod production is healthy\": Page shows 2 red, 3 amber; smoke 20/21 with deploy poller failing, alerts undelivered to Jordi. Claim 'all 12 live checks pass' contradicts it."
+      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
     ],
-    "inputs": "78897f5e792042a2"
+    "inputs": "ded5a024bde38fac"
   }
 }
