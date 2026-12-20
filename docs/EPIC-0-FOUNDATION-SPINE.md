@@ -55,7 +55,7 @@ Phase: tester invites are open on production e0100de1 (2026-11-12): a stranger a
 Last attempted: 2026-12-20T12:05Z DM roll-up (run_a1de7d2c): docs/EPIC-7-REAL-USER-TEST.md (active): production healthy again (E7-S59), real payment proof waits on his card ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): E24-M47 running, the weekly Sunday loop hold that killed production 13 and 20 Dec ; docs/whatsapp-first-class-again-same-brain-as.md (active): 14 Dec WhatsApp down 04:03-11:34Z, one note lost; E20-A14 running so Phylax keeps retrying and an outage reaches him off WhatsApp ; docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): the builders test parked by its rule, 4 invites arrived, 0 sign-ups (E13-S3 card) ; docs/zenod-in-every-mcp-directory-listing-spr.md and docs/zenod-online-reputation.md (active): 10 directories list Zenod (R-S8 card) ; this spine's E0-S8 board-memory sketch card passes the gate ; all Zenod posting stopped by his 7 Dec word
 Result: production 459dfb9 and Phylax e7274b8 healthy; 2 sign-ups, 1 WhatsApp linked, 0 tester voice notes; 10 directory listings
 Waiting on: nobody blocks the team: cards E0-S8, E7-S52, E13-S3, R-S8 sit in review ; the real payment proof (E7-S53) is his ; posting waits on his word
-Monitoring: held until the phone egress is back · next check 2026-12-20T12:02:46.000Z
+Monitoring: note: done: key result 'Zenod memories keep growing, never zero' (zenod-live#9) reads a true 0: 3470 memories in total on 8 real accounts, none saved in the la… · next check 2026-12-21T12:00:00.000Z
 Next action: E24-M47 live before Sun 27 Dec ; E20-A14 live ; read his cards' answers
 Verified at: 2026-12-20T12:05Z (cloud.zenod.dev/api/health 459dfb9; phylax e7274b8 connected; child Current States read)
 
