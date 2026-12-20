@@ -47,6 +47,29 @@ Dokploy, no env (root L-5). `scripts/exec-smoke.mjs` writes to prod and stays ou
 Not covered: the memory search index has no exposed health signal (only container log lines, which the page's
 probe already reads); database and agent runner likewise come from the probe, not the smoke battery.
 
+## The check behind key result 5 "Zenod production is healthy" (E7-S52)
+
+Jordi's call call_edd801b7, 29 Nov 2026: "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching".
+
+| Part | What it is |
+|---|---|
+| The named check | `health-zenod` in agent_team `scripts/kr_measures.py` (`health_zenod`), the one that turns the key result green or red by itself |
+| What it reads | `~/.local/share/zenod-health/smoke/latest.json` on vps3, written by this battery (`zenod-smoke-prod.timer`, every 15 min) |
+| Green when | every `site`, `cloud` and `phylax` check of the newest run passes (12 of 12 on 2026-12-20) and that run is under 60 min old |
+| Red when | any of those 12 fails; amber ("not read lately") when the newest run is over 60 min old |
+| Not counted | `readiness`, `tester_watch`, `deploy`, `watchdog`, `ingress`, `host` checks: they show on the health page, they do not turn the key result |
+| Live evidence | `https://cloud.zenod.dev/api/health` (status ok, running sha) and the tailnet page `http://vps3.taild81fbb.ts.net:8742/` |
+
+Keeping it passing: if the key result reads amber "not read lately", the timer is stopped, not production. Check
+`systemctl --user is-active zenod-smoke-prod.timer` on vps3 and start it (`systemctl --user start zenod-smoke-prod.timer
+epic6-s1-health-probe.timer`). A health watcher stays on through a full stop (agent_team root L-89, L-105); the
+16 Dec 2026 full stop stopped both, the key result read amber from 16 Dec 11:26Z, and they were restarted on 20 Dec
+(E7-S52). A failing check is fixed the same day by the build owner (key result plan, E40-S135).
+
+Known, not counted: on 20 Dec `deploy.poller` fails because the VPS1 deploy poller timer is itself one of the units the
+16 Dec full stop stopped (it rolls new code, so it waits for Jordi's word). Production `f0e347a` = staging `f0e347a`,
+so nothing is waiting to roll.
+
 ## Result shape (`zenod-smoke/v1`)
 
 ```jsonc
