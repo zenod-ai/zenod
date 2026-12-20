@@ -55,7 +55,7 @@ Phase: tester invites are open on production e0100de1 (2026-11-12): a stranger a
 Last attempted: 2026-12-03T18:40Z DM roll-up (run_a82dd8cc): docs/zenod-as-a-whatsapp-gateway-we-can-sell.md (active): the closed test runs: lines.zenod.dev answers to invite codes, sign-up needs no card and asks would-you-pay, 5 builders invited by email and 2 on X on 3 Dec, 3 not contactable; E13-S3 counts through 17 Dec ; docs/zenod-errors-now-find-fix-and-monitor-so.md (active): a false red on production health fixed (E24-M46: the smoke check read a lagging GitHub filter) ; docs/whatsapp-first-class-again-same-brain-as.md (active): the line counts itself (A13), A12 folded into agent_team E6-S304 ; this spine's E0-S8 board-memory sketch in review ; docs/EPIC-7-REAL-USER-TEST.md (active): 0 tester voice notes, Nox read 4 Dec ; the other children: no change
 Result: production 95611e0 and staging a88950b healthy, smoke 12 of 12; 3 sign-ups, 1 WhatsApp linked, 0 tester voice notes; closed test of the hosted line started
 Waiting on: Jordi: EPIC-0-A3
-Monitoring: red with nothing moving it: 0 -> 0. Read day 4 Dec: Nox sent no voice note since the 28 Nov welcome (0 captures); counts 3 signed up, 1 linked, 0 notes. Strate… · next check 2026-12-07T12:00:00.000Z
+Monitoring: held until the phone egress is back · next check 2026-12-20T12:02:46.000Z
 Next action: read whether Nox sends a first note (4 Dec) ; E13-S3 counts sign-ups and would-you-pay answers ; the WhatsApp streak to 7 clean days
 Verified at: 2026-12-03T18:40Z (cloud.zenod.dev/api/health 95611e0; smoke latest 12 of 12; child Current States read)
 
