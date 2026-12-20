@@ -1,0 +1,173 @@
+{
+  "row": "E7-S54",
+  "kind": "close",
+  "checkedAt": "2026-12-20T05:56:49Z",
+  "origins": [],
+  "placedElsewhere": [
+    {
+      "origin": "call_edd801b7",
+      "ask": "a1",
+      "what": "call voice pacing and listening",
+      "said": "you're going too fast ... in the middle of me talking, you ask me if I'm here ... when I go on a long thing ... you never reply to it, even if I end up with a question mark",
+      "placedOn": [
+        "E84-S92",
+        "E84-S93"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a2",
+      "what": "12 objectives, each one MVP, all on autopilot",
+      "said": "I think we have too many objectives ... a single objective for each of these products ... having the MVP ... eight to ten is probably the limit ... The twelve are gonna be on autopilot",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a3",
+      "what": "freeze objectives and KRs for a week",
+      "said": "we need to stabilize the root ... lock ... and then we literally monitor for one week",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a4",
+      "what": "payment and configuration matrix on his inbox",
+      "said": "I want a matrix of payment options and what is live, what is planned, what is decided against ... I already asked for this before ... why don't you put something in my inbox to look at",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a5",
+      "what": "shared MVP key results per product; Zenod extras",
+      "said": "the production environment is healthy ... the payment channel is live, and the capped service is live ... no errors ... sign in ... register ... pay ... in the last 72 hours, that's a red ... the What",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a6",
+      "what": "engine objective KRs",
+      "said": "the common kernel ... I think we need an objectives just for that ... the engine is being used by Epic Team ... Epic Social ... Epic Books ... Epic Leads ... the pricing and configurations matrix ... ",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a7",
+      "what": "KR-change WhatsApp as one clear card",
+      "said": "the messages that I'm getting about the key results turning green, they're not effective ... one card about the key result ... a big picture explaining what just happened",
+      "placedOn": [
+        "E6-S284"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a8",
+      "what": "money buttons live, soon, blocked",
+      "said": "which of these buttons are live today ... which ones are gonna come online ... what's stopping us",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a9",
+      "what": "what is most promising to monetize",
+      "said": "dispatch somewhere this task of let's look at everything that we're building and ... what is the most promising ... for Znote ... the launch is really not being successful",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a10",
+      "what": "EpicSocial: campaign read, low burner, comms set",
+      "said": "Zenot, we need to be on a low burner ... in Reddit ... we're overusing it ... spamming ... a full summary ... comparative analysis of the performance of the channels ... the style ... communicate Zeno",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a11",
+      "what": "cars promotion and Telegram activity",
+      "said": "why are we not promoting already more heavily on the car? ... my activity on the Telegram ... why is that stuck?",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a12",
+      "what": "waitlist tracked in a tracker",
+      "said": "another key result is that we're able to track the waitlist in one of the trackers ... a chapter in the product",
+      "placedOn": [
+        "E40-S135"
+      ]
+    }
+  ],
+  "by": "card_qc.py --close (console judge)",
+  "words": [
+    {
+      "said": "The Zenod WhatsApp line is available and working",
+      "where": "WhatsApp line is available and working",
+      "status": "met",
+      "how": "Key result 9 now reads working, green; check `zenod-whatsapp-line` named, streak 19 of 7, 0 notes lost, smoke 12 of 12."
+    },
+    {
+      "said": "the WhatsApp line is available and working",
+      "where": "WhatsApp line is available and working",
+      "status": "met",
+      "how": "Measured: counter shows 6 of 6 notes filed, 0 lost, 0 outage minutes, smoke battery 12 of 12; timer restarted and recounted."
+    },
+    {
+      "said": "I don't know",
+      "where": "WhatsApp line is available and working",
+      "status": "met",
+      "how": "It read \"I don't know\" with no check named; now check `zenod-whatsapp-line` is named and reads green."
+    }
+  ],
+  "pass": true,
+  "held": [],
+  "live": {
+    "checkedAt": "2026-12-20T05:56:56Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://100.86.141.63:9017/",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "The Zenod WhatsApp line is available and working",
+        "where": "WhatsApp line is available and working",
+        "status": "met",
+        "how": "Page shows 19 clean days in a row (threshold 7), green, 0 lost, line up all day on 19 Dec; the key result reads working."
+      },
+      {
+        "said": "the WhatsApp line is available and working",
+        "where": "WhatsApp line is available and working",
+        "status": "met",
+        "how": "Same counter: 19 clean days, voice notes filed and none lost, line up; green shown. Matches his words on availability and working."
+      },
+      {
+        "said": "I don't know",
+        "where": "WhatsApp line is available and working",
+        "status": "unseen",
+        "how": "His 'I don't know' is the old key result state the team replaced. The page does not show it. It is a prior state, not a requirement."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "e8423100e84352fc"
+  }
+}

@@ -35,7 +35,7 @@ Result: Phylax e7274b8 healthy and connected; every WhatsApp voice note of Jordi
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
 Waiting on: nobody blocks: card A12 sits in review ; the streak counts itself
 Approved work: L-6 mandate (vn_14cb0d46)
-Next action: seven clean days turn the key result green (target 9 Dec) ; new rows here carry the E20- prefix (A12 and A13 share codes with rows in another spine)
+Next action: key result 9 reads green since 2026-12-20 (A13 streak 19 of 7; the A13 timer, stopped 16 Dec, restarted; check `zenod-whatsapp-line`, E7-S54); keep the counter running ; new rows here carry the E20- prefix (A12 and A13 share codes with rows in another spine)
 Source revision: main `95611e00`; Phylax `e7274b8` live (2026-12-02 03:08Z)
 Verified at: 2026-12-03T06:10Z (phylax.zenod.dev/api/health; vps3 :9017 read)
 
