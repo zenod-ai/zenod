@@ -782,10 +782,10 @@ Behind a password at health.zenod.dev; also on the tailnet.
 {smoke_view.banner(smoke, smoke_hist)}
 <div class="sum"><span class="pill">🟢 {counts['green']} green</span><span class="pill">🟠 {counts['amber']} amber</span>
 <span class="pill">🔴 {counts['red']} red</span><span class="pill">⚪ {counts['grey']} not deployed</span></div>
-<table><thead><tr><th></th><th>Component</th>{timeline.header(ref) if timeline else ''}<th>Where it runs</th><th>Health signal, live</th><th>Last real activity</th>
+<div class="tablewrap" style="overflow-x:auto;max-width:100%"><table><thead><tr><th></th><th>Component</th>{timeline.header(ref) if timeline else ''}<th>Where it runs</th><th>Health signal, live</th><th>Last real activity</th>
 <th>Last error</th><th>Smoke result and test battery</th></tr></thead><tbody>
 {''.join(tr)}
-</tbody></table>
+</tbody></table></div>
 {trs}
 <footer>Sources: public <code>/api/health</code> endpoints from VPS3; on VPS1 the Traefik access log, container logs
 (since each container started), systemd journals, <code>tester-watch --redact</code> and the Dokploy wrapper's app list.
