@@ -2,7 +2,8 @@
 from: alpha9
 about: URGENT: Jordi's voice note to Zenod shows no 'received'
 reply-to: AlfaBlok/epic-team
-status: open
+status: answered
+answered: The line came back 14 Dec 11:34Z; his ~11:15Z note was lost while Phylax was terminal. Zenod row E20-A14 (worker running) stops the terminal state and tells him of any outage off WhatsApp.
 kind: product-feedback
 source: vn_9c918815
 urgent: yes
