@@ -4,11 +4,11 @@
   "cardSha": "e7290c6431414c0c",
   "inputs": {
     "card": "e7290c6431414c0c",
-    "page": "9b6880d5c1a2361f",
+    "page": "958682c23d331814",
     "rules": "c1a7854c21d10fb4",
     "words": "e93f86a89f20cbf4"
   },
-  "checkedAt": "2026-12-20T11:38:44Z",
+  "checkedAt": "2026-12-20T11:39:38Z",
   "origins": [
     "e-80cb3e"
   ],
@@ -19,7 +19,7 @@
       "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into company knowledge. A one-page sketch: who buys, what they get, what it takes. Core: reuses wheel",
       "where": "the row's ask (no quote of his found)",
       "status": "met",
-      "how": "The evidence page is one sketch showing who buys, what they get, what it takes, the price check against 1,000 dollars once and open questions. Nothing was built."
+      "how": "One page shows who buys, what they get, what it takes, the price check against 1,000 dollars once, and the open questions including 'super dystopian'."
     },
     {
       "said": "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes.",
@@ -27,23 +27,19 @@
       "origin": "e-80cb3e",
       "placed": true,
       "status": "met",
-      "how": "The diagram shows members' WhatsApp voice notes going into one board line, then into one board memory. Members only send voice notes."
+      "how": "The diagram shows members only dropping WhatsApp voice notes into one board line and one board memory. Members have nothing else to do."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9016/#takes: at 390 px the screen shows 142 words and its biggest picture covers 13% of it; at 1280 px the screen shows 151 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
-    ],
+    "pass": true,
+    "problems": [],
     "breaches": [],
-    "summary": "The page opens with a punchline box and a flow diagram. Plain tables follow, then a three-box summary of what Zenod has, half has and lacks. It fits at both widths with no sideways scroll."
+    "summary": "A board-memory sketch page: punchline, flow diagram, then who buys, what they get, a has/half/missing ladder, price check, open questions and recommendation. It fits at 390 px and 1280 px."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9016/#takes: at 390 px the screen shows 142 words and its biggest picture covers 13% of it; at 1280 px the screen shows 151 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Whether to explore the board-memory idea further, by mocking up the chair's view and the offer without building anything.",
+    "asked": "Decide whether to explore the board-memory idea further with a mock-up and no build (Yes), or park it (No).",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -51,8 +47,8 @@
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "9b6880d5c1a2361f",
-    "walkedAt": "2026-12-20T11:38:44Z",
+    "page": "958682c23d331814",
+    "walkedAt": "2026-12-20T11:39:38Z",
     "steps": [
       {
         "n": 1,
@@ -94,7 +90,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:38:58Z",
+    "checkedAt": "2026-12-20T11:39:48Z",
     "by": "judge",
     "urls": [
       {
@@ -107,17 +103,17 @@
         "said": "Zenod as a board's corporate memory: one inbox where every board member drops voice notes, sold once: His note e-80cb3e (idea, explore only): a company buys Zenod for its board, about a thousand dollars once; each member gets a WhatsApp link and sends voice notes of any length; Zenod turns them into",
         "where": "the row's ask (no quote of his found)",
         "status": "met",
-        "how": "Page sketches who buys, what they get, what it takes: board of 5-12, WhatsApp links, voice notes of any length, about $1,000 once, and the Zenod reuse."
+        "how": "Page is a one-page sketch of who buys, what they get, what it takes; WhatsApp links per member, voice notes of any length, ~$1,000 once. Explore-only respected."
       },
       {
         "said": "Imagine that you want to have one inbox where all your comp-- your-- the members of the board drop voice notes. Really just drop their voice notes.",
         "where": "e-80cb3e a9: the note this row came from (Zenod as board corporate memory, one-time sale)",
         "status": "met",
-        "how": "Page shows members dropping voice notes into one WhatsApp board line, filed into one board memory the chair reads."
+        "how": "Page shows members dropping voice notes into one WhatsApp board line, Zenod replying 'kept', filed into one board memory the chair reads."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "e4de64a41c72e990"
+    "inputs": "aa67cf906c6fd8f8"
   }
 }
