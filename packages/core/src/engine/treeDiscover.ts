@@ -20,6 +20,7 @@ import {
 } from "../vault/tree.js";
 import { parentRef, tokens, type TrackedWrites } from "./treePlacement.js";
 import { heat as decayedHeat, matchRootIds, newRootId, MATCH_THRESHOLD, type HeatEvent } from "./treeIdentity.js";
+import { sliceClock } from "./sliceClock.js";
 
 /**
  * Self-organising roots (EPIC-9 E9-2g; EPIC-9 L-1: roots are discovered from the
@@ -313,10 +314,11 @@ function cosine(a: Map<string, number>, b: Map<string, number>): number {
 }
 
 /** Page × page similarity: word overlap plus three content edges (body link, real parent, shared capture). */
-function similarityMatrix(docs: PageDoc[], vectors: Array<Map<string, number>>): number[][] {
+async function similarityMatrix(docs: PageDoc[], vectors: Array<Map<string, number>>, slice: () => Promise<void>): Promise<number[][]> {
   const n = docs.length;
   const sim = Array.from({ length: n }, () => new Array<number>(n).fill(0));
   for (let i = 0; i < n; i++) {
+    await slice();
     for (let j = i + 1; j < n; j++) {
       const a = docs[i]!;
       const b = docs[j]!;
@@ -343,11 +345,12 @@ function similarityMatrix(docs: PageDoc[], vectors: Array<Map<string, number>>):
  * regardless of threshold, while there are more than `maxGroups`. Ties break
  * on the lower index, so the result is deterministic.
  */
-function agglomerate(groups: number[][], sim: number[][], threshold: number, maxGroups = Infinity): number[][] {
+async function agglomerate(groups: number[][], sim: number[][], threshold: number, slice: () => Promise<void>, maxGroups = Infinity): Promise<number[][]> {
   const live = groups.map(g => [...g]);
   const k = live.length;
   const between = Array.from({ length: k }, () => new Array<number>(k).fill(0));
   for (let a = 0; a < k; a++) {
+    await slice();
     for (let b = a + 1; b < k; b++) {
       let total = 0;
       for (const i of live[a]!) for (const j of live[b]!) total += sim[i]![j]!;
@@ -356,6 +359,7 @@ function agglomerate(groups: number[][], sim: number[][], threshold: number, max
   }
   const alive = new Set(live.map((_, i) => i));
   for (;;) {
+    await slice();
     let best: { a: number; b: number; s: number } | null = null;
     for (const a of alive) for (const b of alive) {
       if (b <= a) continue;
@@ -498,7 +502,9 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
 
   const idf = idfOf(docs);
   const vectors = docs.map(d => tfidf(d.vector, idf));
-  const sim = similarityMatrix(docs, vectors);
+  // E7-S57: every long loop below hands the event loop back every ~20 ms (see sliceClock.ts).
+  const slice = sliceClock();
+  const sim = await similarityMatrix(docs, vectors, slice);
   const avgSim = (i: number, members: number[]) => {
     const others = members.filter(j => j !== i);
     return others.length ? others.reduce((sum, j) => sum + sim[i]![j]!, 0) / others.length : 0;
@@ -508,6 +514,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   // only an aggregator holds counts on the real page it reads most like, else on the aggregator.
   const heatTargets = new Map<string, number[]>();
   for (const [key, capture] of own) {
+    await slice();
     const age = daysBetween(capture.date, options.today);
     if (age < 0 || age > HEAT_HORIZON_DAYS) continue;
     const holders = docs.map((d, i) => d.citations.has(key) ? i : -1).filter(i => i >= 0);
@@ -548,7 +555,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   const subjectIdx = docs.map((d, i) => d.subject && !d.seededRoot ? i : -1).filter(i => i >= 0);
   const underSubject = (i: number) => subjectIdx.find(s => docs[i]!.parent === docs[s]!.path);
   const realIdx = docs.map((d, i) => d.seededRoot || d.subject || underSubject(i) !== undefined ? -1 : i).filter(i => i >= 0);
-  const groups = agglomerate(realIdx.map(i => [i]), sim, topicSimilarity);
+  const groups = await agglomerate(realIdx.map(i => [i]), sim, topicSimilarity, slice);
   const subjectGroups = new Set<number[]>();
   for (const s of subjectIdx) {
     const group = [s, ...docs.map((_, i) => i).filter(i => !docs[i]!.seededRoot && !docs[i]!.subject && underSubject(i) === s)];
@@ -823,13 +830,22 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
     return cosine(unit(clusterTerms(a)), unit(clusterTerms(b)));
   };
   /** Words of the name a topic would get on its own. */
-  const nameTerms = (members: number[]) => nameGroup(members, new Set(), rankRoots(members)[0]).terms;
+  // E7-S57: a topic's naming terms never change while topics only merge, yet the pair loop below asked for them again for
+  // every pair (topics x topics naming passes, the 100 s block on the big vault): worked out once per group.
+  const nameTermsCache = new Map<string, string[]>();
+  const nameTerms = (members: number[]) => {
+    const cacheKey = members.join(",");
+    let terms = nameTermsCache.get(cacheKey);
+    if (!terms) nameTermsCache.set(cacheKey, terms = nameGroup(members, new Set(), rankRoots(members)[0]).terms);
+    return terms;
+  };
   // Near-duplicate subjects (E9-2h): two warm topics are one subject when one's name refines the
   // other's ("Launching Tide Cart" or "Tide Cart deck" next to "Tide Cart") or their distinctive words overlap
   // strongly. Cold topics meet in the long-term area merge instead.
   for (;;) {
     let best: { a: number; b: number; s: number } | null = null;
     for (let a = 0; a < topics.length; a++) for (let b = a + 1; b < topics.length; b++) {
+      await slice();
       if (Math.min(topics[a]!.heat, topics[b]!.heat) < demote || subjects.has(topics[a]!) || subjects.has(topics[b]!)) continue;
       const ta = nameTerms(topics[a]!.members);
       const tb = nameTerms(topics[b]!.members);
@@ -868,7 +884,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   // A cold subject of its own is a long-term area of its own, however small; the other topics merge into areas.
   const coldSubjects = cold.filter(t => subjects.has(t)).map(t => t.members);
   const mergeable = cold.filter(t => !subjects.has(t));
-  let areaGroups = mergeable.length ? agglomerate(mergeable.map(t => t.members), sim, options.areaSimilarity ?? DEFAULT_AREA_SIMILARITY, maxAreas) : [];
+  let areaGroups = mergeable.length ? await agglomerate(mergeable.map(t => t.members), sim, options.areaSimilarity ?? DEFAULT_AREA_SIMILARITY, slice, maxAreas) : [];
   // An area of one or two pages joins the area it reads most like, but only when it
   // reads like it at all (the area similarity floor); otherwise it stays on its own.
   const areaFloor = options.areaSimilarity ?? DEFAULT_AREA_SIMILARITY;
@@ -996,7 +1012,7 @@ export async function discoverTree(vaultPath: string, options: TreeDiscoveryOpti
   // continuing roots first, then the larger.
   const continues = (cluster: Cluster) => previousIn(cluster.members).length > 0 ? 0 : 1;
   for (const [cluster, kind, subTopics] of [...jobs].sort((a, b) => MEMORY_KINDS.indexOf(a[1]) - MEMORY_KINDS.indexOf(b[1])
-    || continues(a[0]) - continues(b[0]) || b[0].members.length - a[0].members.length)) placeCluster(cluster, kind, subTopics);
+    || continues(a[0]) - continues(b[0]) || b[0].members.length - a[0].members.length)) { await slice(); placeCluster(cluster, kind, subTopics); }
 
   roots.sort((a, b) => MEMORY_KINDS.indexOf(a.kind) - MEMORY_KINDS.indexOf(b.kind)
     || (a.kind === "working" ? b.heat - a.heat : b.pages - a.pages) || a.name.localeCompare(b.name));
