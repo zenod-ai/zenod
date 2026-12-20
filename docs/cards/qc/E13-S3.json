@@ -1,14 +1,14 @@
 {
   "row": "E13-S3",
   "card": "docs/cards/E13-S3.md",
-  "cardSha": "693e23e74ff6089d",
+  "cardSha": "d68d175da9f9e46a",
   "inputs": {
-    "card": "693e23e74ff6089d",
-    "page": "50533adecadc009a",
+    "card": "d68d175da9f9e46a",
+    "page": "b650ff7bb9d03ed8",
     "rules": "c1a7854c21d10fb4",
     "words": "a986fad71761c907"
   },
-  "checkedAt": "2026-12-20T05:59:37Z",
+  "checkedAt": "2026-12-20T11:42:53Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "bornWith": "Context built by code: role checker, row E13-S3, objective none, layers ask, question, company, department, ticket, born (e0fdd2cf9f45).",
@@ -17,65 +17,73 @@
       "said": "Try it, Zenod invites 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "declared",
-      "how": "The test was run and counted. Only 5 invites were sent and 4 arrived, not 10. The card says 'Only 4 invites arrived', and the page lists every builder."
+      "how": "The test ran and was counted, but only 5 invites went out and 4 arrived, not 10. The card says 'Only 4 invites arrived'."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "evidence opens on text, not a diagram: http://100.86.141.63:9838/#builders: at 390 px the screen shows 90 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
+      "at 390 px: The funnel chart shrinks to about 7 px labels and numbers inside a large empty yellow box. The text is barely readable on a phone. (rule 4)"
     ],
-    "breaches": [],
-    "summary": "The first screen has a one-line answer box, then a bar chart funnel (10, 5, 4, 1, 0, 0), then a per-builder table. Nothing overflows sideways. A red 'no parent yet' bar sits at the top."
+    "breaches": [
+      {
+        "rule": 4,
+        "width": 390,
+        "what": "The funnel chart shrinks to about 7 px labels and numbers inside a large empty yellow box. The text is barely readable on a phone."
+      }
+    ],
+    "summary": "The first screen opens with the punchline, then a bar funnel (10, 5, 4, 1, 0, 0), a per-builder table and the counting notes. The page does not scroll sideways at either width."
   },
   "pass": false,
   "held": [
-    "he would send it back: unclear: The ✗ line reports an intended outcome as if it were a failure, and the card says 'arrived' rather than that 10 were never invited.",
-    "failed the visual check: evidence opens on text, not a diagram: http://100.86.141.63:9838/#builders: at 390 px the screen shows 90 words and its biggest picture covers 14% of it (point the link at a diagram, or draw one there)"
-  ],
-  "sendBack": [
-    "unclear: The ✗ line reports an intended outcome as if it were a failure, and the card says 'arrived' rather than that 10 were never invited."
+    "failed the visual check: at 390 px: The funnel chart shrinks to about 7 px labels and numbers inside a large empty yellow box. The text is barely readable on a phone. (rule 4)",
+    "not on the live thing: \"Try it, Zenod invites 10 builders\": He asked for 10 builders invited; only 4 got working invites, 6 not invited (no contact, cancelled, not found, bounced). The page states this as the reason, though no ✗ line declares it."
   ],
   "reader": {
-    "asked": "Agree to park the WhatsApp line test, since 0 of 10 builders signed up or said they would pay.",
-    "ambiguous": "",
-    "note": "The line '✗ Opening sign-up is not proposed, because fewer than 3 said yes' uses a cross. A stranger could read it as a failed deliverable or as the rule's intended outcome. His answer stays the same."
+    "asked": "Agree or not to park the WhatsApp line test, with yes recommended.",
+    "ambiguous": ""
   },
   "textFirstMeasured": true,
   "linkMatchMeasured": true,
   "clicks": {
     "dead": null,
-    "end": "another site's page, opened and read",
-    "page": "50533adecadc009a",
-    "walkedAt": "2026-12-20T05:59:37Z",
+    "end": "a page to read",
+    "page": "b650ff7bb9d03ed8",
+    "walkedAt": "2026-12-20T11:42:53Z",
     "steps": [
       {
         "n": 1,
         "what": "open the card's link",
-        "url": "http://100.86.141.63:9838/#builders",
+        "url": "http://vps3.taild81fbb.ts.net:9838/#funnel",
         "result": "opened"
+      },
+      {
+        "n": 2,
+        "what": "open the link 'All pages'",
+        "url": "https://cloud.epicteam.app/pages",
+        "result": "answered 200"
       }
     ]
   },
   "shots": [
     {
       "width": 390,
-      "url": "http://100.86.141.63:9838/#builders",
+      "url": "http://vps3.taild81fbb.ts.net:9838/#funnel",
       "file": "E13-S3-390.webp"
     },
     {
       "width": 1280,
-      "url": "http://100.86.141.63:9838/#builders",
+      "url": "http://vps3.taild81fbb.ts.net:9838/#funnel",
       "file": "E13-S3-1280.webp"
     }
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T05:59:50Z",
+    "checkedAt": "2026-12-20T11:43:03Z",
     "by": "judge",
     "urls": [
       {
-        "url": "http://100.86.141.63:9838/#builders",
+        "url": "http://vps3.taild81fbb.ts.net:9838/#funnel",
         "status": 200
       }
     ],
@@ -83,12 +91,14 @@
       {
         "said": "Try it, Zenod invites 10 builders",
         "where": "WhatsApp line card](http://vps3.taild8",
-        "status": "declared",
-        "how": "The test ran, but only 4 of 10 builders got a working invite. The page says so plainly. No ✗ line covers it, though."
+        "status": "missed",
+        "how": "He asked for 10 builders invited; only 4 got working invites, 6 not invited (no contact, cancelled, not found, bounced). The page states this as the reason, though no ✗ line declares it."
       }
     ],
-    "pass": true,
-    "held": [],
-    "inputs": "19f1b0d0f131ddd9"
+    "pass": false,
+    "held": [
+      "not on the live thing: \"Try it, Zenod invites 10 builders\": He asked for 10 builders invited; only 4 got working invites, 6 not invited (no contact, cancelled, not found, bounced). The page states this as the reason, though no ✗ line declares it."
+    ],
+    "inputs": "14959bfe6f803050"
   }
 }
