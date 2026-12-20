@@ -430,6 +430,23 @@ const WHATSAPP_STARTUP_TIMEOUT_MS = 15_000;
 const WHATSAPP_HANDSHAKE_TIMEOUT_MS = 30_000;
 const WHATSAPP_CONNECT_TIMEOUT_MS = 10_000;
 const WHATSAPP_KEEPALIVE_INTERVAL_MS = 30_000;
+/**
+ * E20-A14: how many server-sent bad-session closes in a row, during an outage that started with transport failures
+ * (handshake timeouts, socket errors), Phylax retries before it believes the session is really invalid.
+ */
+const WHATSAPP_BAD_SESSION_STRIKES = 3;
+
+/**
+ * E20-A14 (14 Dec, Phylax terminal 04:06-11:32Z): Baileys reports a plain WebSocket/network error with status 500, the
+ * same number as DisconnectReason.badSession, so a flaky network after handshake timeouts read as "session invalid"
+ * and Phylax went terminal with a session that was fine (a same-image restart reconnected it without re-pairing).
+ * Only WhatsApp's own frames ("Stream Errored", "Connection Failure", "Multi-device beta not joined") speak for the
+ * session; anything else carrying 500 is the transport and gets the normal capped retry.
+ */
+export function isServerSessionFrame(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String((error as { message?: unknown } | undefined)?.message ?? "");
+  return /^(Stream Errored|Connection Failure|Multi-device beta not joined)\b/.test(message);
+}
 
 function boundedDuration(value: string | undefined, fallback: number, minimum: number, maximum: number): number {
   const parsed = Number(value);
@@ -704,6 +721,10 @@ export class WhatsAppGateway {
   private reconnectInFlight = false;
   /** EPIC-20 A5: consecutive reconnect attempts since the last open connection (drives the backoff). */
   private reconnectFailures = 0;
+  /** E20-A14: handshake timeouts and transport-error closes since the last open connection. */
+  private transportFailuresSinceOpen = 0;
+  /** E20-A14: server-sent bad-session closes in a row since the last open connection. */
+  private badSessionStrikes = 0;
   /**
    * EPIC-20 A5: a closed socket whose last credential save was still writing when its flush timed out. The next
    * reconnect waits for that save to settle first, so a late write of older credentials can never land on top
@@ -1168,6 +1189,7 @@ export class WhatsAppGateway {
       this.lastError = reason;
       this.state = "disconnected";
       this.transition("retry_wait");
+      this.transportFailuresSinceOpen += 1;
       this.logHealthEvent("handshake_timed_out", { generation });
       this.scheduleReconnect(reason, this.options.lifecycle?.reconnectDelayMs ?? 2_000);
     }, timeoutMs);
@@ -1358,7 +1380,7 @@ export class WhatsAppGateway {
     this.scheduleReconnect("WhatsApp socket went unresponsive — reconnecting…", 1_000);
   }
 
-  private async handleConnectionClose(socket: SocketLike, statusCode: number): Promise<void> {
+  private async handleConnectionClose(socket: SocketLike, statusCode: number, closeError?: unknown): Promise<void> {
     if (statusCode === DisconnectReason.restartRequired) {
       this.state = "disconnected";
       this.lastError = "WhatsApp requested a restart after pairing. Saving session before reconnecting…";
@@ -1372,6 +1394,22 @@ export class WhatsAppGateway {
       this.options.settings.setRaw("whatsapp_linked_jid", "");
       this.lastError = "WhatsApp logged out. Reset the session and pair again.";
       this.transition("terminal", this.lastError);
+      return;
+    }
+    if (statusCode === DisconnectReason.badSession && this.badSessionIsTransport(closeError)) {
+      // E20-A14: a network failure that Baileys numbers 500 keeps retrying with the capped backoff; the stored
+      // session stays, the linked number stays.
+      const detail = closeError instanceof Error ? closeError.message : String((closeError as { message?: unknown })?.message ?? "");
+      this.state = "disconnected";
+      this.lastError = `WhatsApp connection failed (${statusCode}${detail ? `: ${detail}` : ""}), retrying`;
+      this.logHealthEvent("bad_session_retry", {
+        detail: detail.slice(0, 200),
+        transportFailures: this.transportFailuresSinceOpen,
+        strikes: this.badSessionStrikes,
+      });
+      this.transition("retry_wait");
+      await this.retireSocketCredentials(socket);
+      this.scheduleReconnect(this.lastError, this.options.lifecycle?.reconnectDelayMs ?? 2_000);
       return;
     }
     if (statusCode === DisconnectReason.badSession || statusCode === DisconnectReason.multideviceMismatch) {
@@ -1390,8 +1428,23 @@ export class WhatsAppGateway {
       console.warn("[ops-alert] whatsapp 405 client version refused; re-resolving the WhatsApp Web version on reconnect");
     }
     this.transition("retry_wait");
+    this.transportFailuresSinceOpen += 1;
     await this.retireSocketCredentials(socket);
     this.scheduleReconnect(this.lastError, this.options.lifecycle?.reconnectDelayMs ?? 2_000);
+  }
+
+  /**
+   * E20-A14: is this 500 close the transport rather than WhatsApp invalidating the session? A close that is not one
+   * of WhatsApp's own frames always is. A real frame during an outage that began with transport failures gets
+   * WHATSAPP_BAD_SESSION_STRIKES tries; a real frame on a healthy line (no transport failure first) is believed at once.
+   */
+  private badSessionIsTransport(closeError: unknown): boolean {
+    if (!isServerSessionFrame(closeError)) {
+      this.transportFailuresSinceOpen += 1;
+      return true;
+    }
+    this.badSessionStrikes += 1;
+    return this.transportFailuresSinceOpen > 0 && this.badSessionStrikes < WHATSAPP_BAD_SESSION_STRIKES;
   }
 
   private rememberIgnored(reason: string): void {
@@ -1778,6 +1831,8 @@ export class WhatsAppGateway {
       if (update.connection === "open") {
         const wasReconnecting = this.reconnectInFlight;
         this.reconnectFailures = 0;
+        this.transportFailuresSinceOpen = 0;
+        this.badSessionStrikes = 0;
         this.clearHandshakeTimer(socket);
         this.clearReconnectTimer();
         this.qr = null;
@@ -1802,14 +1857,12 @@ export class WhatsAppGateway {
       if (update.connection === "close") {
         this.clearHandshakeTimer(socket);
         const closingSocket = this.socket;
-        const statusCode = Number(
-          (update.lastDisconnect as { error?: { output?: { statusCode?: unknown } } } | undefined)?.error?.output
-            ?.statusCode,
-        );
+        const closeError = (update.lastDisconnect as { error?: unknown } | undefined)?.error;
+        const statusCode = Number((closeError as { output?: { statusCode?: unknown } } | undefined)?.output?.statusCode);
         this.socket = null;
         this.lifecycleGeneration += 1;
         this.qr = null;
-        const closeWork = this.handleConnectionClose(closingSocket ?? socket, statusCode);
+        const closeWork = this.handleConnectionClose(closingSocket ?? socket, statusCode, closeError);
         this.connectionCloseInFlight = closeWork;
         void closeWork.catch((err: unknown) => {
           this.lastError = err instanceof Error ? err.message : String(err);

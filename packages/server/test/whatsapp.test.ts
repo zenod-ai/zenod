@@ -697,6 +697,105 @@ describe("WhatsApp lifecycle", () => {
     }
   });
 
+  // E20-A14, 14 Dec 04:03-04:06Z: five handshake timeouts on a flaky VPS1 network, then a socket error that Baileys
+  // numbers 500 (= DisconnectReason.badSession). Phylax went terminal for 7.5 h and Jordi's voice note was lost.
+  it("keeps retrying after handshake timeouts and a 500 transport close instead of going terminal (E20-A14)", async () => {
+    vi.useFakeTimers();
+    const dir = await mkdtemp(join(tmpdir(), "zenod-whatsapp-e20-a14-"));
+    const runtime = new Runtime(dir);
+    const sockets = Array.from({ length: 12 }, () => new FakeSocket());
+    for (const socket of sockets) socket.end = vi.fn(() => socket.emitter.removeAllListeners());
+    let created = 0;
+    const gateway = new WhatsAppGateway({
+      dataDir: join(dir, "whatsapp"),
+      settings: runtime.settings,
+      store: runtime.whatsappStore,
+      getEngine: async () => fakeEngine([]),
+      socketFactory: async () => sockets[created++]!,
+      lifecycle: { handshakeTimeoutMs: 50, reconnectDelayMs: 100, maxReconnectDelayMs: 400 },
+    });
+
+    try {
+      runtime.settings.setWhatsAppSettings({ enabled: true });
+      runtime.settings.setRaw("whatsapp_linked_jid", "34600000000:1@s.whatsapp.net");
+      await gateway.start();
+      sockets[0]!.emitter.emit("connection.update", { connection: "open" });
+      // the line drops (503), then every reconnect times out in the handshake
+      sockets[0]!.emitter.emit("connection.update", {
+        connection: "close",
+        lastDisconnect: { error: Object.assign(new Error("Stream Errored (unknown)"), { output: { statusCode: 503 } }) },
+      });
+      const handshakeSocket = async () => {
+        for (let i = 0; i < 200 && gateway.status().receivePath.phase !== "handshake"; i += 1) {
+          await vi.advanceTimersByTimeAsync(10);
+        }
+        expect(gateway.status().receivePath.phase).toBe("handshake");
+        return sockets[created - 1]!;
+      };
+      for (let i = 0; i < 5; i += 1) {
+        await handshakeSocket();
+        await vi.advanceTimersByTimeAsync(50); // handshake_timed_out
+        expect(gateway.status().receivePath.phase).toBe("retry_wait");
+      }
+      expect(created).toBe(6);
+      // then a socket error Baileys numbers 500 on the next attempt
+      (await handshakeSocket()).emitter.emit("connection.update", {
+        connection: "close",
+        lastDisconnect: {
+          error: Object.assign(new Error("WebSocket Error (WebSocket was closed before the connection was established)"), {
+            output: { statusCode: 500 },
+          }),
+        },
+      });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(gateway.status().receivePath).toMatchObject({ status: "degraded", phase: "retry_wait", operatorActionRequired: false });
+      // and even a server bad-session frame inside that outage gets another try
+      (await handshakeSocket()).emitter.emit("connection.update", {
+        connection: "close",
+        lastDisconnect: { error: Object.assign(new Error("Stream Errored (unknown)"), { output: { statusCode: 500 } }) },
+      });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(gateway.status().receivePath).toMatchObject({ status: "degraded", phase: "retry_wait", operatorActionRequired: false });
+      expect(runtime.settings.getRaw("whatsapp_linked_jid")).toBe("34600000000:1@s.whatsapp.net");
+      // the network comes back: the stored session reconnects by itself
+      (await handshakeSocket()).emitter.emit("connection.update", { connection: "open" });
+      expect(gateway.status().receivePath).toMatchObject({ status: "ready", phase: "ready", outageSince: null });
+      await gateway.close();
+    } finally {
+      vi.useRealTimers();
+      await runtime.close();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("still believes a real bad-session frame on a healthy line (E20-A14)", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "zenod-whatsapp-e20-a14-real-"));
+    const runtime = new Runtime(dir);
+    const socket = new FakeSocket();
+    const gateway = new WhatsAppGateway({
+      dataDir: join(dir, "whatsapp"),
+      settings: runtime.settings,
+      store: runtime.whatsappStore,
+      getEngine: async () => fakeEngine([]),
+      socketFactory: async () => socket,
+    });
+    try {
+      runtime.settings.setWhatsAppSettings({ enabled: true });
+      await gateway.start();
+      socket.emitter.emit("connection.update", { connection: "open" });
+      socket.emitter.emit("connection.update", {
+        connection: "close",
+        lastDisconnect: { error: Object.assign(new Error("Stream Errored (bad-session)"), { output: { statusCode: 500 } }) },
+      });
+      await vi.waitFor(() => expect(gateway.status().receivePath.status).toBe("terminal"));
+      expect(gateway.status().receivePath.reason).toBe("WhatsApp session is invalid. Reset the session and pair again.");
+      await gateway.disconnect();
+    } finally {
+      await runtime.close();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("keeps terminal authentication failure loud without marking it restartable", async () => {
     const dir = await mkdtemp(join(tmpdir(), "zenod-whatsapp-terminal-auth-"));
     const runtime = new Runtime(dir);

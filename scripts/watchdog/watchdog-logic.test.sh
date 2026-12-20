@@ -219,4 +219,28 @@ check "recovered: marker gone" 0 "$([ -f "$ZA_STATE/outage-desk.red" ] && echo 1
 OUTAGE_DESK_ON=0; OUTAGE_NOW="row-2${TAB}cloud 502"$'\n'; outage_desk >/dev/null
 check "ZENOD_WATCHDOG_OUTAGE_DESK=0: no call" 3 "$(calls)"
 
+# E20-A14: the 15-min WhatsApp outage mails Jordi himself (fake cf_mail.py records its arguments)
+M="$(mktemp -d)"
+cat > "$M/cf_mail.py" <<'PY'
+import sys, os
+open(os.path.join(os.path.dirname(__file__), "calls"), "a").write("\x1f".join(sys.argv[1:]) + "\n")
+sys.exit(int(open(os.path.join(os.path.dirname(__file__), "rc")).read()) if os.path.exists(os.path.join(os.path.dirname(__file__), "rc")) else 0)
+PY
+CF_MAIL="$M/cf_mail.py"; JORDI_MAIL_ON=1; MAIL_TEST=""
+down="$(wa_down_mail 04:03 15)"
+check "down mail subject names the row and the time" "[E20-A14] Zenod's WhatsApp is down since 04:03 UTC" "${down%%$'\t'*}"
+check "down mail says it waits and a second mail comes" 1 "$(printf '%s' "${down#*$'\t'}" | grep -c 'one more mail the moment it is back')"
+back="$(wa_back_mail 04:03 11:32)"
+check "back mail subject" "[E20-A14] Zenod's WhatsApp is back (down 04:03 to 11:32 UTC)" "${back%%$'\t'*}"
+jordi_mail "$down" >/dev/null; check "jordi_mail sends once" 1 "$(wc -l < "$M/calls")"
+check "from the team address, the subject as given" 1 "$(grep -c "send.--from.dm@epicteam.app.*--subject.\[E20-A14\] Zenod's WhatsApp is down" "$M/calls")"
+MAIL_TEST=1; jordi_mail "$down" >/dev/null
+check "a proof drop says TEST in subject and body" 1 "$(tail -1 "$M/calls" | grep -c '\[E20-A14\] TEST: Zenod.*TEST (a proof drop')"
+MAIL_TEST=""; echo 1 > "$M/rc"
+check "a failed send answers non-zero (retried next run)" 1 "$(jordi_mail "$down" >/dev/null && echo 0 || echo 1)"
+rm -f "$M/rc"; JORDI_MAIL_ON=0
+check "ZENOD_WATCHDOG_JORDI_MAIL=0: no send" 1 "$(jordi_mail "$down" >/dev/null && echo 0 || echo 1)"
+check "  ... and no call recorded" 3 "$(wc -l < "$M/calls")"
+rm -rf "$M"
+
 if [ "$fail" = 0 ]; then echo "ALL PASS"; else echo "FAILURES"; exit 1; fi

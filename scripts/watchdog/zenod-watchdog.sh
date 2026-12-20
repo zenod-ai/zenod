@@ -20,6 +20,8 @@
 #   • sustained      row-4 (Phylax WhatsApp) red for 5 minutes or more joins that desk note (EPIC-20 A5)      → wake
 #   • wa-receive-15m row-4 red 15 minutes or more: ONE alert per outage (EPIC-20 A12, agent_team E6-S304)       → page
 #                    (WhatsApp cannot carry it: Zenod's line is the one that is down, and the console sends through it)
+#                    E20-A14: the same 15 min also mails Jordi himself, once per outage, and once more when it is back
+#                    (14 Dec: the alert reached only a desk inbox for 7 h while his voice note sat unreceived)
 #   • voice-unfiled  a voice note reached Phylax, is not filed after 45 min and Phylax could not tell the sender
 #                    (health voiceUnfiled count > told) for 60 min: one alert per note time (EPIC-20 A12)      → page
 #
@@ -183,6 +185,36 @@ wa_receive_due() {
   [ $(( $1 - $2 )) -ge "$WA_RECEIVE_SECS" ] && [ "$3" != "$2" ] && echo yes || echo no
 }
 
+# E20-A14 (Jordi 14 Dec, vn_9c918815: "I just sent a voice note to Zenot, and it doesn't even show, uh, received"): the
+# 15-min WhatsApp outage reaches him directly by email, since WhatsApp is what is down and the HQ queue lands in a
+# thread and a desk inbox nobody reads at 04:00. Sent through agent_team's scripts/cf_mail.py (the team's logged
+# Cloudflare sender, dm@epicteam.app to jordi@alpha9.io, skill team-email; replies land on row E20-A14). One mail when
+# the outage passes 15 min, one when it is receiving again; a failed send is retried on the next run (2 min).
+# ZENOD_WATCHDOG_JORDI_MAIL=0 turns it off; ZENOD_WATCHDOG_MAIL_TEST=1 marks both mails TEST (the proof drop).
+JORDI_MAIL_ON="${ZENOD_WATCHDOG_JORDI_MAIL:-1}"
+CF_MAIL="${ZENOD_WATCHDOG_CF_MAIL:-$HOME/github/agent_team/scripts/cf_mail.py}"
+MAIL_TEST="${ZENOD_WATCHDOG_MAIL_TEST:-}"
+# wa_down_mail SINCE_HHMM MINUTES -> "subject<TAB>body" (pure, unit-tested)
+wa_down_mail() {
+  printf '%s\t%s' "[E20-A14] Zenod's WhatsApp is down since $1 UTC" \
+    "Zenod's WhatsApp line has not been receiving for $2 minutes, since $1 UTC. Anything you send it now waits on WhatsApp's side; Zenod keeps reconnecting by itself and you get one more mail the moment it is back. Live status: https://phylax.zenod.dev/api/health . Reply to this mail and your answer lands on this ticket."
+}
+# wa_back_mail SINCE_HHMM BACK_HHMM -> "subject<TAB>body" (pure, unit-tested)
+wa_back_mail() {
+  printf '%s\t%s' "[E20-A14] Zenod's WhatsApp is back (down $1 to $2 UTC)" \
+    "Zenod's WhatsApp line is receiving again since $2 UTC (it was down from $1 UTC). Messages you sent while it was down normally arrive now; if a voice note from that time gets no reply in a few minutes, send it again. Reply to this mail and your answer lands on this ticket."
+}
+jordi_mail() { # jordi_mail "subject<TAB>body" -> 0 when sent
+  [ "$JORDI_MAIL_ON" = 1 ] || return 1
+  [ -f "$CF_MAIL" ] || { log "jordi mail: no $CF_MAIL"; return 1; }
+  local subj="${1%%$'\t'*}" text="${1#*$'\t'}" out rc
+  if [ -n "$MAIL_TEST" ]; then subj="[E20-A14] TEST: ${subj#\[E20-A14\] }"; text="TEST (a proof drop of row E20-A14, nothing is down). $text"; fi
+  out="$(timeout 150 python3 "$CF_MAIL" send --from dm@epicteam.app --name "Zenod watchdog" --reply-to dm@epicteam.app \
+    --subject "$subj" --text "$text" 2>&1)"; rc=$?
+  log "jordi mail: rc=$rc subject=$subj ${out//$'\n'/ }"
+  return $rc
+}
+
 # EPIC-20 A12: unfiled_verdict NOW_S MIN_S < phylax health JSON -> "<oldest epoch s>" when Phylax holds a voice note
 # not filed after 45 min that it could not tell the sender about (count > told) and the oldest is MIN_S old or more.
 unfiled_verdict() {
@@ -267,6 +299,17 @@ elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_sent")" = yes ]; then
   # "<subject> is down: …" so vps3's hq_alerts.py keys it by its subject and the green line above closes its card.
   page wa-receive-15m "Zenod's WhatsApp is down: not receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
   mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.sent"
+fi
+# E20-A14: the same outage reaches Jordi himself by email (once), and once more when it is receiving again.
+wa_mailed="$(cat "$ZA_STATE/wa-receive.mailed" 2>/dev/null || true)"
+if [ -z "$wa_since" ]; then
+  if [ -n "$wa_mailed" ] && jordi_mail "$(wa_back_mail "$(date -u -d "@$wa_mailed" +%H:%M)" "$(date -u -d "@$NOW" +%H:%M)")"; then
+    rm -f "$ZA_STATE/wa-receive.mailed"
+  fi
+elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_mailed")" = yes ]; then
+  if jordi_mail "$(wa_down_mail "$(date -u -d "@$wa_since" +%H:%M)" "$(( (NOW - wa_since) / 60 ))")"; then
+    mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.mailed"
+  fi
 fi
 # EPIC-20 A12: a voice note Phylax holds unfiled and could not tell the sender about (its own message is the first path).
 unfiled_at="$(printf '%s' "$PHYLAX_BODY" | unfiled_verdict "$NOW" "${ZENOD_WATCHDOG_UNFILED_SECS:-3600}")"
