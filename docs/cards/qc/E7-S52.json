@@ -1,14 +1,14 @@
 {
   "row": "E7-S52",
   "card": "docs/cards/E7-S52.md",
-  "cardSha": "89fb917e113bf276",
+  "cardSha": "e1994da04f6994fd",
   "inputs": {
-    "card": "89fb917e113bf276",
-    "page": "94a735cc2d8db8bf",
+    "card": "e1994da04f6994fd",
+    "page": "8b7ab579e01eca78",
     "rules": "c1a7854c21d10fb4",
     "words": "b4fd8021e48824de"
   },
-  "checkedAt": "2026-12-20T11:47:07Z",
+  "checkedAt": "2026-12-20T11:48:52Z",
   "origins": [],
   "placedElsewhere": [
     {
@@ -128,34 +128,32 @@
       "said": "Zenod production is healthy",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Page title and punchline say Zenod is healthy, all 13 live checks pass across website, cloud app and WhatsApp line."
+      "how": "Title 'Zenod is healthy' and the punchline say all 13 live checks pass across website, cloud app and WhatsApp line."
     },
     {
       "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Card names a health check reading Zenod's live service, and the page shows it as the shared health key result view."
+      "how": "Card names a health check on Zenod's live service. The page shows it as the shared health key result. The ✗ line says other products keep their own check."
     }
   ],
   "visual": {
     "pass": false,
     "problems": [
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#checks: at 390 px the screen shows 97 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
+      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#health: at 390 px the screen shows 99 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
     ],
     "breaches": [],
-    "summary": "Punchline first, then a three-box sequence (arrows across at 1280, down at 390), then the list of checks; nothing cut off and no sideways scroll."
+    "summary": "Answer-first page: title, punchline, three boxes (website, cloud app, WhatsApp line) with pass counts, then the list of the 13 checks. It fits at 390 and 1280 px."
   },
   "pass": false,
   "held": [
-    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#checks: at 390 px the screen shows 97 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)",
-    "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
+    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9023/#health: at 390 px the screen shows 99 words and no picture; at 1280 px the screen shows 138 words and no picture (point the link at a diagram, or draw one there)"
   ],
   "sendBackNotes": [
-    "unapproved: Card and page set a check every 15 minutes, a timer none of his words named.",
-    "unproven: Card says 12 live checks pass but the page shows 13; the counts disagree and it is unclear which is right."
+    "unapproved: Card and page set 'checked every 15 minutes', a timer none of Jordi's words named."
   ],
   "reader": {
-    "asked": "Confirm whether this health check is the right way to call Zenod production healthy.",
+    "asked": "Whether the 13-check health reading is the right way to call Zenod production healthy.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -163,13 +161,13 @@
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "94a735cc2d8db8bf",
-    "walkedAt": "2026-12-20T11:47:07Z",
+    "page": "8b7ab579e01eca78",
+    "walkedAt": "2026-12-20T11:48:52Z",
     "steps": [
       {
         "n": 1,
         "what": "open the card's link",
-        "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
+        "url": "http://vps3.taild81fbb.ts.net:9023/#health",
         "result": "opened"
       },
       {
@@ -183,22 +181,22 @@
   "shots": [
     {
       "width": 390,
-      "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
+      "url": "http://vps3.taild81fbb.ts.net:9023/#health",
       "file": "E7-S52-390.webp"
     },
     {
       "width": 1280,
-      "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
+      "url": "http://vps3.taild81fbb.ts.net:9023/#health",
       "file": "E7-S52-1280.webp"
     }
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:47:20Z",
+    "checkedAt": "2026-12-20T11:49:05Z",
     "by": "judge",
     "urls": [
       {
-        "url": "http://vps3.taild81fbb.ts.net:9023/#checks",
+        "url": "http://vps3.taild81fbb.ts.net:9023/#health",
         "status": 200
       }
     ],
@@ -207,19 +205,17 @@
         "said": "Zenod production is healthy",
         "where": "2026-12-20",
         "status": "met",
-        "how": "Page headline reads 'Zenod is healthy' with all 13 live checks passing, including production checks, as of 20 Dec 11:41 UTC."
+        "how": "Page reads 'Zenod is healthy', all 13 live checks pass, including production answering with its version and production following the newest build."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-20",
-        "status": "missed",
-        "how": "Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
+        "status": "declared",
+        "how": "The ✗ line says this covers Zenod only and each other product keeps its own check, so the common key result across products is not delivered here."
       }
     ],
-    "pass": false,
-    "held": [
-      "not on the live thing: \"one objective is that the production environment is healthy ... this is gonna be\": Page shows a health check, but nothing shows it as a key result common to each product; it covers only Zenod, and no shared objective appears."
-    ],
-    "inputs": "ded5a024bde38fac"
+    "pass": true,
+    "held": [],
+    "inputs": "55760d2747053a7f"
   }
 }
