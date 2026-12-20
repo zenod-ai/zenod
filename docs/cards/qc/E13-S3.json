@@ -1,14 +1,14 @@
 {
   "row": "E13-S3",
   "card": "docs/cards/E13-S3.md",
-  "cardSha": "d68d175da9f9e46a",
+  "cardSha": "c989905084346a90",
   "inputs": {
-    "card": "d68d175da9f9e46a",
-    "page": "b650ff7bb9d03ed8",
+    "card": "c989905084346a90",
+    "page": "98c58ad87e39ea52",
     "rules": "c1a7854c21d10fb4",
     "words": "a986fad71761c907"
   },
-  "checkedAt": "2026-12-20T11:43:16Z",
+  "checkedAt": "2026-12-20T11:45:31Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "bornWith": "Context built by code: role checker, row E13-S3, objective none, layers ask, question, company, department, ticket, born (e0fdd2cf9f45).",
@@ -17,39 +17,28 @@
       "said": "Try it, Zenod invites 10 builders",
       "where": "WhatsApp line card](http://vps3.taild8",
       "status": "declared",
-      "how": "The page shows 5 invites sent and 4 delivered out of 10 on the list. The card line 'Only 4 invites arrived' says plainly that not all 10 were invited."
+      "how": "The card's ✗ line says only 4 of 10 invites arrived and 6 builders had no working contact. The page's funnel shows 10 on the list, 5 sent, 4 delivered."
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "at 390 px: The funnel chart is a shrunken image with labels about 7px tall, too small to read, and large empty yellow space above and below it. (rule 4)"
-    ],
-    "breaches": [
-      {
-        "rule": 4,
-        "width": 390,
-        "what": "The funnel chart is a shrunken image with labels about 7px tall, too small to read, and large empty yellow space above and below it."
-      }
-    ],
-    "summary": "The page opens with a one-line answer and a funnel bar chart (10, 5, 4, 1, 0, 0), then a per-builder table and notes on how it was counted. It is clean at 1280. At 390 the chart text is tiny."
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "Punchline box first, then a drawn funnel of bars (10, 5, 4, 1, 0, 0), a per-builder table and short notes. It fits at 390 px with no sideways scroll."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: at 390 px: The funnel chart is a shrunken image with labels about 7px tall, too small to read, and large empty yellow space above and below it. (rule 4)"
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Whether he agrees to park the WhatsApp line closed test, which the team recommends.",
-    "ambiguous": "",
-    "note": "The third line '✗ Opening sign-up is not proposed' uses a cross for a correct outcome, so it reads as a failure. The decision to park is still one clear yes or no, so his answer does not change."
+    "asked": "Whether he agrees to park the WhatsApp line test, with a recommendation of yes.",
+    "ambiguous": ""
   },
   "textFirstMeasured": true,
   "linkMatchMeasured": true,
   "clicks": {
     "dead": null,
     "end": "a page to read",
-    "page": "b650ff7bb9d03ed8",
-    "walkedAt": "2026-12-20T11:43:16Z",
+    "page": "98c58ad87e39ea52",
+    "walkedAt": "2026-12-20T11:45:31Z",
     "steps": [
       {
         "n": 1,
@@ -79,7 +68,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T11:43:26Z",
+    "checkedAt": "2026-12-20T11:45:44Z",
     "by": "judge",
     "urls": [
       {
@@ -92,11 +81,11 @@
         "said": "Try it, Zenod invites 10 builders",
         "where": "WhatsApp line card](http://vps3.taild8",
         "status": "declared",
-        "how": "Only 4 of 10 builders got a working invite; the page says so and why (no contact, bounce, X issues). No ✗ line, but it is disclosed."
+        "how": "The page shows only 4 of 10 builders were invited with working invites; the ✗ line says 6 had no working contact, so the 10 invites were not all sent."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "aaad399361bdff86"
+    "inputs": "45941cace27b7772"
   }
 }
