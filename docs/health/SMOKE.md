@@ -27,6 +27,7 @@ Dokploy, no env (root L-5). `scripts/exec-smoke.mjs` writes to prod and stays ou
 | site.home | site | `zenod.dev/` 200, title has Zenod |
 | site.connect | site | `zenod.dev/connect` 200, title has Connect |
 | cloud.health | cloud | `/api/health` 200, status ok (sha, p99 reported) |
+| cloud.ai-route | cloud | production's own tally of its AI calls (`/api/health` `background.state`, `credit.anthropic.calls`) does not say the last call failed; idle (no call since start) and ok pass. Added by E7-S59 after the 20 Dec 2026 case: the Anthropic key had expired (the console's 30-day default), every account's answers, filing and desk work got `401 invalid x-api-key`, and `/api/health` still said `status: ok` |
 | cloud.deployed-sha | cloud | staging sha = newest successful `publish.yml` run on main (30 min grace for a roll; root D28: production moves only on a promote) |
 | cloud.promote-lag | cloud | production = staging, or the hourly promote tick (`~/zenod-eval/promote-schedule.jsonl`, EPIC-24 M12) is waiting as designed; red when the tick is silent > 90 min, its last run failed (gate-failed, promote-failed, error), or 3 daytime ticks saw this staging sha without promoting it (EPIC-24 M22) |
 | cloud.vault-recovery | cloud | production's running `zenod-mt` container log (24 h, read-only `docker logs`, same narrow sudo forms as M24) has no `[vault-recovery] UNRESOLVED` without a later `recovered`/`vault clean` for that tenant, and no `[quick-index] update failed` streak of 30 min or more still failing in the last 12 min (EPIC-24 M25; lines carry ` tenant=<id>` from the build after `98bec770`); the two July test tenants `jordiepic32test-5oqq39` and `jordiepic32clean-ml7rz0` are excluded, named in the detail ("2 test tenants excluded until E24-A4") and never red, until ask E24-A4 removes them (`VAULT_EXCLUDED_TENANTS`); any other tenant still goes red |
@@ -55,8 +56,8 @@ Jordi's call call_edd801b7, 29 Nov 2026: "one objective is that the production e
 |---|---|
 | The named check | `health-zenod` in agent_team `scripts/kr_measures.py` (`health_zenod`), the one that turns the key result green or red by itself |
 | What it reads | `~/.local/share/zenod-health/smoke/latest.json` on vps3, written by this battery (`zenod-smoke-prod.timer`, every 15 min) |
-| Green when | every `site`, `cloud` and `phylax` check of the newest run passes (12 of 12 on 2026-12-20) and that run is under 60 min old |
-| Red when | any of those 12 fails; amber ("not read lately") when the newest run is over 60 min old |
+| Green when | every `site`, `cloud` and `phylax` check of the newest run passes (13 of 13 since E7-S59) and that run is under 60 min old |
+| Red when | any of those 13 fails; amber ("not read lately") when the newest run is over 60 min old |
 | Not counted | `readiness`, `tester_watch`, `deploy`, `watchdog`, `ingress`, `host` checks: they show on the health page, they do not turn the key result |
 | Live evidence | `https://cloud.zenod.dev/api/health` (status ok, running sha) and the tailnet page `http://vps3.taild81fbb.ts.net:8742/` |
 

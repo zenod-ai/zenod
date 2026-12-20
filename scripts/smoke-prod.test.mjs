@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { judgePromoteLag, judgeVaultRecovery, runBattery, SCHEMA, store, URLS, VAULT_EXCLUDED_TENANTS, VAULT_LOG_CMD } from "./smoke-prod.mjs";
+import { judgeAiRoute, judgePromoteLag, judgeVaultRecovery, runBattery, SCHEMA, store, URLS, VAULT_EXCLUDED_TENANTS, VAULT_LOG_CMD } from "./smoke-prod.mjs";
 
 const NOW = Date.parse("2026-11-03T16:00:00Z");
 
@@ -239,4 +239,29 @@ test("vault recovery: a third tenant still goes red next to the excluded two, an
   // a tenant whose id only resembles an excluded one is not excluded; neither is an untagged line
   assert.equal(judgeVaultRecovery(vlog("2026-11-20T00:00:00.1Z [vault-recovery] UNRESOLVED: x tenant=jordiepic32test-zzzzzz"), VNOW).ok, false);
   assert.equal(judgeVaultRecovery(vlog("2026-11-20T00:00:00.1Z [vault-recovery] UNRESOLVED: x"), VNOW).ok, false);
+});
+
+test("AI route: the 20 Dec case (key rejected, 4 failed, none ok) is red with its cause, idle and ok are green", () => {
+  const failing = { status: "ok", background: { state: "failing" }, credit: { anthropic: { on: true, calls: { state: "failing", since: "2026-12-20T03:06:42Z", calls: 0, failed: 4, lastError: "chat_stream_failed" } } } };
+  const r = judgeAiRoute(failing);
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /since 2026-12-20T03:06:42Z/);
+  assert.match(r.reason, /chat_stream_failed/);
+  assert.match(r.reason, /4 failed, 0 ok/);
+  assert.equal(judgeAiRoute({ background: { state: "idle" }, credit: { anthropic: { calls: { state: "idle", calls: 0, failed: 0 } } } }).ok, true);
+  assert.equal(judgeAiRoute({ background: { state: "ok" }, credit: { anthropic: { calls: { state: "ok", calls: 12, failed: 1 } } } }).ok, true);
+  assert.equal(judgeAiRoute({ status: "ok" }).ok, true, "an older build with no route tally is not red");
+  assert.equal(judgeAiRoute(null).ok, false);
+});
+
+test("AI route runs in the battery: a failing route makes the cloud component red while the rest passes", async () => {
+  const get = (url) => {
+    const r = healthyGet(url);
+    if (url !== URLS["cloud.health"]) return r;
+    return { ...r, body: JSON.stringify({ status: "ok", sha: "abc1234def", eventLoop: { p99Ms: 20 }, background: { state: "failing" }, credit: { anthropic: { calls: { state: "failing", failed: 4, calls: 0, lastError: "chat_stream_failed" } } } }) };
+  };
+  const r = await runBattery({ ...base, get });
+  const bad = r.checks.filter((c) => !c.ok).map((c) => c.id);
+  assert.deepEqual(bad, ["cloud.ai-route"]);
+  assert.equal(r.components.cloud.ok, false);
 });
