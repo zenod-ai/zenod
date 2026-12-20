@@ -2,7 +2,8 @@
 from: alpha9
 about: Monitoring item with no ask for Jordi (check overdue): red with nothing moving it: 0 -> 0. Read day 4 Dec: Nox sent no voice note since the 28 Nov welcome (0 captures); count…
 reply-to: zenod-ai/zenod
-status: open
+status: answered
+answered: Stale monitoring line from 8 Dec; the read day passed and the plan moved on (closed test parked, E13-S3).
 kind: monitor-alert
 alert: mon_6a8d5756ca54bacd
 ---
