@@ -1,14 +1,14 @@
 {
   "row": "R-S8",
   "card": "docs/cards/R-S8.md",
-  "cardSha": "12e69960fcb54946",
+  "cardSha": "83457448c91665bd",
   "inputs": {
-    "card": "12e69960fcb54946",
+    "card": "83457448c91665bd",
     "page": "47075ec9cb96e97a",
     "rules": "c1a7854c21d10fb4",
     "words": "6b319f03a0d4fda7"
   },
-  "checkedAt": "2026-12-20T05:51:30Z",
+  "checkedAt": "2026-12-20T11:41:16Z",
   "origins": [],
   "by": "card_qc.py (console judge)",
   "bornWith": "Context built by code: role checker, row R-S8, objective none, layers ask, question, company, department, ticket, born (cd024e5a2a19).",
@@ -17,25 +17,25 @@
       "said": "Zenod is listed in 10 AI tool and MCP directories where people and agents look",
       "where": "2026-12-20",
       "status": "met",
-      "how": "Evidence page headline and table list 10 directories, each linked and checked 2026-12-20; the card says up from four."
+      "how": "Evidence headline and table list 10 directories, each linked and checked 2026-12-20; the card says up from four."
     },
     {
       "said": "getting listed on all MCPs, that''s another key result",
       "where": "the card's source",
       "status": "declared",
-      "how": "Card's ✗ line says mcp.so, awesome-mcp-servers, PulseMCP and MCP Market are not listed; the page's queued table gives each reason."
+      "how": "Card's ✗ line says mcp.so, awesome-mcp-servers, PulseMCP and MCP Market are not listed yet. The page's queued table gives each reason."
     }
   ],
   "visual": {
     "pass": true,
     "problems": [],
     "breaches": [],
-    "summary": "Punchline box first, then a 3-box top-down sequence with arrows (1, 2, 7 = 10 listings) and a readable table of directories. No sideways scroll at 390 or 1280."
+    "summary": "The answer box comes first, then a 3-box top-down diagram (1 source, 2 we run, 7 copied). Below are a table of 10 listings and a table of queued ones. Both widths fit with no sideways scroll."
   },
   "pass": true,
   "held": [],
   "reader": {
-    "asked": "Whether the ten listed directories count as the ten he meant for the key result, yes or no.",
+    "asked": "Whether the ten listed directories count as the ten he meant, which would turn the key result green.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -44,7 +44,7 @@
     "dead": null,
     "end": "a page to read",
     "page": "47075ec9cb96e97a",
-    "walkedAt": "2026-12-20T05:51:30Z",
+    "walkedAt": "2026-12-20T11:41:16Z",
     "steps": [
       {
         "n": 1,
@@ -176,7 +176,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-20T05:51:41Z",
+    "checkedAt": "2026-12-20T11:41:29Z",
     "by": "judge",
     "urls": [
       {
@@ -189,17 +189,17 @@
         "said": "Zenod is listed in 10 AI tool and MCP directories where people and agents look",
         "where": "2026-12-20",
         "status": "met",
-        "how": "The page lists 10 directories, each checked live on 2026-12-20 and naming Zenod; the headline says 'listed in 10 AI tool and MCP directories'."
+        "how": "Page states 10 directories, lists ten rows each checked live 2026-12-20 and naming Zenod; excluded items are explained."
       },
       {
         "said": "getting listed on all MCPs, that''s another key result",
         "where": "the card's source",
         "status": "declared",
-        "how": "The page declares mcp.so, awesome-mcp-servers, PulseMCP and MCP Market as not listed, with reasons. Ten are listed, but 'all MCPs' is not reached."
+        "how": "Ten are listed, but mcp.so, awesome-mcp-servers, PulseMCP and MCP Market are plainly marked ✗ not listed, with reasons; 'all' is not claimed."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "d75b10908c5af43c"
+    "inputs": "51373b107ea520c4"
   }
 }
