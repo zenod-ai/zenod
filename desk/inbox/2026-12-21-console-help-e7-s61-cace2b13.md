@@ -2,12 +2,13 @@
 from: alpha9
 about: Help: the E7-S61 worker does not know how: E7-S61 health-zenod 12 of 13: only cloud.ai-route red; Anthropic key (copy of the console key) is dead (401), not cappe…
 reply-to: zenod-ai/zenod
-status: open
+status: answered
+answered: Answered by run_181fea53: only Jordi can unblock it (the dead Anthropic key is his, E96-A4, standing since 10 Dec; no other key to reuse). Wrote one ask E7-A47 under Waiting on in EPIC-7 (approve the DeepSeek stopgap, recommend yes, reversible), recorded a blocker on zenod-live#4 until ask:E7-A47, no new worker (nothing left for an agent to do).
 kind: help
 row: E7-S61
+urgent: yes
 run: run_cace2b13-6e73-4a5e-9fd4-80f3e0d1d055
 round: 1
-urgent: yes
 ---
 Five testers use Zenod: the worker on E7-S61 (run_cace2b13-6e73-4a5e-9fd4-80f3e0d1d055, started by run_ad9890b4-c8f5-419a-9f5b-08c4c8688d07) is stuck and asks for help instead of stopping (blueprint life cycle 20).
 
