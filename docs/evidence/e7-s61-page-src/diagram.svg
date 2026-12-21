@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" role="img" aria-label="The key's life: copied 10 Nov with a 30 day expiry, worked 12 Nov to 10 Dec, refused since, fixed by one new key with no expiry" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto">
+<style>.t{font:600 16px Instrument Sans, Helvetica, Arial, sans-serif;fill:#222}.s{font:14px Instrument Sans, Helvetica, Arial, sans-serif;fill:#555}.g{font:600 14px Instrument Sans, Helvetica, Arial, sans-serif;fill:#1f5c3a}.r{font:600 14px Instrument Sans, Helvetica, Arial, sans-serif;fill:#a33}</style>
+<line x1="40" y1="24" x2="40" y2="92" stroke="#bbb" stroke-width="3"/>
+<line x1="40" y1="92" x2="40" y2="196" stroke="#1f5c3a" stroke-width="8"/>
+<line x1="40" y1="196" x2="40" y2="290" stroke="#a33" stroke-width="8"/>
+<circle cx="40" cy="24" r="9" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="64" y="22" class="t">10 Nov · the key is made</text><text x="64" y="42" class="s">a copy of the console key, set to expire after 30 days</text>
+<circle cx="40" cy="92" r="9" fill="#1f5c3a"/>
+<text x="64" y="90" class="t">12 Nov · Zenod starts using it</text><text x="64" y="110" class="s">filing, desk, personas, reflection on Claude Haiku</text>
+<text x="64" y="146" class="g">28 days: about 175 calls and 23 cents a day</text>
+<text x="64" y="166" class="g">4,915 background calls · $6.43 in total</text>
+<circle cx="40" cy="196" r="9" fill="#a33"/>
+<text x="64" y="194" class="t">10 Dec · 30 days are up</text><text x="64" y="214" class="s">Anthropic answers 401 "invalid x-api-key"</text>
+<text x="64" y="246" class="r">545 calls refused since · $0 charged</text>
+<text x="64" y="266" class="s">still today: 14:30 UTC, same 401</text>
+<circle cx="40" cy="306" r="9" fill="#fff" stroke="#1f5c3a" stroke-width="3" stroke-dasharray="3 2"/>
+<text x="64" y="304" class="t">Fix · one new key, no expiry</text><text x="64" y="324" class="s">your Anthropic account only: the box on the key card</text>
+</svg>
