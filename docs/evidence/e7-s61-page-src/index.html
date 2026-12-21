@@ -1,8 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zenod&#x27;s background AI: usage and the key</title><link rel="stylesheet" href="/_shell/shell.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zenod&#x27;s background AI: usage and the key</title><link rel="stylesheet" href="/_shell/shell.css"><style>
+.keystep{border:2px solid var(--accent);border-radius:8px;padding:16px 18px;margin:0 0 22px;background:var(--bg)}
+.keystep h2{margin:0 0 10px}
+.keystep ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.keybtn{display:inline-block;padding:10px 14px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);text-decoration:none;font-weight:600}
+.keystep a.keybtn{color:var(--accent);text-decoration:none}
+.keystep a.keybtn-main{background:var(--accent);color:var(--accent-ink) !important}
+.keystep h2{border-top:0;padding-top:0}
+.keystep dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:10px 0 0}
+.keystep dt{color:var(--muted)}.keystep dd{margin:0;font-weight:600}
+.keynote{margin:8px 0 0;color:var(--muted)}
+</style></head>
 <body data-page-shell>
 <main class="ps-page">
 <header class="ps-head"><p class="ps-kicker">E7-S61 · 2026-12-21</p><h1>Zenod&#x27;s background AI: usage and the key</h1></header>
+<section id="key" class="keystep" aria-labelledby="key-h">
+<h2 id="key-h">Paste the new key here</h2>
+<ol>
+<li><a class="keybtn" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">1. Make the key in the Anthropic Console</a>
+<dl><dt>Organisation</dt><dd>Alpha Analytics</dd><dt>Name</dt><dd>zenod</dd><dt>Expiry</dt><dd>No expiry</dd></dl></li>
+<li><a class="keybtn keybtn-main" href="https://cloud.epicteam.app/milestones/ms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56/node/ms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56%2FFoundation%2FZAL%2F%233%2FE7-S61#secret-wj_e7f08ec538924874">2. Open the key card and paste it in its box</a>
+<p class="keynote">The box says &ldquo;Paste the key here&rdquo;. It saves to Team keys in Bitwarden for zenod-mt. Nobody sees the key.</p></li>
+</ol>
+<p class="keynote">About 3 minutes. The team then puts it on production and staging and reads health back to 13 of 13.</p>
+</section>
 <p class="ps-punch">The key expired after 30 days on 10 Dec. Credit is fine. Zenod spent $8.53 on it in total, about 23 cents a day.</p>
 <figure class="ps-diagram" id="picture"><img src="diagram.svg" alt="Timeline of the key: made 10 Nov with a 30 day expiry, used 12 Nov to 10 Dec, refused since, fixed by one new key"></figure>
 <div class="ps-body">
@@ -52,9 +73,7 @@
 <section id="now">
 <h2>What is broken until the new key</h2>
 <p>Saving still works. The AI that sorts and summarises each save fails, about 45 calls a day. One chat answer failed today. Production health shows 12 of 13. The DeepSeek stopgap is dropped, as you did not choose it.</p>
-<h2 id="key">The one step that is yours</h2>
-<p>Make one new key in the Anthropic Console, organisation Alpha Analytics, named zenod, expiry No expiry. Paste it in the box on the key card in your inbox. It saves to Team keys in Bitwarden. The team then puts it on production and staging, rolls both, and reads health back to 13 of 13. About 3 minutes of yours.</p>
-<p><a href="https://cloud.epicteam.app/inbox?focus=E7-A48">Open the key card</a></p>
+<p>The one step that is yours is the box at the <a href="#key">top of this page</a>.</p>
 </section>
 
 </div>
