@@ -1,0 +1,228 @@
+{
+  "row": "E7-S61",
+  "card": "docs/cards/E7-S61.md",
+  "cardSha": "da8c591f4653645a",
+  "inputs": {
+    "card": "da8c591f4653645a",
+    "page": "078d022abc13cf40",
+    "rules": "c1a7854c21d10fb4",
+    "words": "259a13ea561fec2f"
+  },
+  "checkedAt": "2026-12-21T16:44:09Z",
+  "origins": [],
+  "placedElsewhere": [
+    {
+      "origin": "call_edd801b7",
+      "ask": "a1",
+      "what": "call voice pacing and listening",
+      "said": "you're going too fast ... in the middle of me talking, you ask me if I'm here ... when I go on a long thing ... you never reply to it, even if I end up with a question mark",
+      "placedOn": [
+        "E84-S92",
+        "E84-S93"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a2",
+      "what": "12 objectives, each one MVP, all on autopilot",
+      "said": "I think we have too many objectives ... a single objective for each of these products ... having the MVP ... eight to ten is probably the limit ... The twelve are gonna be on autopilot",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a3",
+      "what": "freeze objectives and KRs for a week",
+      "said": "we need to stabilize the root ... lock ... and then we literally monitor for one week",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a4",
+      "what": "payment and configuration matrix on his inbox",
+      "said": "I want a matrix of payment options and what is live, what is planned, what is decided against ... I already asked for this before ... why don't you put something in my inbox to look at",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a5",
+      "what": "shared MVP key results per product; Zenod extras",
+      "said": "the production environment is healthy ... the payment channel is live, and the capped service is live ... no errors ... sign in ... register ... pay ... in the last 72 hours, that's a red ... the What",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a6",
+      "what": "engine objective KRs",
+      "said": "the common kernel ... I think we need an objectives just for that ... the engine is being used by Epic Team ... Epic Social ... Epic Books ... Epic Leads ... the pricing and configurations matrix ... ",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a7",
+      "what": "KR-change WhatsApp as one clear card",
+      "said": "the messages that I'm getting about the key results turning green, they're not effective ... one card about the key result ... a big picture explaining what just happened",
+      "placedOn": [
+        "E6-S284"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a8",
+      "what": "money buttons live, soon, blocked",
+      "said": "which of these buttons are live today ... which ones are gonna come online ... what's stopping us",
+      "placedOn": [
+        "E88-S126"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a9",
+      "what": "what is most promising to monetize",
+      "said": "dispatch somewhere this task of let's look at everything that we're building and ... what is the most promising ... for Znote ... the launch is really not being successful",
+      "placedOn": [
+        "E40-S135"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a10",
+      "what": "EpicSocial: campaign read, low burner, comms set",
+      "said": "Zenot, we need to be on a low burner ... in Reddit ... we're overusing it ... spamming ... a full summary ... comparative analysis of the performance of the channels ... the style ... communicate Zeno",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a11",
+      "what": "cars promotion and Telegram activity",
+      "said": "why are we not promoting already more heavily on the car? ... my activity on the Telegram ... why is that stuck?",
+      "placedOn": [
+        "nowhere: EpicSocial relay"
+      ]
+    },
+    {
+      "origin": "call_edd801b7",
+      "ask": "a12",
+      "what": "waitlist tracked in a tracker",
+      "said": "another key result is that we're able to track the waitlist in one of the trackers ... a chapter in the product",
+      "placedOn": [
+        "E40-S135"
+      ]
+    }
+  ],
+  "by": "card_qc.py (console judge)",
+  "bornWith": "Context built by code: role checker, row E7-S61, objective none, layers ask, question, company, department, ticket, born (b0688882adc0).",
+  "words": [
+    {
+      "said": "Give me more background on what daily usage is happening, and is this just the key going stale, or is it us running out of credit? And what was the consumption of this background AI up until now? I think I just need to refresh the key, as far as I understand.",
+      "where": "vn_b9829940, his note on this card 2026-12-21",
+      "key": "vn_b9829940",
+      "when": "newest",
+      "status": "met",
+      "how": "Card lines give about 175 calls and 23 cents a day, $8.53 in total, key expired 10 Dec, credit never ran out. The first screen's timeline shows the same."
+    },
+    {
+      "said": "Zenod production is healthy",
+      "where": "2026-12-21",
+      "status": "declared",
+      "how": "Goal is production healthy again; the ✗ line says the refresh waits for his new key on the key card. Health is still 12 of 13."
+    },
+    {
+      "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
+      "where": "2026-12-21",
+      "status": "elsewhere",
+      "how": "His line about a healthy-production key result common to every product sets the objective's frame. It is not a task of this card."
+    }
+  ],
+  "visual": {
+    "pass": true,
+    "problems": [],
+    "breaches": [],
+    "summary": "The punchline box sits first, followed by a boxed vertical timeline (key made, used, expired, fix), then a bar chart and tables. The page is clean and has no sideways overflow."
+  },
+  "pass": false,
+  "held": [
+    "asks what he already said: \"I think I just need to refresh the key, as far as I understand.\": act on his words, show it done, and ask only what is still open"
+  ],
+  "sendBackNotes": [
+    "asks-again: He already said he needs to refresh the key; the page says \"you are right\", yet the card asks whether he will make a new key."
+  ],
+  "asksBack": "I think I just need to refresh the key, as far as I understand.",
+  "reader": {
+    "asked": "Whether he will make one new Anthropic key for Zenod and paste it on the key card.",
+    "ambiguous": ""
+  },
+  "textFirstMeasured": true,
+  "linkMatchMeasured": true,
+  "clicks": {
+    "dead": null,
+    "end": "another site's page, opened and read",
+    "page": "078d022abc13cf40",
+    "walkedAt": "2026-12-21T16:44:09Z",
+    "steps": [
+      {
+        "n": 1,
+        "what": "open the card's link",
+        "url": "http://100.86.141.63:9377/?focus=picture#picture",
+        "result": "opened"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "width": 390,
+      "url": "http://100.86.141.63:9377/?focus=picture#picture",
+      "file": "E7-S61-390.webp"
+    },
+    {
+      "width": 1280,
+      "url": "http://100.86.141.63:9377/?focus=picture#picture",
+      "file": "E7-S61-1280.webp"
+    }
+  ],
+  "packaged": true,
+  "live": {
+    "checkedAt": "2026-12-21T16:44:17Z",
+    "by": "judge",
+    "urls": [
+      {
+        "url": "http://100.86.141.63:9377/?focus=picture#picture",
+        "status": 200
+      }
+    ],
+    "words": [
+      {
+        "said": "Give me more background on what daily usage is happening, and is this just the key going stale, or is it us running out of credit? And what was the consumption of this background AI up until now? I think I just need to refresh the key, as far as I understand.",
+        "where": "vn_b9829940, his note on this card 2026-12-21",
+        "status": "met",
+        "how": "Page gives daily usage breakdown, states stale key not credit with evidence table, totals $8.53 consumption, and confirms refreshing the key is the fix."
+      },
+      {
+        "said": "Zenod production is healthy",
+        "where": "2026-12-21",
+        "status": "declared",
+        "how": "Page says production health is 12 of 13 until the new key; the ✗ line says refresh waits for his key."
+      },
+      {
+        "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
+        "where": "2026-12-21",
+        "status": "declared",
+        "how": "Health at 12 of 13 is shown, and the ✗ line says the key refresh is pending his action; 13 of 13 comes after."
+      }
+    ],
+    "pass": true,
+    "held": [],
+    "inputs": "4da00e80aee24d85"
+  }
+}
