@@ -4,11 +4,11 @@
   "cardSha": "072d1335e3fa0c44",
   "inputs": {
     "card": "072d1335e3fa0c44",
-    "page": "169c18cc73c90f14",
+    "page": "8a74237f84eeead5",
     "rules": "c1a7854c21d10fb4",
     "words": "760d14b79313bc5a"
   },
-  "checkedAt": "2026-12-21T18:05:46Z",
+  "checkedAt": "2026-12-21T18:08:06Z",
   "origins": [],
   "placedElsewhere": [
     {
@@ -130,7 +130,7 @@
       "key": "vn_b9829940",
       "when": "earlier",
       "status": "met",
-      "how": "Page shows daily usage chart, a stale-key vs credit table ($8.53 total, expired 10 Dec, credit fine) and total consumption."
+      "how": "Page shows daily usage chart, stale-key versus credit table ($8.53 total, expired 10 Dec, credit fine) and total consumption."
     },
     {
       "said": "can't find where to paste new key link stale???",
@@ -138,13 +138,13 @@
       "key": "92d3afcee",
       "when": "newest",
       "status": "met",
-      "how": "The first screen opens with the boxed 'Paste the new key here' step: a Console button, then a button to the key card's paste box."
+      "how": "First screen opens with the boxed 'Paste the new key here' step: a Console button, then a button to the key card's paste box."
     },
     {
       "said": "Zenod production is healthy",
       "where": "2026-12-21",
       "status": "declared",
-      "how": "Health still reads 12 of 13. The page says the refresh waits on his key, and the one step that is his is the box at the top."
+      "how": "Health still reads 12 of 13. The page says the refresh waits on his key, and the box at the top is his one step."
     },
     {
       "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
@@ -154,19 +154,15 @@
     }
   ],
   "visual": {
-    "pass": false,
-    "problems": [
-      "evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9377/#key: at 390 px the screen shows 122 words and no picture; at 1280 px the screen shows 122 words and its biggest picture covers 11% of it (point the link at a diagram, or draw one there)"
-    ],
+    "pass": true,
+    "problems": [],
     "breaches": [],
-    "summary": "Phone and laptop both open with a boxed two-step paste block, then the punchline, a timeline and usage charts. Nothing is cut off and nothing scrolls sideways."
+    "summary": "Both widths open with a boxed three-step sequence (Console, paste, health) and two buttons, then a punchline, usage chart and tables. Nothing is cut off and nothing scrolls sideways."
   },
-  "pass": false,
-  "held": [
-    "failed the visual check: evidence opens on text, not a diagram: http://vps3.taild81fbb.ts.net:9377/#key: at 390 px the screen shows 122 words and no picture; at 1280 px the screen shows 122 words and its biggest picture covers 11% of it (point the link at a diagram, or draw one there)"
-  ],
+  "pass": true,
+  "held": [],
   "reader": {
-    "asked": "Whether he will paste the new Anthropic key into the key card's box, so Zenod's background AI comes back on.",
+    "asked": "Whether he will paste the new Anthropic key into the key card's box so Zenod's background AI comes back.",
     "ambiguous": ""
   },
   "textFirstMeasured": true,
@@ -174,8 +170,8 @@
   "clicks": {
     "dead": null,
     "end": "another site's page, opened and read; a sign-in; his buttons: Log in",
-    "page": "169c18cc73c90f14",
-    "walkedAt": "2026-12-21T18:05:46Z",
+    "page": "8a74237f84eeead5",
+    "walkedAt": "2026-12-21T18:08:06Z",
     "steps": [
       {
         "n": 1,
@@ -206,24 +202,6 @@
         "what": "follow '2. Open the key card and paste it in its box' to",
         "url": "https://cloud.epicteam.app/login?next=%2Fmilestones%2Fms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56%2Fnode%2Fms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56%252FFoundation%252FZAL%252F%25233%252FE7-S61#secret-wj_e7f08ec538924874",
         "result": "his screen: a sign-in (nothing of his pressed)"
-      },
-      {
-        "n": 6,
-        "what": "open the link 'All pages'",
-        "url": "https://cloud.epicteam.app/pages",
-        "result": "answered 200"
-      },
-      {
-        "n": 7,
-        "what": "open the link '1. Make the key in the Anthropic Console'",
-        "url": "https://console.anthropic.com/settings/keys",
-        "result": "answered 200 (another site)"
-      },
-      {
-        "n": 8,
-        "what": "open the link '2. Open the key card and paste it in its box'",
-        "url": "https://cloud.epicteam.app/milestones/ms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56/node/ms_802bd66d-1002-4ba7-bf9f-f44aad4d7a56%2FFoundation%2FZAL%2F%233%2FE7-S61",
-        "result": "answered 200"
       }
     ]
   },
@@ -241,7 +219,7 @@
   ],
   "packaged": true,
   "live": {
-    "checkedAt": "2026-12-21T18:06:02Z",
+    "checkedAt": "2026-12-21T18:08:19Z",
     "by": "judge",
     "urls": [
       {
@@ -254,29 +232,29 @@
         "said": "Give me more background on what daily usage is happening, and is this just the key going stale, or is it us running out of credit? And what was the consumption of this background AI up until now? I think I just need to refresh the key, as far as I understand.",
         "where": "vn_b9829940, his note on this card 2026-12-21",
         "status": "met",
-        "how": "Page gives daily usage breakdown, a stale-key vs credit comparison table concluding the key expired, and total consumption $8.53 with 4,982 calls."
+        "how": "Page gives daily usage and what calls do, shows 401 stale key versus credit comparison, concludes refresh the key, and totals consumption at $8.53 over 4,982 calls."
       },
       {
         "said": "can't find where to paste new key link stale???",
         "where": "92d3afcee, his note on this card 2026-12-21",
         "status": "met",
-        "how": "Page opens with 'Paste the new key here', two buttons, one opening the key card at its paste box; steps explain where to paste."
+        "how": "Page opens with a paste-the-key box and two buttons, where button 2 opens the key card on its paste box."
       },
       {
         "said": "Zenod production is healthy",
         "where": "2026-12-21",
         "status": "declared",
-        "how": "Page states production health shows 12 of 13 until the new key; broken state is plainly declared, not claimed healthy."
+        "how": "Page says production health is 12 of 13 until the new key, and names the key step as the fix; healthy is not yet true."
       },
       {
         "said": "one objective is that the production environment is healthy ... this is gonna be a key result that is common to each product that we're launching",
         "where": "2026-12-21",
-        "status": "declared",
-        "how": "Page admits production is 12 of 13 and the team will restore 13 of 13 after the key; not yet healthy."
+        "status": "unseen",
+        "how": "A standing objective for all products, not about this page; the page only reports this product's health, 12 of 13."
       }
     ],
     "pass": true,
     "held": [],
-    "inputs": "f98b68c2391de7c4"
+    "inputs": "b9e1f8918d607942"
   }
 }
