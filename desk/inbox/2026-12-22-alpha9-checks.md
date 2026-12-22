@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Checks: 5 of your checks need you today (one note a day, updated in place)
+about: Checks: 4 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -12,4 +12,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-proof-backup-restore-expires-in-days-02t08`: alert since 2026-11-25 08:21 UTC: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08:06:42Z); checkout closes when it lapses. Renewal: automatic: zenod-readiness-keeper drill. (since 17:45Z)
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 17:45Z)
 - ✓ ~~`alert:zenod-health-page/deploy-path`: alert since 2026-12-22 17:45 UTC: zenod health page: Deploy path: zenod health page: Deploy path is red: no poller line in 30 min~~ (cleared 17:45Z)
-- ✗ `alert:zenod-health-page/alerts`: alert since 2026-12-22 17:46 UTC: zenod health page: Alerts: zenod health page: Alerts: chat and ask_brain answers that fail is red: 1 failed or timed-out answers in the last 15 min, newest 2026-12-21 14:30:31 UTC (2 min ago) (ask_brain_error 1) (since 17:46Z)
+- ✓ ~~`alert:zenod-health-page/alerts`: alert since 2026-12-22 17:46 UTC: zenod health page: Alerts: zenod health page: Alerts: chat and ask_brain answers that fail is red: 1 failed or timed-out answers in the last 15 min, newest 2026-12-21 14:30:31 UTC (2 min ago) (ask_brain_error 1)~~ (cleared 17:46Z)
