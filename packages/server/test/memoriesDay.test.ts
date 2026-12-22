@@ -53,8 +53,8 @@ describe("readMemoriesDay", () => {
     now: () => 1_000_000,
   };
 
-  it("adds every real account, splits it by who saved, leaves test accounts and shared tenants out", () => {
-    const read = readMemoriesDay(options);
+  it("adds every real account, splits it by who saved, leaves test accounts and shared tenants out", async () => {
+    const read = await readMemoriesDay(options);
     expect(read.memoriesSaved24h).toBe(8);
     expect(read.memoriesSaved).toBe(44);
     expect(read.accountsCounted).toBe(4);
@@ -66,8 +66,8 @@ describe("readMemoriesDay", () => {
     expect(Object.values(read.split).reduce((n, g) => n + g.memoriesSaved24h, 0)).toBe(read.memoriesSaved24h);
   });
 
-  it("reads 0, never invents, when nobody saved", () => {
-    const read = readMemoriesDay({ ...options, accounts: () => [account("tester", { fully_discounted: true })], counts: () => ({ memoriesSaved: 0, memoriesSaved24h: 0 }) });
+  it("reads 0, never invents, when nobody saved", async () => {
+    const read = await readMemoriesDay({ ...options, accounts: () => [account("tester", { fully_discounted: true })], counts: () => ({ memoriesSaved: 0, memoriesSaved24h: 0 }) });
     expect(read.memoriesSaved24h).toBe(0);
     expect(read.accountsCounted).toBe(1);
   });
@@ -79,6 +79,18 @@ describe("readMemoriesDay", () => {
     // E40-S151: a tester on an extended free month has no discount left and is still never paying
     expect(groupOf(account("a", { stripe_subscription_id: "s", tester_pass: true }), "real", true)).toBe("tester");
     expect(groupOf(account("a", { stripe_subscription_id: "s", tester_pass: true }), "real", false)).toBe("other");
+  });
+
+  it("serves other work between accounts instead of holding the server for the whole pass", async () => {
+    const order: string[] = [];
+    const read = readMemoriesDay({ ...options, counts: (tenantId) => {
+      if (!order.length) setImmediate(() => order.push("a user's request"));
+      order.push(tenantId);
+      return { memoriesSaved: 0, memoriesSaved24h: 0 };
+    } });
+    await read;
+    expect(order.indexOf("a user's request")).toBe(1);
+    expect(order.length).toBeGreaterThan(2);
   });
 
   it("answers only the ops token, with counts and no address or id", async () => {
