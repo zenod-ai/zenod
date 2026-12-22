@@ -16,7 +16,7 @@ import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import type { Hono } from "hono";
 import type { HttpBindings } from "@hono/node-server";
-import type { CustomerAccount } from "./customerAccounts.js";
+import { onTesterPass, type CustomerAccount } from "./customerAccounts.js";
 import { isTestAccount } from "./publicCounts.js";
 import { bearerMatches, normalizeTesterEmail, type TesterRecord } from "./testerFlow.js";
 
@@ -297,7 +297,7 @@ export async function listApplicants(sources: ApplicantSources, nowMs: number, s
   for (const account of finished) {
     if (matched.has(account.account_id) || comped.has(account.account_id)) continue;
     const email = (account.stripe_email ?? "").trim().toLowerCase();
-    const onTesterCode = Boolean(account.fully_discounted && account.free_until) || (email !== "" && acceptedEmails.has(email));
+    const onTesterCode = onTesterPass(account) || (email !== "" && acceptedEmails.has(email));
     if (!onTesterCode) continue;
     const test = isTestAccount(account, testAccounts, isTest);
     other.push({

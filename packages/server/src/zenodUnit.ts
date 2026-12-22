@@ -1,4 +1,4 @@
-import { CONTACT_FROM_SIGNIN } from "./customerAccounts.js";
+import { CONTACT_FROM_SIGNIN, onTesterPass } from "./customerAccounts.js";
 import { applicationNameByCode, CONTACT_FROM_GITHUB, CONTACT_FROM_GOOGLE, mountTesterFactsRoute, NAME_FROM_GOOGLE, personFacts, signinNameFromDisplay, type ApplicationRecord, type PersonFacts } from "./testerFacts.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { eventLoopHealth } from "./eventLoopHealth.js";
@@ -1457,6 +1457,9 @@ export function createZenodUnit(options: CreateZenodUnitOptions) {
         return (testerFlow?.snapshot().testers ?? []).some((tester) => tester.status === "accepted"
           && (tester.redeemedBy === account.account_id || (email !== "" && tester.email.toLowerCase() === email)));
       };
+      // E40-S151: who counts as a tester in the reads below. A tester on an extended free month has no discount left, so
+      // isTester alone misses them; it stays as it is because the tester mails choose their readers with it.
+      const countsAsTester = (account: CustomerAccount) => onTesterPass(account) || isTester(account);
       const isTest = (account: CustomerAccount) => {
         const email = accountEmail(account);
         return Boolean(email && onboardingMarks.isTest(email));
@@ -1557,6 +1560,7 @@ export function createZenodUnit(options: CreateZenodUnitOptions) {
       mountTesterProgressRoute(app, {
         isOps: (c) => bearerMatches(c.req.header("authorization"), env.ZENOD_TESTER_OPS_TOKEN),
         ...testerSetups,
+        isTester: countsAsTester,
         counts: (tenantId, sinceMs) => tenantJobCounts(join(storage.dataDir, tenantId, "tasks.sqlite"), tenantId, sinceMs),
         seenAt: (userId) => testerLastSeen.seenAt(userId),
         seenSince: () => testerLastSeen.since(),
@@ -1583,7 +1587,7 @@ export function createZenodUnit(options: CreateZenodUnitOptions) {
           const email = accountEmail(account);
           return email ? onboardingMarks.kind(email) : "real";
         },
-        isTester,
+        isTester: countsAsTester,
         counts: (tenantId, sinceMs) => tenantJobCounts(join(storage.dataDir, tenantId, "tasks.sqlite"), tenantId, sinceMs),
       });
       // E7-S9: each tester's own voice feedback link, made on the team console by a vps3 timer and kept here; the app

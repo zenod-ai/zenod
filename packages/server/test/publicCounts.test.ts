@@ -62,6 +62,19 @@ it("counts applications, accepted, signed up, active testers and paying customer
   });
 });
 
+it("a tester on an extended free month still counts as a tester, never as paying (E40-S151)", () => {
+  // the coupon is used up by the renewal: no discount left, only the subscription's tester mark
+  const extended = { fully_discounted: false, free_until: null, tester_pass: true };
+  const read = (accounts: CustomerAccount[]) => funnelCounts(sources({
+    accounts: () => accounts, testers: () => [], isTest: (contact) => contact.endsWith("@alpha9.io"),
+  }), NOW);
+  expect(read([account("t1", extended), account("t2", extended), account("ours", { ...extended, stripe_email: "operations+t7@alpha9.io" })]))
+    .toMatchObject({ signed_up: 2, active_testers: 1, paying_customers: 0, test_signups: 1 });
+  // who pays (no mark) is paying; free forever counts nowhere even when marked
+  expect(read([account("payer", { tester_pass: false })])).toMatchObject({ signed_up: 0, paying_customers: 1 });
+  expect(read([account("friend", { fully_discounted: true, tester_pass: true })])).toMatchObject({ signed_up: 0, paying_customers: 0 });
+});
+
 it("leaves our own test accounts on a tester code out of signed_up and active testers (E26-S21 iteration 2)", () => {
   const base = sources();
   const counts = funnelCounts(sources({

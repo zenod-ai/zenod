@@ -76,6 +76,9 @@ describe("readMemoriesDay", () => {
     expect(groupOf(account("a", { fully_discounted: true }), "team", true)).toBe("team");
     expect(groupOf(account("a", { stripe_subscription_id: "s" }), "real", false)).toBe("paying");
     expect(groupOf(account("a", { stripe_subscription_id: "s", subscription_status: "canceled" }), "real", false)).toBe("other");
+    // E40-S151: a tester on an extended free month has no discount left and is still never paying
+    expect(groupOf(account("a", { stripe_subscription_id: "s", tester_pass: true }), "real", true)).toBe("tester");
+    expect(groupOf(account("a", { stripe_subscription_id: "s", tester_pass: true }), "real", false)).toBe("other");
   });
 
   it("answers only the ops token, with counts and no address or id", async () => {
