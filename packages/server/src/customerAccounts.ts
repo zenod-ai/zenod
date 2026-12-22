@@ -17,6 +17,14 @@ export const CONTACT_FROM_GOOGLE = "the address of their Google sign-in";
 export const CONTACT_FROM_GITHUB = "the address of their GitHub sign-in";
 export const CONTACT_FROM_SIGNIN = "the address they signed in to Zenod with";
 
+/**
+ * E40-S151: on a tester's free pass, for every count of testers and paying customers. A 100% code that ends is one;
+ * a code free forever (team, friends) is not; with no discount left, the subscription's tester mark says it.
+ */
+export function onTesterPass(account: Pick<CustomerAccount, "fully_discounted" | "free_until" | "tester_pass">): boolean {
+  return account.fully_discounted ? Boolean(account.free_until) : account.tester_pass === true;
+}
+
 export interface CustomerAccount {
   session_id: string;
   account_id: string;
@@ -36,6 +44,12 @@ export interface CustomerAccount {
   fully_discounted?: boolean;
   /** Last day the full discount is known to cover; null when open-ended or not discounted. */
   free_until?: string | null;
+  /**
+   * E40-S151: the current subscription carries the tester mark (isTesterSubscription). The tester coupon is used up
+   * once an extended free month renews, so the discount alone cannot say who is a tester. Refreshed on every
+   * subscription read; a tester who later pays holds a new subscription without the mark.
+   */
+  tester_pass?: boolean;
   github_id: number | null;
   github_login: string | null;
   github_email: string | null;

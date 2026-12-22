@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { Hono } from "hono";
 import type { HttpBindings } from "@hono/node-server";
-import type { CustomerAccount } from "./customerAccounts.js";
+import { onTesterPass, type CustomerAccount } from "./customerAccounts.js";
 import { TESTER_APPLICATIONS_FILE } from "./testerApplications.js";
 import { cleanApplicantSource } from "./testerApplicants.js";
 import { normalizeTesterEmail, type TesterRecord } from "./testerFlow.js";
@@ -74,7 +74,7 @@ export const COUNT_DEFINITIONS: Record<keyof FunnelCounts | "by_source", string>
   accepted: "applicants given a tester place, our own tests left out",
   signed_up: "testers who finished the free checkout and have an account, our own test accounts left out",
   active_testers: `testers on their free month with at least one save in the last ${ACTIVE_DAYS} days`,
-  paying_customers: "accounts on a live subscription that pays (not free, not comped)",
+  paying_customers: "accounts on a live subscription that pays (not free, not comped, not a tester on an extended free month)",
   whatsapp_replied: "testers who got at least one Saved reply over WhatsApp from the production number (a finished WhatsApp save), our own test accounts left out",
   feedback_recorded: "testers who filed at least one voice feedback note through their own feedback link (one link per person, the team's voice-feedback service), our own test accounts left out",
   over_cap: `signed-up testers whose AI spend this UTC month is above their monthly cap and who spent something in the last ${ACTIVE_DAYS} days, our own test accounts left out (the target is 0; 0 too in a week when no tester spent anything)`,
@@ -189,7 +189,7 @@ function countAll(sources: CountSources, nowMs: number): { counts: FunnelCounts;
     // A tester's code is a 100%-off coupon for a limited time (a free month); team and friends codes are
     // free forever (free_until null) and count nowhere here.
     const email = account.stripe_email?.toLowerCase() ?? "";
-    const tester = Boolean(account.fully_discounted && account.free_until) || (email !== "" && acceptedEmails.has(email));
+    const tester = onTesterPass(account) || (email !== "" && acceptedEmails.has(email));
     // E26-S21 iteration 2: our own test accounts (the T7 rehearsal on a tester code) count apart, as their
     // applications already do; before this, signed_up showed 2 for 1 real applicant.
     if (tester && isTestAccount(account, testAccounts, isTest)) {
@@ -211,7 +211,8 @@ function countAll(sources: CountSources, nowMs: number): { counts: FunnelCounts;
       if (testerOverCap(sources, account.tenant_id, nowMs)) overCap += 1;
     }
     if (!live(account)) continue;
-    if (!account.fully_discounted) {
+    // E40-S151: an extended free month has no discount left but bills nothing; it is a tester, never paying.
+    if (!account.fully_discounted && !onTesterPass(account)) {
       paying += 1;
     } else if (tester && account.tenant_id && sources.savesSince(account.tenant_id, since) > 0) {
       activeTesters += 1;

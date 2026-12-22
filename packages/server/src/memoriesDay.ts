@@ -1,6 +1,6 @@
 import type { HttpBindings } from "@hono/node-server";
 import type { Context, Hono } from "hono";
-import type { CustomerAccount } from "./customerAccounts.js";
+import { onTesterPass, type CustomerAccount } from "./customerAccounts.js";
 import type { AccountKind } from "./testerMarks.js";
 import type { TenantJobCounts } from "./testerProgress.js";
 
@@ -47,9 +47,9 @@ export interface MemoriesDayRead {
   testAccountsLeftOut: number;
 }
 
-/** A paid subscription of someone who is not on a free pass (testers hold a fully discounted one). */
+/** A paid subscription of someone who is not on a free pass (a full discount, or a tester's extended month). */
 function isPaying(account: CustomerAccount): boolean {
-  return Boolean(account.stripe_subscription_id) && !account.fully_discounted
+  return Boolean(account.stripe_subscription_id) && !account.fully_discounted && !onTesterPass(account)
     && (account.subscription_status === "active" || account.subscription_status === "past_due" || account.subscription_status === "paused");
 }
 

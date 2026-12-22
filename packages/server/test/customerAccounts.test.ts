@@ -221,4 +221,19 @@ describe("customer account persistence", () => {
       current_period_end: new Date(1_800_000_000 * 1000).toISOString(),
     });
   });
+
+  it("keeps the subscription's tester mark once the coupon is used up, and drops it on a new paid subscription (E40-S151)", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "zenod-accounts-"));
+    tempDirs.push(dir);
+    const accounts = new CustomerAccountStore(dir);
+    accounts.upsert("cs_tester", { account_id: "github-43", github_id: 43, github_login: "tester", subscription_status: "active" });
+    const event = (id: string, metadata: Record<string, string>) => applyCustomerSubscriptionEvent(accounts, {
+      id, customer: "cus_t", metadata: { account_id: "github-43", ...metadata }, status: "active", cancel_at_period_end: false,
+      discounts: [], current_period_start: 1_768_003_200, current_period_end: 1_800_000_000,
+    } as unknown as Stripe.Subscription);
+
+    expect(event("sub_free", { zenod_tester: "1", zenod_tester_month_end: "extended_by_us" }))
+      .toMatchObject({ fully_discounted: false, free_until: null, tester_pass: true });
+    expect(event("sub_paid", {})).toMatchObject({ stripe_subscription_id: "sub_paid", tester_pass: false });
+  });
 });

@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { CONTACT_FROM_SIGNIN, CustomerAccountStore, customerAccountIdForUser, type CustomerAccount } from "./customerAccounts.js";
 import { customerUserId } from "./customerIdentity.js";
+import { isTesterSubscription } from "./testerMonthEnd.js";
 
 // Checkout behavior is transplanted from zenod-ai/cloud services/webhook/src/server.ts
 // @ 6bdb318. The old queue/provisioner call is represented only by
@@ -359,6 +360,7 @@ export function applyCustomerSubscriptionEvent(
     stripe_customer_id: stripeObjectId(subscription.customer),
     cancel_at_period_end: subscription.cancel_at_period_end,
     ...subscriptionFreePeriod(subscription),
+    tester_pass: isTesterSubscription(subscription),
     current_period_start: subscription.current_period_start
       ? new Date(subscription.current_period_start * 1000).toISOString()
       : null,
