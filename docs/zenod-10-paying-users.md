@@ -47,6 +47,7 @@ Verified at: 2026-11-16
 
 | Date | Status | Decision | Why | Evidence | Revisit when |
 |---|---|---|---|---|---|
+| 2026-12-23 | decided by the overseeing delivery manager (agent_team E10-S247) | The Zenod launch manager (objective zenod-launch, assignment as_5eba52d0) looks after draft row E27-S1 | This objective was retired on 22 Nov, so its Delivery Manager (as_8a96e231, never ran) is switched off: "we can't have personas running not linked to an objective on the UX" (Jordi, 22 Dec, agent_team ch_1846fc73). The row stays a draft | agent_team docs/evidence/e10-s247/assignments-after.md | paying users becomes its own objective again |
 | 2026-11-16 | accepted | Paying users is its own objective, Zenod: 10 paying users, with Jordi's target 10 by 31 Dec | Jordi vn_15aa4467: "For me, paying users, that's a key result that doesn't belong to this objective."; he started agent_team E40-S66 when closing E40-S62 | agent_team E40-S66 | he changes the target |
 
 ## Operating Learnings
