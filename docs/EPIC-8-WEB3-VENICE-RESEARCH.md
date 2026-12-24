@@ -53,10 +53,10 @@ Steps: each is independently testable and closes only with evidence.
 
 | Issue | Role | Owner / Assignment | Title | Status | Depends On | PR/Branch | Base | Latest Evidence | Last Verified | Next Action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T1 | Ticket worker | unassigned | Privacy-surface audit (read-only): per-hop who-sees-what, hosted vault ownership, OpenRouter ZDR settings | draft | E8-A3 | none | main | none | 2026-11-01 | dispatch on ready |
-| T2 | Ticket worker | unassigned | Venice spike: memory-eval on Venice Private model(s), cost/tenant, change list (aisdk base URL, metering, transcription, catalog) | draft | E8-A3; Venice API key (`secret find venice`) | none | main | none | 2026-11-01 | dispatch on ready |
-| T3 | Ticket worker | unassigned | Rails survey: Stripe stablecoin acceptance, SIWE + Telegram path, BYO Venice key vs D30 | draft | T1 | none | main | none | 2026-11-01 | after T1 |
-| T4 | Manager | unassigned | Video claims sheet + script | draft | E8-A1, T1 | none | main | none | 2026-11-01 | after E8-A1 |
+| T25 | Ticket worker | unassigned | Privacy-surface audit (read-only): per-hop who-sees-what, hosted vault ownership, OpenRouter ZDR settings | draft | E8-A3 | none | main | none | 2026-11-01 | dispatch on ready |
+| T27 | Ticket worker | unassigned | Venice spike: memory-eval on Venice Private model(s), cost/tenant, change list (aisdk base URL, metering, transcription, catalog) | draft | E8-A3; Venice API key (`secret find venice`) | none | main | none | 2026-11-01 | dispatch on ready |
+| T29 | Ticket worker | unassigned | Rails survey: Stripe stablecoin acceptance, SIWE + Telegram path, BYO Venice key vs D30 | draft | T1 | none | main | none | 2026-11-01 | after T1 |
+| T30 | Manager | unassigned | Video claims sheet + script | draft | E8-A1, T1 | none | main | none | 2026-11-01 | after E8-A1 |
 
 ## Decisions
 
