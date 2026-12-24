@@ -1,0 +1,24 @@
+{
+  "row": "T28",
+  "kind": "close",
+  "checkedAt": "2026-12-24T02:35:18Z",
+  "origins": [],
+  "by": "card_qc.py --close (console judge)",
+  "words": [
+    {
+      "said": "a welcome email after checkout: follow-up of T1",
+      "where": "the row's ask (no quote of his found)",
+      "status": "met",
+      "how": "Folded into E26-S33: live welcome email at sign-up (PR #1687, live 04ec365, Tester 1 got it once). T2 stays off; WhatsApp-linking line and paying non-tester welcome are followups."
+    }
+  ],
+  "pass": true,
+  "held": [],
+  "live": {
+    "checkedAt": "2026-12-24T02:35:18Z",
+    "skipped": "the row names no live link",
+    "pass": null,
+    "held": [],
+    "nothingToOpen": "done (folded into E26-S33)"
+  }
+}
