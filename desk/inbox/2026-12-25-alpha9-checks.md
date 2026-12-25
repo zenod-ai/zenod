@@ -1,6 +1,6 @@
 ---
 from: alpha9
-about: Checks: 4 of your checks need you today (one note a day, updated in place)
+about: Checks: 5 of your checks need you today (one note a day, updated in place)
 reply-to: AlfaBlok/epic-team
 status: open
 daily: checks
@@ -12,3 +12,4 @@ Your checks that need you today: one note a day from alpha9, updated in place (E
 - ✗ `alert:zenod-readiness-proof-backup-restore-expires-in-days-02t08`: alert since 2026-11-25 08:21 UTC: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08: zenod readiness proof backup_restore expires in 7.0 days (2026-12-02T08:06:42Z); checkout closes when it lapses. Renewal: automatic: zenod-readiness-keeper drill. (since 06:17Z)
 - ✗ `alert:zenod-readiness-endpoint-unreachable-cannot-tell-whether-che`: alert since 2026-11-27 16:19 UTC: zenod readiness endpoint unreachable; cannot tell whether checkout is open.: zenod readiness endpoint unreachable (HTTP 404 from cloud.zenod.dev/api/public/production-readiness); cannot tell whether checkout is open. (since 06:17Z)
 - ✗ `alert:zenod-readiness-proof-backup-restore-expires-in-days-27t03`: alert since 2026-12-22 17:45 UTC: zenod readiness proof backup_restore expires in 6.0 days (2026-12-27T03: zenod readiness proof backup_restore expires in 6.0 days (2026-12-27T03:53:01Z); checkout closes when it lapses. Renewal: automatic: zenod-readiness-keeper drill. (since 06:17Z)
+- ✗ `alert:zenod-watchdog/zenod-s-whatsapp`: alert since 2026-12-25 07:12 UTC: zenod watchdog: Zenod's WhatsApp: zenod watchdog: Zenod's WhatsApp is down: not receiving for 16 min, since 06:54 UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed. (since 07:12Z)
