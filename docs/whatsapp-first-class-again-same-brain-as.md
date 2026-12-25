@@ -30,14 +30,14 @@ Goal sentence: WhatsApp answers with the cloud chat's brain: it saves, answers o
 
 Owner: Delivery Manager (Zenod launch)
 Status: active
-Last attempted: 2026-12-20T14:58Z DM roll-up (run_248c34be): E20-A14 in review: Phylax keeps retrying after handshake timeouts instead of going terminal, and a 15-minute outage emails Jordi (and again when back), after the 14 Dec outage 04:03-11:34Z lost one note (#1798, Phylax c53b63c9) ; A13 done: the line counts itself daily, one 14 Dec outage on the count ; A12 superseded (folded into agent_team E6-S304) ; A11 done (1 Dec 405 fix)
-Result: Phylax c53b63c9 healthy and connected; every note that reached Zenod since 1 Dec was filed; the one lost note (14 Dec 11:15) never reached it
+Last attempted: 2026-12-25T08:09Z read-only diagnosis of the 25 Dec outage, asked by Jordi: WhatsApp closed the session as logged out (401) at 06:52:25Z; this is not the 14 Dec network case, so the code correctly stopped retrying
+Result: WhatsApp is DOWN since 2026-12-25 06:52Z and will not return by itself; Phylax c53b63c9 itself runs. Found in the code, not yet run: (1) `pair()` does nothing after a logout, because `start()` returns while `terminalReason` is set and only `disconnect()`/`resetSession()` clear it, and the /admin page has no reset button; (2) the outage mail says "keeps reconnecting by itself", which is false for a logout; (3) the logout branch writes no log line, so why WhatsApp logged it out is unknown
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
-Waiting on: nobody blocks: card E20-A14 sits in review
+Waiting on: Jordi: reset the session and scan a new QR with the phone that holds the Zenod number
 Approved work: L-6 mandate (vn_14cb0d46)
-Next action: the next real outage proves the two emails reach him ; A3 and A7 are read on first use
+Next action: re-link the line (reset, Pair, scan) ; then fix (1) to (3) as one new row. A same-image restart is not expected to help: the stored session is the one WhatsApp refused
 Source revision: main `c53b63c9`; Phylax `c53b63c` live (2026-12-20 13:00Z, E20-A14)
-Verified at: 2026-12-20T14:58Z (phylax.zenod.dev/api/health c53b63c9 connected; rows A11 to E20-A14 read)
+Verified at: 2026-12-25T08:09Z (phylax.zenod.dev/api/health: terminal, operatorActionRequired true, "WhatsApp logged out")
 
 ## Waiting on
 - [answered EPIC-20-A3 2026-12-01 @Delivery-Manager] Zenod on WhatsApp is down since 1 Dec 00:17 UTC — update 00:57 UTC (A11): fixed and back up; WhatsApp had refused Zenod's line because it announced an outdated WhatsApp Web version; Zenod now reads the current version from WhatsApp itself; same session, no re-link; nothing you sent was lost (your last note, 30 Nov 21:03 UTC, is filed; the team sent you nothing during the 40 minutes) ([evidence](evidence/e20-a11-2026-12-01.md)) — first answer: Zenod itself is up, but WhatsApp has refused Zenod's WhatsApp line (Phylax) since 00:17 UTC with error 405; a restart at 00:26 did not fix it, so a fix is being built now (row A11); your last note that reached Zenod was 30 Nov 21:03 UTC, so notes sent after 00:17 have not arrived — why: you asked "Zenod seems down on WhatsApp can you diagnose?" — rollback: none needed, nothing was changed beyond one restart — about: Zenod on WhatsApp is down — proof: your WhatsApp voice notes of 1 Dec 11:25 and 12:37 UTC reached your Log
