@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -91,8 +91,60 @@ describe("dedicated Phylax shells", () => {
     expect(
       container.querySelector("[data-owner-surface='true']"),
     ).not.toBeNull();
-    expect(screen.getByRole("button", { name: /Re-pair/i })).not.toBeNull();
+    expect(screen.getByRole("button", { name: /Pair number/i })).not.toBeNull();
     expect(screen.getByText("No metered tenant periods yet.")).not.toBeNull();
+  });
+
+  function stubOperatorFetch(whatsapp: () => Record<string, unknown>) {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const path = String(input);
+      const json = (body: unknown) =>
+        Promise.resolve(new Response(JSON.stringify(body), { status: 200 }));
+      if (path.endsWith("/api/whatsapp/status")) return json(whatsapp());
+      if (path.endsWith("/api/telegram/status")) {
+        return json({ state: "connected", botUsername: "phylax", lastActivity: null, lastError: null });
+      }
+      if (path.endsWith("/api/phylax/admin/metering")) return json({ tenants: [] });
+      return Promise.resolve(new Response(null, { status: 404 }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+
+  it("says WhatsApp logged out and offers Pair number", async () => {
+    stubOperatorFetch(() => ({
+      state: "error",
+      linkedNumber: null,
+      qr: null,
+      lastActivity: null,
+      lastError: "WhatsApp logged out. Reset the session and pair again.",
+      receivePath: { terminalKind: "logged_out" },
+    }));
+    render(<PhylaxOperatorShell />);
+    expect(await screen.findByText("WhatsApp logged out, pair again.")).not.toBeNull();
+    expect(screen.getByRole("button", { name: /Pair number/i })).not.toBeNull();
+  });
+
+  it("follows the rotating QR by itself while pairing and tells what to do on the phone", async () => {
+    let qr = "qr-one";
+    const fetchMock = stubOperatorFetch(() => ({
+      state: "pairing",
+      linkedNumber: null,
+      qr,
+      lastActivity: null,
+      lastError: null,
+    }));
+    render(<PhylaxOperatorShell />);
+    expect(await screen.findByText(/Linked devices, Link a device/)).not.toBeNull();
+    expect(screen.getByText(/changes every few seconds/)).not.toBeNull();
+    const statusCalls = () =>
+      fetchMock.mock.calls.filter(([input]) => String(input).endsWith("/api/whatsapp/status")).length;
+    const before = statusCalls();
+    qr = "qr-two";
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 3200));
+    });
+    expect(statusCalls()).toBeGreaterThan(before);
   });
 
   it("does not render the operator shell on a product route", async () => {

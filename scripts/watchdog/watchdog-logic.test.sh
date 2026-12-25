@@ -230,6 +230,23 @@ CF_MAIL="$M/cf_mail.py"; JORDI_MAIL_ON=1; MAIL_TEST=""
 down="$(wa_down_mail 04:03 15)"
 check "down mail subject names the row and the time" "[E20-A14] Zenod's WhatsApp is down since 04:03 UTC" "${down%%$'\t'*}"
 check "down mail says it waits and a second mail comes" 1 "$(printf '%s' "${down#*$'\t'}" | grep -c 'one more mail the moment it is back')"
+# E15-S50: a logged-out line is said honestly; a retryable outage keeps the old text
+TERM='{"status":"ok","channels":{"whatsapp":{"state":"error","receivePath":{"status":"terminal","operatorActionRequired":true,"restartable":false,"terminalKind":"logged_out","reason":"WhatsApp logged out. Reset the session and pair again."}}}}'
+check "terminal + operator action + logged_out: logged_out" logged_out "$(echo "$TERM" | wa_terminal_kind)"
+check "terminal without terminalKind but a logout reason: logged_out (older Phylax)" logged_out \
+  "$(echo '{"channels":{"whatsapp":{"receivePath":{"status":"terminal","operatorActionRequired":true,"reason":"WhatsApp logged out. Reset the session and pair again."}}}}' | wa_terminal_kind)"
+check "terminal for another reason: terminal" terminal \
+  "$(echo '{"channels":{"whatsapp":{"receivePath":{"status":"terminal","operatorActionRequired":true,"terminalKind":"bad_session","reason":"WhatsApp session is invalid."}}}}' | wa_terminal_kind)"
+check "degraded (retrying) line: nothing" "" \
+  "$(echo '{"channels":{"whatsapp":{"receivePath":{"status":"degraded","operatorActionRequired":false,"restartable":true}}}}' | wa_terminal_kind)"
+check "old Phylax without receivePath: nothing" "" "$(echo '{"status":"ok","channels":{"whatsapp":{"state":"closed"}}}' | wa_terminal_kind)"
+check "not JSON: nothing" "" "$(echo 'bad gateway' | wa_terminal_kind)"
+lo="$(wa_down_mail 06:52 20 logged_out)"
+check "logged-out mail says WhatsApp logged Zenod out" 1 "$(printf '%s' "$lo" | grep -c 'WhatsApp logged Zenod')"
+check "logged-out mail says it will NOT come back by itself" 1 "$(printf '%s' "$lo" | grep -c 'will NOT come back by itself')"
+check "logged-out mail names the admin page and the sign-in" 1 "$(printf '%s' "$lo" | grep -c 'phylax.zenod.dev/admin.*cloud.zenod.dev/auth/github/start')"
+check "logged-out mail never says it keeps reconnecting" 0 "$(printf '%s' "$lo" | grep -c 'keeps reconnecting')"
+check "a retryable outage keeps the old text" 1 "$(printf '%s' "$(wa_down_mail 04:03 15 "")" | grep -c 'keeps reconnecting by itself')"
 back="$(wa_back_mail 04:03 11:32)"
 check "back mail subject" "[E20-A14] Zenod's WhatsApp is back (down 04:03 to 11:32 UTC)" "${back%%$'\t'*}"
 jordi_mail "$down" >/dev/null; check "jordi_mail sends once" 1 "$(wc -l < "$M/calls")"

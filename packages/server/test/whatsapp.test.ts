@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { DatabaseSync } from "node:sqlite";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -829,6 +829,111 @@ describe("WhatsApp lifecycle", () => {
         status: "disabled",
         outageSince: null,
       });
+    } finally {
+      await runtime.close();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("pair() after a WhatsApp logout clears the dead session and reaches pairing with a QR (E15-S50)", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "zenod-whatsapp-pair-after-logout-"));
+    const runtime = new Runtime(dir);
+    const sockets = [new FakeSocket(), new FakeSocket()];
+    let created = 0;
+    const sessionDir = join(dir, "whatsapp", "session");
+    const gateway = new WhatsAppGateway({
+      dataDir: join(dir, "whatsapp"),
+      settings: runtime.settings,
+      store: runtime.whatsappStore,
+      getEngine: async () => fakeEngine([]),
+      socketFactory: async () => sockets[created++]!,
+    });
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      runtime.settings.setWhatsAppSettings({ enabled: true });
+      await mkdir(sessionDir, { recursive: true });
+      await writeFile(join(sessionDir, "creds.json"), "{}");
+      await gateway.start();
+      sockets[0]!.emitter.emit("connection.update", { connection: "open" });
+      sockets[0]!.emitter.emit("connection.update", {
+        connection: "close",
+        lastDisconnect: {
+          error: Object.assign(new Error("Connection Failure"), {
+            output: { statusCode: 401, payload: { statusCode: 401, error: "Unauthorized", message: "Connection Failure" } },
+            data: { tag: "stream:error", attrs: { code: "401" }, content: [{ tag: "conflict", attrs: { type: "device_removed" } }] },
+          }),
+        },
+      });
+      await vi.waitFor(() => expect(gateway.status().receivePath.status).toBe("terminal"));
+      expect(gateway.status().receivePath.terminalKind).toBe("logged_out");
+
+      const logged = info.mock.calls
+        .filter(([tag]) => tag === "[whatsapp][health]")
+        .map(([, json]) => JSON.parse(String(json)) as Record<string, unknown>)
+        .find((line) => line.event === "logged_out");
+      expect(logged).toMatchObject({
+        statusCode: 401,
+        linkedLast4: "0000",
+        message: "Connection Failure",
+      });
+      expect(String(logged?.payload)).toContain("Unauthorized");
+      expect(String(logged?.data)).toContain("device_removed");
+      expect(typeof logged?.sinceConnectedMs).toBe("number");
+      expect(JSON.stringify(logged)).not.toContain("34600000000");
+      expect(warn.mock.calls.some(([line]) => String(line).startsWith("[ops-alert] whatsapp logged_out"))).toBe(true);
+
+      // start() alone stays down; pair() is what recovers.
+      await gateway.start();
+      expect(created).toBe(1);
+      await gateway.pair();
+      expect(created).toBe(2);
+      await expect(stat(join(sessionDir, "creds.json"))).rejects.toThrow();
+      expect(runtime.settings.getRaw("whatsapp_linked_jid") || null).toBeNull();
+      sockets[1]!.emitter.emit("connection.update", { qr: "2@fresh-qr" });
+      await vi.waitFor(() => expect(gateway.status().state).toBe("pairing"));
+      expect(gateway.status()).toMatchObject({
+        qr: "2@fresh-qr",
+        receivePath: { status: "starting", phase: "pairing", terminalKind: null, operatorActionRequired: true },
+      });
+      await gateway.disconnect();
+    } finally {
+      info.mockRestore();
+      warn.mockRestore();
+      await runtime.close();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("pair() on a healthy connected session does not wipe the stored session (E15-S50)", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "zenod-whatsapp-pair-healthy-"));
+    const runtime = new Runtime(dir);
+    const sockets = [new FakeSocket(), new FakeSocket(), new FakeSocket()];
+    let created = 0;
+    const sessionDir = join(dir, "whatsapp", "session");
+    const gateway = new WhatsAppGateway({
+      dataDir: join(dir, "whatsapp"),
+      settings: runtime.settings,
+      store: runtime.whatsappStore,
+      getEngine: async () => fakeEngine([]),
+      socketFactory: async () => sockets[created++]!,
+    });
+    try {
+      runtime.settings.setWhatsAppSettings({ enabled: true });
+      await mkdir(sessionDir, { recursive: true });
+      await writeFile(join(sessionDir, "creds.json"), "{}");
+      await gateway.start();
+      sockets[0]!.emitter.emit("connection.update", { connection: "open" });
+      expect(gateway.status().state).toBe("connected");
+      await gateway.pair();
+      expect((await stat(join(sessionDir, "creds.json"))).isFile()).toBe(true);
+      expect(runtime.settings.getRaw("whatsapp_linked_jid")).toBe("34600000000:1@s.whatsapp.net");
+      expect(created).toBe(2);
+      // Only an explicit reset drops a valid session.
+      await gateway.pair({ reset: true });
+      expect(created).toBe(3);
+      await expect(stat(join(sessionDir, "creds.json"))).rejects.toThrow();
+      await gateway.disconnect();
     } finally {
       await runtime.close();
       await rm(dir, { recursive: true, force: true });

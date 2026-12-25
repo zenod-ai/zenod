@@ -110,6 +110,8 @@ export interface WhatsAppReceivePathHealth {
   lastTransitionAt: number;
   lastConnectedAt: number | null;
   reason: string | null;
+  /** Why the line is terminal: "logged_out" = WhatsApp closed the session (401), "bad_session" = invalid session. */
+  terminalKind: "logged_out" | "bad_session" | null;
 }
 
 export interface WhatsAppDiagnostics {
@@ -747,6 +749,7 @@ export class WhatsAppGateway {
   private outageSince: number | null = null;
   private nextRetryAt: number | null = null;
   private terminalReason: string | null = null;
+  private terminalKind: "logged_out" | "bad_session" | null = null;
   private lastUpsertAt: number | null = null;
   private lastUpsertType: string | null = null;
   private lastUpsertMessageCount = 0;
@@ -936,6 +939,7 @@ export class WhatsAppGateway {
             ? this.lastError ?? "Managed WhatsApp provider reports an error"
             : null
           : this.terminalReason ?? (receiveStatus === "degraded" ? this.lastError : null),
+        terminalKind: settings.providerMode === "cloud" || !this.terminalReason ? null : this.terminalKind,
       },
       diagnostics: {
         lastUpsertAt: this.lastUpsertAt,
@@ -1026,12 +1030,19 @@ export class WhatsAppGateway {
     }
   }
 
-  async pair(): Promise<void> {
+  /**
+   * Start pairing. From a terminal line (WhatsApp logged us out, or the session is invalid) the dead session is
+   * cleared first, so a fresh QR can be issued; a live session is only dropped when the caller passes `reset`.
+   */
+  async pair(options: { reset?: boolean } = {}): Promise<void> {
     this.options.settings.setWhatsAppSettings({ enabled: true });
     if (this.options.settings.whatsappSettings().providerMode !== "self_host_dev") {
       throw new Error("WhatsApp QR pairing is available only in self_host_dev mode");
     }
-    if (this.socket) {
+    if (options.reset || this.lifecyclePhase === "terminal" || this.terminalReason) {
+      await this.disconnect({ keepEnabled: true });
+      await this.clearStoredSession();
+    } else if (this.socket) {
       await this.disconnect({ keepEnabled: true });
     }
     await this.start();
@@ -1055,6 +1066,7 @@ export class WhatsAppGateway {
     this.qr = null;
     this.state = "disconnected";
     this.terminalReason = null;
+    this.terminalKind = null;
     this.transition("idle");
     await this.startInFlight?.catch(() => undefined);
     try {
@@ -1066,6 +1078,12 @@ export class WhatsAppGateway {
 
   async resetSession(): Promise<void> {
     await this.disconnect();
+    await this.clearStoredSession();
+  }
+
+  private async clearStoredSession(): Promise<void> {
+    // Let a close handler still running for the dead socket finish, so it cannot rewrite the files we remove.
+    await this.connectionCloseInFlight?.catch(() => undefined);
     await rm(this.sessionDir, { recursive: true, force: true });
     this.options.settings.setRaw("whatsapp_linked_jid", "");
   }
@@ -1202,6 +1220,32 @@ export class WhatsAppGateway {
    */
   private logHealthEvent(event: string, extra: Record<string, unknown> = {}): void {
     console.info("[whatsapp][health]", JSON.stringify({ event, state: this.state, ts: Date.now(), ...extra }));
+  }
+
+  /**
+   * EPIC-20 E15-S50: WhatsApp closed the session as logged out (401). One structured line says what WhatsApp sent
+   * (Boom payload, stream-error data), how long the link had been up, and the last 4 digits of the number only.
+   */
+  private logLoggedOut(statusCode: number, closeError: unknown, linkedJid: string | null | undefined): void {
+    const err = closeError as { output?: { payload?: unknown }; data?: unknown; message?: unknown } | undefined;
+    const compact = (value: unknown): string | null => {
+      if (value === undefined || value === null) return null;
+      try {
+        return (typeof value === "string" ? value : JSON.stringify(value) ?? "").replace(/\d{8,}/g, "<number>").slice(0, 400);
+      } catch {
+        return "[unserializable]";
+      }
+    };
+    const digits = normalizeWhatsAppIdentifier(linkedJid ?? "");
+    this.logHealthEvent("logged_out", {
+      statusCode,
+      payload: compact(err?.output?.payload),
+      message: compact(err?.message),
+      data: compact(err?.data),
+      sinceConnectedMs: this.lastConnectedAt === null ? null : Date.now() - this.lastConnectedAt,
+      linkedLast4: digits ? digits.slice(-4) : null,
+    });
+    console.warn("[ops-alert] whatsapp logged_out; WhatsApp closed the session, the number must be paired again");
   }
 
   private notifyStatusChange(): void {
@@ -1391,8 +1435,11 @@ export class WhatsAppGateway {
     }
     if (statusCode === DisconnectReason.loggedOut) {
       this.state = "error";
+      const linked = socket.user?.id ?? this.options.settings.getRaw("whatsapp_linked_jid");
       this.options.settings.setRaw("whatsapp_linked_jid", "");
       this.lastError = "WhatsApp logged out. Reset the session and pair again.";
+      this.terminalKind = "logged_out";
+      this.logLoggedOut(statusCode, closeError, linked);
       this.transition("terminal", this.lastError);
       return;
     }
@@ -1416,6 +1463,7 @@ export class WhatsAppGateway {
       this.state = "error";
       this.options.settings.setRaw("whatsapp_linked_jid", "");
       this.lastError = "WhatsApp session is invalid. Reset the session and pair again.";
+      this.terminalKind = "bad_session";
       this.transition("terminal", this.lastError);
       return;
     }
@@ -1839,6 +1887,7 @@ export class WhatsAppGateway {
         this.state = "connected";
         this.lastError = null;
         this.terminalReason = null;
+        this.terminalKind = null;
         this.lastConnectedAt = Date.now();
         const linked = socket.user?.id;
         if (linked) this.options.settings.setRaw("whatsapp_linked_jid", linked);
