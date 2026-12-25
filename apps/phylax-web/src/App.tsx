@@ -223,6 +223,7 @@ type WhatsAppAdminStatus = {
   qr: string | null;
   lastActivity: number | null;
   lastError: string | null;
+  receivePath?: { terminalKind?: "logged_out" | "bad_session" | null };
 };
 type TelegramAdminStatus = {
   state: string;
@@ -310,6 +311,21 @@ export function PhylaxOperatorShell() {
     return () => window.clearTimeout(timeoutId);
   }, [load]);
 
+  const pairing = whatsapp?.state === "pairing";
+  React.useEffect(() => {
+    if (!pairing) return;
+    // The QR rotates every ~20 s and expires within a minute, so follow it while the phone is being linked.
+    const id = window.setInterval(() => {
+      void responseJson<WhatsAppAdminStatus>("/api/whatsapp/status").then(
+        (next) => {
+          if (next.status === 200 && next.data) setWhatsapp(next.data);
+        },
+        () => undefined,
+      );
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [pairing]);
+
   async function pair() {
     setBusy(true);
     try {
@@ -365,11 +381,24 @@ export function PhylaxOperatorShell() {
               {whatsapp?.state ?? "Loading"}
             </Badge>
             <p>{whatsapp?.linkedNumber ?? "No linked number"}</p>
+            {whatsapp?.state === "error" &&
+            whatsapp.receivePath?.terminalKind === "logged_out" ? (
+              <p className="font-medium text-destructive">
+                WhatsApp logged out, pair again.
+              </p>
+            ) : null}
             {whatsapp?.qr ? <OperatorQr value={whatsapp.qr} /> : null}
+            {pairing ? (
+              <p className="text-muted-foreground">
+                On the phone open WhatsApp, Settings, Linked devices, Link a
+                device, then scan this code. The code changes every few
+                seconds.
+              </p>
+            ) : null}
             <div className="flex flex-wrap gap-2">
               <Button disabled={busy} onClick={() => void pair()}>
                 {busy ? <Spinner /> : <QrCodeIcon />}
-                {whatsapp?.linkedNumber ? "Re-pair" : "Pair number"}
+                Pair number
               </Button>
               <Button variant="outline" onClick={() => void load()}>
                 <RefreshCwIcon /> Refresh

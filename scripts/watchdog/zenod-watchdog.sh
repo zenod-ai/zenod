@@ -170,7 +170,7 @@ outage_desk() {
   while IFS= read -r line; do [ -n "$line" ] && args+=(--item "$line"); done <<< "$items"
   out="$(timeout 40 python3 "$DESK_NOTE" daily --to "$OUTAGE_CLONE" --from zenod-watchdog --reply-to zenod-ai/zenod \
     --key public-outage --about "OUTAGE: a Zenod public page or WhatsApp failed today ({open} lines), seen by the VPS1 watchdog" \
-    --intro "The VPS1 watchdog (scripts/watchdog) saw zenod.dev or cloud.zenod.dev fail (every post links there), or Phylax's WhatsApp stay down 5 minutes or more (testers and Jordi reach Zenod there; since EPIC-20 A5 it should reconnect by itself, so a WhatsApp line means it did not: read phylax.zenod.dev/api/health channels.whatsapp.receivePath and the [whatsapp][health] log lines, then restart Phylax on the same image per docs/DEPLOYMENTS.md, never resetting the session). Now: find why (sudo docker inspect --type task on zenod-mt-fxpzoo, sar -d for the data volume sdb, /var/log/vps-forensics), log the cause on EPIC-24 and tell zenod-social if it lasts. Each line says when it went red and, once it answers 200 again, when it went green." \
+    --intro "The VPS1 watchdog (scripts/watchdog) saw zenod.dev or cloud.zenod.dev fail (every post links there), or Phylax's WhatsApp stay down 5 minutes or more (testers and Jordi reach Zenod there; since EPIC-20 A5 it should reconnect by itself, so a WhatsApp line means it did not, unless health shows receivePath terminal with operatorActionRequired: then WhatsApp logged Zenod out (E15-S50), it will NOT come back by itself and Jordi must pair the number again on phylax.zenod.dev/admin after signing in at cloud.zenod.dev/auth/github/start; otherwise read phylax.zenod.dev/api/health channels.whatsapp.receivePath and the [whatsapp][health] log lines, then restart Phylax on the same image per docs/DEPLOYMENTS.md, never resetting the session). Now: find why (sudo docker inspect --type task on zenod-mt-fxpzoo, sar -d for the data volume sdb, /var/log/vps-forensics), log the cause on EPIC-24 and tell zenod-social if it lasts. Each line says when it went red and, once it answers 200 again, when it went green." \
     "${args[@]}" 2>&1)"; rc=$?
   log "outage desk: rc=$rc ${out//$'\n'/ }"
   [ "$rc" -eq 0 ] || return 0   # marker unchanged: retried on the next run
@@ -194,8 +194,27 @@ wa_receive_due() {
 JORDI_MAIL_ON="${ZENOD_WATCHDOG_JORDI_MAIL:-1}"
 CF_MAIL="${ZENOD_WATCHDOG_CF_MAIL:-$HOME/github/agent_team/scripts/cf_mail.py}"
 MAIL_TEST="${ZENOD_WATCHDOG_MAIL_TEST:-}"
-# wa_down_mail SINCE_HHMM MINUTES -> "subject<TAB>body" (pure, unit-tested)
+# E15-S50 (25 Dec: WhatsApp logged Zenod out at 06:52Z and the mail still said "keeps reconnecting by itself"):
+# wa_terminal_kind < phylax health JSON -> "logged_out" | "terminal" when channels.whatsapp.receivePath is terminal and
+# needs an operator, else nothing. Such a line never comes back by itself.
+wa_terminal_kind() {
+  python3 -c '
+import json, sys
+try:
+    rp = (((json.loads(sys.stdin.read()).get("channels") or {}).get("whatsapp") or {}).get("receivePath")) or {}
+except ValueError:
+    sys.exit()
+if rp.get("status") == "terminal" and rp.get("operatorActionRequired"):
+    print("logged_out" if rp.get("terminalKind") == "logged_out" or "logged out" in str(rp.get("reason") or "").lower() else "terminal")'
+}
+WA_PAIR_TEXT="Pair it again at https://phylax.zenod.dev/admin (open https://cloud.zenod.dev/auth/github/start first and sign in with GitHub as alfablok, then press Pair number and scan the code with the phone: WhatsApp, Settings, Linked devices, Link a device)."
+# wa_down_mail SINCE_HHMM MINUTES [KIND] -> "subject<TAB>body" (pure, unit-tested); KIND from wa_terminal_kind
 wa_down_mail() {
+  if [ -n "${3:-}" ]; then
+    printf '%s\t%s' "[E20-A14] Zenod's WhatsApp was logged out and needs pairing (down since $1 UTC)" \
+      "WhatsApp logged Zenod's number out, and Zenod's WhatsApp line has not been receiving for $2 minutes, since $1 UTC. It will NOT come back by itself: someone must pair the number again. $WA_PAIR_TEXT You get one more mail the moment it is receiving again. Live status: https://phylax.zenod.dev/api/health . Reply to this mail and your answer lands on this ticket."
+    return
+  fi
   printf '%s\t%s' "[E20-A14] Zenod's WhatsApp is down since $1 UTC" \
     "Zenod's WhatsApp line has not been receiving for $2 minutes, since $1 UTC. Anything you send it now waits on WhatsApp's side; Zenod keeps reconnecting by itself and you get one more mail the moment it is back. Live status: https://phylax.zenod.dev/api/health . Reply to this mail and your answer lands on this ticket."
 }
@@ -297,7 +316,12 @@ if [ -z "$wa_since" ]; then
   rm -f "$ZA_STATE/wa-receive.sent"
 elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_sent")" = yes ]; then
   # "<subject> is down: …" so vps3's hq_alerts.py keys it by its subject and the green line above closes its card.
-  page wa-receive-15m "Zenod's WhatsApp is down: not receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
+  wa_kind="$(printf '%s' "$PHYLAX_BODY" | wa_terminal_kind)"
+  if [ -n "$wa_kind" ]; then
+    page wa-receive-15m "Zenod's WhatsApp is down: WhatsApp logged it out, not receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. It will NOT reconnect by itself: the number must be paired again at https://phylax.zenod.dev/admin (owner sign-in at cloud.zenod.dev first)."
+  else
+    page wa-receive-15m "Zenod's WhatsApp is down: not receiving for $(( (NOW - wa_since) / 60 )) min, since $(date -u -d "@$wa_since" +%H:%M) UTC. Messages sent to it now wait on WhatsApp's side and arrive when it reconnects; check that yours landed."
+  fi
   mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.sent"
 fi
 # E20-A14: the same outage reaches Jordi himself by email (once), and once more when it is receiving again.
@@ -307,7 +331,7 @@ if [ -z "$wa_since" ]; then
     rm -f "$ZA_STATE/wa-receive.mailed"
   fi
 elif [ "$(wa_receive_due "$NOW" "$wa_since" "$wa_mailed")" = yes ]; then
-  if jordi_mail "$(wa_down_mail "$(date -u -d "@$wa_since" +%H:%M)" "$(( (NOW - wa_since) / 60 ))")"; then
+  if jordi_mail "$(wa_down_mail "$(date -u -d "@$wa_since" +%H:%M)" "$(( (NOW - wa_since) / 60 ))" "$(printf '%s' "$PHYLAX_BODY" | wa_terminal_kind)")"; then
     mkdir -p "$ZA_STATE" && echo "$wa_since" > "$ZA_STATE/wa-receive.mailed"
   fi
 fi
