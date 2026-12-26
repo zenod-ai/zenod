@@ -33,11 +33,11 @@ Status: active
 Last attempted: 2026-12-26T04:29Z Jordi moved the Zenod line to a new number (eSIM, ends 6947): Phylax got zenod-mt's sign-in key under EPIC-20-A4 and restarted 04:07Z on the same image (099bf608), then he paired it on phylax.zenod.dev/admin
 Result: WhatsApp works on the new number (ends 6947) since 2026-12-26 04:27Z: Jordi's "hey" was answered 04:31Z and his 33-minute voice note (04:37Z) was saved by 04:38Z, his screenshot; outage was 2026-12-25 06:52Z to 2026-12-26 04:27Z
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
-Waiting on: nobody: the production gate for 071aec2f is running
+Waiting on: nobody
 Approved work: L-6 mandate (vn_14cb0d46)
-Next action: promote Zenod to 071aec2f through its gate, then the Open WhatsApp link shows in Settings ; give the Pair page a check that does not need the shared sign-in key
-Source revision: main `071aec2f` (#1803); Phylax `071aec2f` live (2026-12-26 05:08Z)
-Verified at: 2026-12-26T05:08Z (phylax.zenod.dev/api/health 071aec2f connected with the stored session, no new scan)
+Next action: give the Pair page a sign-in check that does not need the key Phylax now shares with zenod-mt (since EPIC-20-A4)
+Source revision: main `071aec2f` (#1803); Phylax `071aec2f` live 2026-12-26 05:08Z; Zenod production `071aec2f` live 05:22Z
+Verified at: 2026-12-26T05:22Z (both /api/health on 071aec2f, WhatsApp connected; the Open WhatsApp link is in the served app, not yet seen on a signed-in screen)
 
 ## Waiting on
 - [answered EPIC-20-A4 2026-12-26 @Jordi] May Zenod's current sign-in key be copied to Phylax and Phylax restarted once, so your AlfaBlok sign-in opens the Pair page? (phylax.zenod.dev/admin says Not Found: zenod-mt ACCOUNT_STATE_SECRET was rotated on 2026-11-02, Phylax's was not) — answer: "yes" (T3 thread "Switch Phone Number to eSIM", 2026-12-26 after 04:05Z; same question as infra-vps card E15-S52) — keys: zenod-mt ACCOUNT_STATE_SECRET copied to phylax — rollback: phylax ACCOUNT_STATE_SECRET_PREV_20261226 (store only)
