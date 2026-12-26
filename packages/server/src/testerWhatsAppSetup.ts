@@ -1,3 +1,4 @@
+import { setImmediate as nextTurn } from "node:timers/promises";
 import type { HttpBindings } from "@hono/node-server";
 import type { Context, Hono } from "hono";
 import type { CustomerAccount } from "./customerAccounts.js";
@@ -108,6 +109,7 @@ export async function readTesterSetups(options: TesterSetupOptions): Promise<Tes
     && options.isTester(account) && !options.isTest(account));
   const rows: TesterSetupRow[] = [];
   for (const account of accounts) {
+    await nextTurn(); // E7-S62: setup reads sqlite synchronously; serve users between accounts
     const read = await options.setup(account.account_id).catch(() => null);
     rows.push({ account, email: (accountEmail(account) ?? "").toLowerCase() || null, read, ...whatsappSetupStep(read) });
   }

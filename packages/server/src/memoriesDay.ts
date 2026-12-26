@@ -1,3 +1,4 @@
+import { setImmediate as nextTurn } from "node:timers/promises";
 import type { HttpBindings } from "@hono/node-server";
 import type { Context, Hono } from "hono";
 import { onTesterPass, type CustomerAccount } from "./customerAccounts.js";
@@ -59,7 +60,7 @@ export function groupOf(account: CustomerAccount, kind: AccountKind, isTester: b
   return isPaying(account) ? "paying" : "other";
 }
 
-export function readMemoriesDay(options: MemoriesDayOptions): MemoriesDayRead {
+export async function readMemoriesDay(options: MemoriesDayOptions): Promise<MemoriesDayRead> {
   const nowMs = options.now?.() ?? Date.now();
   const since = nowMs - DAY_MS;
   const split = Object.fromEntries(GROUPS.map((g) => [g, { accounts: 0, accountsSaving24h: 0, memoriesSaved24h: 0, memoriesSaved: 0 }])) as Record<MemoriesGroup, MemoriesGroupRead>;
@@ -69,6 +70,8 @@ export function readMemoriesDay(options: MemoriesDayOptions): MemoriesDayRead {
     // a tenant is read once, whoever holds it; an account that never got a memory place has nothing to count
     if (!account.tenant_id || seen.has(account.tenant_id)) continue;
     seen.add(account.tenant_id);
+    // E7-S62: each account is read synchronously; without this the whole pass held every user and the health check.
+    await nextTurn();
     const kind = options.kind(account);
     if (kind === "test") {
       testAccountsLeftOut += 1;
@@ -94,8 +97,8 @@ export function readMemoriesDay(options: MemoriesDayOptions): MemoriesDayRead {
 }
 
 export function mountMemoriesDayRoute(app: Hono<{ Bindings: HttpBindings }>, options: MemoriesDayOptions): void {
-  app.get("/api/ops/memories/day", (c) => {
+  app.get("/api/ops/memories/day", async (c) => {
     if (!options.isOps(c)) return c.json({ error: "not found" }, 404);
-    return c.json(readMemoriesDay(options));
+    return c.json(await readMemoriesDay(options));
   });
 }

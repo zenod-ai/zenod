@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { DatabaseSync } from "node:sqlite";
 import type { HttpBindings } from "@hono/node-server";
 import type { Context, Hono } from "hono";
@@ -261,7 +262,9 @@ export async function readTesterProgress(options: TesterProgressOptions): Promis
   const nowMs = options.now?.() ?? Date.now();
   const since = nowMs - DAY_MS;
   const setups = await readTesterSetups(options);
-  const rows = setups.map((s): TesterProgressRow & { email: string | null } => {
+  const rows: Array<TesterProgressRow & { email: string | null }> = [];
+  for (const s of setups) {
+    await nextTurn(); // E7-S62: the counts below are synchronous sqlite reads
     const tenant = s.account.tenant_id!;
     const { whatsappWrites = 0, whatsappReads = 0, agentWrites = 0, agentChats = 0, ...counts } = options.counts(tenant, since);
     const seen = options.seenAt(s.account.user_id);
@@ -273,7 +276,7 @@ export async function readTesterProgress(options: TesterProgressOptions): Promis
       : agentReads + agentWrites > 0
         ? { connected: true, via: "activity", at: null }
         : { connected: false, via: null, at: null };
-    return {
+    rows.push({
       email: s.email,
       account: maskAccount(s.account),
       key: s.account.account_id.slice(-8),
@@ -289,8 +292,8 @@ export async function readTesterProgress(options: TesterProgressOptions): Promis
         agents: { reads: agentReads, writes: agentWrites },
         agentReadsSince: mcpReads.since ? new Date(mcpReads.since).toISOString() : null,
       },
-    };
-  });
+    });
+  }
   // One person with two accounts is one tester: the first account (earliest sign-up) carries what either did.
   const byEmail = new Map<string, TesterProgressRow & { email: string | null }>();
   const out: Array<TesterProgressRow & { email: string | null }> = [];
