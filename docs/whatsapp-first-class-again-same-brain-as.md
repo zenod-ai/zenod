@@ -30,14 +30,14 @@ Goal sentence: WhatsApp answers with the cloud chat's brain: it saves, answers o
 
 Owner: Delivery Manager (Zenod launch)
 Status: active
-Last attempted: 2026-12-25T14:55Z prepared the re-link with Jordi in the T3 thread "Zenod on WhatsApp is down: bring it back"; nothing on the live service changed. Before that, 08:09Z: read-only diagnosis, WhatsApp closed the session as logged out (401) at 06:52:25Z
-Result: WhatsApp is DOWN since 2026-12-25 06:52Z and will not return by itself; Phylax c53b63c9 itself runs. Found in the code, not yet run: (1) `pair()` does nothing after a logout, because `start()` returns while `terminalReason` is set and only `disconnect()`/`resetSession()` clear it, and the /admin page has no reset button; (2) the outage mail says "keeps reconnecting by itself", which is false for a logout; (3) the logout branch writes no log line, so why WhatsApp logged it out is unknown
+Last attempted: 2026-12-26T04:29Z Jordi moved the Zenod line to a new number (eSIM, ends 6947): Phylax got zenod-mt's sign-in key under EPIC-20-A4 and restarted 04:07Z on the same image (099bf608), then he paired it on phylax.zenod.dev/admin
+Result: WhatsApp is CONNECTED again since 2026-12-26 04:27Z on the new number, after an outage from 2026-12-25 06:52Z; not yet proven: a real note saved and answered on the new number
 Evidence: [e20-a1-2026-11-08](evidence/e20-a1-2026-11-08.md), [card](cards/E20-A1.md), [review (private)](http://vps3.taild81fbb.ts.net:8921/e20-a1-private/)
-Waiting on: Jordi: has the phone with the Zenod number at hand and says yes to the session reset, then scans the QR on phylax.zenod.dev/admin (sign in first with GitHub on cloud.zenod.dev)
+Waiting on: Jordi: sends one note to the new number
 Approved work: L-6 mandate (vn_14cb0d46)
-Next action: re-link the line (reset, Pair, scan) ; then fix (1) to (3) as one new row. A same-image restart is not expected to help: the stored session is the one WhatsApp refused
-Source revision: main `c53b63c9`; Phylax `c53b63c` live (2026-12-20 13:00Z, E20-A14)
-Verified at: 2026-12-25T14:55Z (phylax.zenod.dev/api/health still terminal; Phylax log: no /api/whatsapp admin call 23 to 25 Dec, no Phylax deploy since 20 Dec, no line at 06:52Z, so the cause of the logout is not known; no copy of the session exists and agents cannot read the volume to make one)
+Next action: check that note is saved and answered ; look for places still showing the old number ; add an "Open WhatsApp" wa.me link for linked users (his ask 26 Dec) ; give the Pair page a check that does not need the shared sign-in key ; page keeps polling after a scan (it showed "disconnected" while the line was up)
+Source revision: main `099bf608`; Phylax `099bf608` live (2026-12-26 03:54Z)
+Verified at: 2026-12-26T04:29Z (phylax.zenod.dev/api/health: connected, receive path ready)
 
 ## Waiting on
 - [answered EPIC-20-A4 2026-12-26 @Jordi] May Zenod's current sign-in key be copied to Phylax and Phylax restarted once, so your AlfaBlok sign-in opens the Pair page? (phylax.zenod.dev/admin says Not Found: zenod-mt ACCOUNT_STATE_SECRET was rotated on 2026-11-02, Phylax's was not) — answer: "yes" (T3 thread "Switch Phone Number to eSIM", 2026-12-26 after 04:05Z; same question as infra-vps card E15-S52) — keys: zenod-mt ACCOUNT_STATE_SECRET copied to phylax — rollback: phylax ACCOUNT_STATE_SECRET_PREV_20261226 (store only)
