@@ -162,6 +162,27 @@ describe("Hosted Zenod channels", () => {
     )
   })
 
+  it.each([
+    ["verified", "+34600000001", "https://wa.me/34600000001"],
+    ["verified", null, null],
+    ["verified", "••••0001", null],
+    ["degraded", "+34600000001", null],
+    ["paused", "+34600000001", null],
+  ] as const)(
+    "offers Open WhatsApp only for a live number (%s, %s)",
+    async (state, sharedNumber, href) => {
+      mocks.api.mockResolvedValue({
+        ...off,
+        whatsapp: { ...off.whatsapp, state, sharedNumber, senderHint: "••••1111" },
+      })
+      render(<HostedChannelsPanel />)
+      await screen.findByText("Verified sender")
+      const link = screen.queryByRole("link", { name: "Open WhatsApp" })
+      expect(link?.getAttribute("href") ?? null).toBe(href)
+      if (href) expect(screen.getByText("+34600000001")).not.toBeNull()
+    }
+  )
+
   it("requires confirmation before disconnecting Hosted Telegram", async () => {
     mocks.api.mockImplementation(
       (path: string, request?: { method?: string }) => {

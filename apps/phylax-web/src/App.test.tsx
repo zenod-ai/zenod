@@ -147,6 +147,75 @@ describe("dedicated Phylax shells", () => {
     expect(statusCalls()).toBeGreaterThan(before);
   });
 
+  const status = (state: string, extra: Record<string, unknown> = {}) => ({
+    state,
+    linkedNumber: null,
+    qr: null,
+    lastActivity: null,
+    lastError: null,
+    ...extra,
+  });
+
+  it("links to the chat beside the number only while connected", async () => {
+    stubOperatorFetch(() =>
+      status("connected", { linkedNumber: "••••0001", sharedNumber: "+34600000001" }),
+    );
+    render(<PhylaxOperatorShell />);
+    const link = await screen.findByRole("link", { name: "Open WhatsApp +34600000001" });
+    expect(link.getAttribute("href")).toBe("https://wa.me/34600000001");
+    cleanup();
+    stubOperatorFetch(() => status("disconnected", { sharedNumber: "+34600000001" }));
+    render(<PhylaxOperatorShell />);
+    expect(await screen.findByText("disconnected")).not.toBeNull();
+    expect(screen.queryByRole("link", { name: /Open WhatsApp/ })).toBeNull();
+  });
+
+  const tick = (ms: number) =>
+    act(async () => {
+      await vi.advanceTimersByTimeAsync(ms);
+    });
+
+  it("keeps polling after the scan until connected, then stops", async () => {
+    vi.useFakeTimers();
+    try {
+      let current = status("pairing", { qr: "qr" });
+      const fetchMock = stubOperatorFetch(() => current);
+      render(<PhylaxOperatorShell />);
+      await tick(10);
+      current = status("disconnected");
+      await tick(9_000);
+      current = status("connected", { sharedNumber: "+34600000001" });
+      await tick(3_000);
+      expect(screen.getByRole("link", { name: /Open WhatsApp/ })).not.toBeNull();
+      const calls = fetchMock.mock.calls.length;
+      await tick(30_000);
+      expect(fetchMock.mock.calls.length).toBe(calls);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([
+    ["a terminal error", status("error", { receivePath: { terminalKind: "bad_session" } }), 3_000],
+    ["two minutes without a connection", status("disconnected"), 123_000],
+  ])("stops polling after %s", async (_name, after, wait) => {
+    vi.useFakeTimers();
+    try {
+      let current: Record<string, unknown> = status("pairing", { qr: "qr" });
+      const fetchMock = stubOperatorFetch(() => current);
+      render(<PhylaxOperatorShell />);
+      await tick(10);
+      current = after;
+      await tick(3_000);
+      await tick(wait);
+      const calls = fetchMock.mock.calls.length;
+      await tick(30_000);
+      expect(fetchMock.mock.calls.length).toBe(calls);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("does not render the operator shell on a product route", async () => {
     vi.stubGlobal(
       "fetch",
