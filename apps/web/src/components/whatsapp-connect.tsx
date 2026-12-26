@@ -773,6 +773,11 @@ export function HostedWhatsAppConnect({
 
   const status = initial?.whatsapp ?? null
   const connected = status?.state === "verified"
+  // EPIC-20: Zenod's number as Phylax's paired line reports it; a masked one (••••1234) cannot be opened.
+  const zenodNumber =
+    connected && /^\+?[\d ()-]{8,32}$/.test(status.sharedNumber ?? "")
+      ? status.sharedNumber
+      : null
   const preservedBinding =
     connected || status?.state === "degraded" || status?.state === "paused"
   // A code that ran out: the number is still held but no longer waiting.
@@ -990,6 +995,25 @@ export function HostedWhatsAppConnect({
             no new verification is required.
           </AlertDescription>
         </Alert>
+      )}
+
+      {zenodNumber && (
+        <FieldValue
+          label="Zenod's WhatsApp number"
+          value={zenodNumber}
+          detail={
+            <Button asChild variant="outline" size="sm">
+              <a
+                href={`https://wa.me/${zenodNumber.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <SmartphoneIcon />
+                Open WhatsApp
+              </a>
+            </Button>
+          }
+        />
       )}
 
       {status?.senderHint && preservedBinding && (

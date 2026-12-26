@@ -1480,6 +1480,17 @@ describe("Hosted Zenod channel adapter", () => {
       await expect(send("34633333333@s.whatsapp.net", message, "wa-link-2")).resolves.toMatchObject({
         replyText: ZENOD_WHATSAPP_VERIFICATION_REPLY,
       });
+      // EPIC-20: a connected person gets Zenod's number in full; with the line down it stays masked.
+      const channelsOf = async (tenantId: string) =>
+        ((await (
+          await unit.app.request(`/internal/zenod/channels/${tenantId}`, { headers: authorization() })
+        ).json()) as HostedChannelsView).whatsapp;
+      expect(await channelsOf("tenant-link")).toMatchObject({ state: "verified", sharedNumber: "+34 699 000 111" });
+      const lineDown = vi.spyOn(unit.phylaxRuntime.whatsapp, "status");
+      const up = lineDown.getMockImplementation()!;
+      lineDown.mockReturnValue({ ...(up() as object), state: "disconnected" } as never);
+      expect(await channelsOf("tenant-link")).toMatchObject({ state: "degraded", sharedNumber: "••••0111" });
+      lineDown.mockImplementation(up);
       // The same code from another phone after linking binds nothing.
       expect(unit.phylaxTenantSettings.verifyInbound("34666666666@s.whatsapp.net", message)).toBeNull();
       expect(unit.phylaxTenantSettings.get("tenant-held").phoneNumber).toBe("34644444444");

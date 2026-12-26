@@ -1352,7 +1352,10 @@ export class PhylaxPortedRuntime {
 
 /** Existing whatsapp-connect.tsx calls these exact ported API shapes. */
 export function mountPhylaxAdminChannelRoutes<E extends Env>(app: Hono<E>, runtime: PhylaxPortedRuntime): void {
-  app.get("/api/whatsapp/status", (c) => c.json(runtime.whatsapp.status()));
+  // EPIC-20: the owner gets the service number in full (for its wa.me link); callers mount this behind the admin gate.
+  app.get("/api/whatsapp/status", (c) =>
+    c.json({ ...runtime.whatsapp.status(), sharedNumber: runtime.whatsapp.sharedNumber() }),
+  );
   app.get("/api/telegram/status", (c) => c.json(runtime.telegram.status()));
   app.put("/api/whatsapp/settings", async (c) => {
     const body = await c.req.json<Record<string, unknown>>().catch(() => ({}));

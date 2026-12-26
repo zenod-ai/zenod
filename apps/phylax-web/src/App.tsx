@@ -220,6 +220,7 @@ export function PhylaxCustomerShell({
 type WhatsAppAdminStatus = {
   state: string;
   linkedNumber: string | null;
+  sharedNumber?: string | null;
   qr: string | null;
   lastActivity: number | null;
   lastError: string | null;
@@ -312,8 +313,21 @@ export function PhylaxOperatorShell() {
   }, [load]);
 
   const pairing = whatsapp?.state === "pairing";
+  // After a scan the socket restarts and reads "disconnected" for a moment, so keep following until it
+  // is connected or has ended for good.
+  const [following, setFollowing] = React.useState(false);
+  const settled =
+    (whatsapp?.state === "connected" && whatsapp.sharedNumber !== undefined) ||
+    Boolean(whatsapp?.receivePath?.terminalKind);
+  if (pairing && !following) setFollowing(true);
+  if (following && !pairing && settled) setFollowing(false);
   React.useEffect(() => {
-    if (!pairing) return;
+    if (!following || pairing) return;
+    const id = window.setTimeout(() => setFollowing(false), 120_000);
+    return () => window.clearTimeout(id);
+  }, [following, pairing]);
+  React.useEffect(() => {
+    if (!following) return;
     // The QR rotates every ~20 s and expires within a minute, so follow it while the phone is being linked.
     const id = window.setInterval(() => {
       void responseJson<WhatsAppAdminStatus>("/api/whatsapp/status").then(
@@ -324,7 +338,7 @@ export function PhylaxOperatorShell() {
       );
     }, 3000);
     return () => window.clearInterval(id);
-  }, [pairing]);
+  }, [following]);
 
   async function pair() {
     setBusy(true);
@@ -332,6 +346,7 @@ export function PhylaxOperatorShell() {
       const response = await fetch("/api/whatsapp/pair", { method: "POST" });
       if (!response.ok) throw new Error("Could not start pairing");
       setWhatsapp((await response.json()) as WhatsAppAdminStatus);
+      setFollowing(true);
     } catch (pairError) {
       setError(
         pairError instanceof Error
@@ -381,6 +396,18 @@ export function PhylaxOperatorShell() {
               {whatsapp?.state ?? "Loading"}
             </Badge>
             <p>{whatsapp?.linkedNumber ?? "No linked number"}</p>
+            {whatsapp?.state === "connected" && whatsapp.sharedNumber ? (
+              <p>
+                <a
+                  className="underline underline-offset-4"
+                  href={`https://wa.me/${whatsapp.sharedNumber.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open WhatsApp {whatsapp.sharedNumber}
+                </a>
+              </p>
+            ) : null}
             {whatsapp?.state === "error" &&
             whatsapp.receivePath?.terminalKind === "logged_out" ? (
               <p className="font-medium text-destructive">

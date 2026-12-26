@@ -650,7 +650,11 @@ export function hostedChannelView(
     whatsapp: {
       state: whatsappState,
       senderHint: maskPhoneNumber(settings.phoneNumber),
-      sharedNumber: transport.linkedNumber,
+      // EPIC-20: a connected person gets Zenod's own number in full, to open the chat; status() only has it masked.
+      sharedNumber:
+        whatsappState === "verified"
+          ? runtime.whatsapp.sharedNumber() ?? transport.linkedNumber
+          : transport.linkedNumber,
       verificationExpiresAt: settings.verificationExpiresAt,
       lastInboundAt,
       lastReceiptAt,

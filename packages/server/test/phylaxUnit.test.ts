@@ -1054,6 +1054,11 @@ describe("Phylax customer unit mount", () => {
       const status = await unit.app.request("/api/whatsapp/status", { headers: { cookie: adminCookie } });
       expect(status.status).toBe(200);
       expect(await status.json()).toMatchObject({ state: "disabled", linkedNumber: null });
+      // EPIC-20: the full service number is on the admin status only, never on public health.
+      vi.spyOn(unit.phylaxRuntime.whatsapp, "sharedNumber").mockReturnValue("+34600000001");
+      const numbered = await unit.app.request("/api/whatsapp/status", { headers: { cookie: adminCookie } });
+      expect(await numbered.json()).toMatchObject({ sharedNumber: "+34600000001" });
+      expect(await (await unit.app.request("/api/health")).text()).not.toContain("34600000001");
       const now = Date.now();
       unit.phylaxAllowanceLedger.grantAllowance({
         tenantId: "management-provisioned",
