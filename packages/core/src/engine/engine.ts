@@ -8,10 +8,10 @@ import { memoryTalkPrompt, talkCitations, type TalkMemory, type TalkPersona, typ
 import { checkMemoryChatAnswer, memoryChatExcerpt, memoryChatFocus, memoryChatPrompt, memoryChatStreamFilter, MEMORY_CHAT_WHOLE_CONTEXT_CHARS, MEMORY_CHAT_TOP_CONTEXT_CHARS, MEMORY_CHAT_CONTEXT_CHARS, type MemoryChatCheck, type MemoryChatContext } from "../llm/memoryChatAnswer.js";
 import { captureOrigin, isPersonSource, outsideOpsRollup } from "../vault/captureOrigin.js";
 import { recentIntent, zoneOffsetMs } from "../vault/recentIntent.js";
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, normalize } from "node:path";
 import { withVaultWriteLock, VaultWriteBusyError } from "../git/vaultWriteLock.js";
-import { assertFilingTarget, filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, parseFilingReceiptEnvelope, renderFilingReceipt, sealFilingReceipt, slimFilingFiles, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "./filingReceipt.js";
+import { assertFilingTarget, filingInputFingerprint, filingReceiptPath, freezeFilingClassification, parseFilingReceipt, parseFilingReceiptEnvelope, planMatchesChanges, renderFilingReceipt, sealFilingReceipt, slimFilingFiles, verifyPreparedFilingChanges, type FilingReceipt, type FrozenTopic } from "./filingReceipt.js";
 import { publicationContentHash } from "../vault/publicationGuard.js";
 import { sourceWindows, semanticBounds, resolveTopicSpans, reviewedSourceSpans } from "./sourcePassages.js";
 import { AnswerSupportRegistry, ANSWER_SUPPORT_INSTRUCTION } from "./answerSupport.js";
@@ -441,6 +441,8 @@ export interface EngineOptions {
 // worst case — costly on long, multi-page stores. On exhaustion we fall back to
 // an Inbox stub, so a hard case is parked for the user, never half-applied.
 const COMPOSE_RETRIES = 1;
+/** EPIC-20: how often one memory is filed again after a plan that could never publish. */
+const MAX_UNPUBLISHABLE_REFILES = 2;
 /** The `filed:` reason of an agent report kept off the person's pages (E12-S15). */
 const AGENT_REPORT_LOG_ONLY = "agent report, kept in the Log";
 const CLASSIFY_RETRIES = 1;
@@ -1926,7 +1928,9 @@ export function createEngine(options: EngineOptions): BrainEngine {
       if (!receipt) await checkpoint();
       // A page written twice in one filing (a re-routed memory joining another
       // topic's page) keeps the hash of its content before this filing.
-      const beforeHash = receipt!.files[path]?.beforeHash ?? publicationContentHash(before);
+      // (null there means the page is new, and stays so on its second write.)
+      const planned = receipt!.files[path];
+      const beforeHash = planned ? planned.beforeHash : publicationContentHash(before);
       const afterHash = publicationContentHash(after);
       if (afterHash === beforeHash) delete receipt!.files[path];
       else receipt!.files[path] = { beforeHash, after, afterHash };
@@ -2056,13 +2060,16 @@ export function createEngine(options: EngineOptions): BrainEngine {
               else if (outcome.uncertainPages?.length) outcome.reason="conflict_retained";
             }
           }
-          if (reconciled.content !== currentContent && reconciled.appliedOperationIds.length) {
+          // EPIC-20: the plan lists a page only when it is written. A new page with nothing applied comes back
+          // as "" (not null); planned and never written, that receipt could never publish and blocked every save.
+          const changed = reconciled.content !== currentContent && reconciled.appliedOperationIds.length > 0;
+          if (changed) {
             reconciled.content = await flagPrivatePage(vaultPath, path, boundExistingSummary(reconciled.content));
+            await prepareFile(path, currentContent, reconciled.content);
           }
-          await prepareFile(path, currentContent, reconciled.content);
           // The model's awaited work cannot overwrite a page changed since context preparation.
           if ((await readFile(absolute,"utf8").catch(() => null)) !== currentContent) throw new Error("reconciliation_revision_changed");
-          if (reconciled.content !== currentContent && reconciled.appliedOperationIds.length) {
+          if (changed) {
             filingPlan?.input.assertActive?.();
             await mkdir(dirname(absolute),{recursive:true});
             await writeFile(absolute,reconciled.content); lastWrittenContent=reconciled.content;
@@ -2070,7 +2077,6 @@ export function createEngine(options: EngineOptions): BrainEngine {
             if (report.errors.length || checkEvidenceImmutability(await repo.pendingChanges()).length) throw new Error("reconciliation_validation_failed");
             touched.push(path);
           }
-          if (reconciled.content === currentContent) restoreFile();
           await checkpoint();
           return;
         }
@@ -2181,7 +2187,10 @@ export function createEngine(options: EngineOptions): BrainEngine {
         { title: outcome.topic, content: text, evidenceRef, reason: why, today: todayString(now()) }, writes,
         { rootsOnly: true, anchors: leafAnchors, notePages, fallback }).catch(() => null);
       const written = leaf ? await readFile(join(vaultPath, leaf.path), "utf8").catch(() => null) : null;
-      const before = leaf ? writes.original(leaf.path) ?? null : null;
+      // EPIC-20: a page that already quotes the point is returned unwritten: its bytes on disk are the "before"
+      // (null only for a page this call created), so it is not planned as a change that never happens.
+      const original = leaf ? writes.original(leaf.path) : null;
+      const before = original === undefined ? written : original;
       await writes.revert();
       if (!leaf || written === null) continue;
       // A rescued note under a private branch is private too (E15-S2).
@@ -2574,15 +2583,40 @@ export function createEngine(options: EngineOptions): BrainEngine {
       // gone and it can never publish (a non-retryable conflict that blocked every later save). The
       // evidence itself is already published: keep the stale plan beside the repo and file the evidence
       // again on the current memory, exactly like a fresh enrichment.
-      if (prior && changes.length && localPublished
-        && (prior.baseRevision.provider !== published.provider || prior.baseRevision.id !== published.id)) {
-        const aside = join(vaultPath, ".git", "zenod-stale-filings");
+      const aside = join(vaultPath, ".git", "zenod-stale-filings");
+      const asideName = receiptPath.split("/").pop()!.replace(/\.md$/, "");
+      /** Keep the abandoned plan (and any other uncommitted file), return to the published head and reload. */
+      const setPlanAside = async (plan: FilingReceipt, name: string) => {
         await mkdir(aside, { recursive: true });
-        await writeFile(join(aside, `${receiptPath.split("/").pop()!.replace(/\.md$/, "")}-${now().getTime()}.md`), renderFilingReceipt(prior));
-        console.warn(`[vault-recovery] stale filing plan set aside, filing again: ${JSON.stringify({ evidenceRef: input.evidenceRef, phase: prior.phase, base: prior.baseRevision.id, published: published.id })}`);
-        await repo.discardChanges();
+        await writeFile(join(aside, `${name}.md`), renderFilingReceipt(plan));
+        const others = changes.filter(change => change.path !== receiptPath);
+        if (others.length && repo.setAsidePendingChanges) await repo.setAsidePendingChanges();
+        else {
+          for (const other of others) {
+            if (other.after === null) continue;
+            await mkdir(dirname(join(aside, name, other.path)), { recursive: true });
+            await cp(join(vaultPath, other.path), join(aside, name, other.path));
+          }
+          await repo.discardChanges();
+        }
         changes = await repo.pendingChanges();
         prior = await loadReceipt();
+      };
+      const baseIsPublished = (plan: FilingReceipt) => plan.baseRevision.provider === published.provider && plan.baseRevision.id === published.id;
+      if (prior && changes.length && localPublished && !baseIsPublished(prior)) {
+        console.warn(`[vault-recovery] stale filing plan set aside, filing again: ${JSON.stringify({ evidenceRef: input.evidenceRef, phase: prior.phase, base: prior.baseRevision.id, published: published.id })}`);
+        await setPlanAside(prior, `${asideName}-${now().getTime()}`);
+      }
+      // EPIC-20: a ready plan on the current base whose uncommitted files are not exactly the plan (a planned page
+      // that was never written) fails the publication guard on every replay. Set it aside and file again; after
+      // MAX_UNPUBLISHABLE_REFILES such plans for one memory, leave it pending in the Log instead of looping.
+      let giveUp = false;
+      if (prior?.phase === "ready" && localPublished && baseIsPublished(prior)
+        && changes.some(change => change.path === receiptPath) && !planMatchesChanges(prior, changes, receiptPath)) {
+        const earlier = (await readdir(aside).catch(() => [])).filter(file => file.startsWith(`${asideName}-unpublishable-`) && file.endsWith(".md")).length;
+        giveUp = earlier >= MAX_UNPUBLISHABLE_REFILES;
+        console.warn(`[vault-recovery] unpublishable filing plan set aside, ${giveUp ? "left pending" : "filing again"}: ${JSON.stringify({ evidenceRef: input.evidenceRef, planned: Object.keys(prior.files).length + 1, pending: changes.length, earlier })}`);
+        await setPlanAside(prior, `${asideName}-unpublishable-${earlier + 1}-${now().getTime()}`);
       }
       if (changes.length || !localPublished) {
         if (!prior) {
@@ -2627,7 +2661,7 @@ export function createEngine(options: EngineOptions): BrainEngine {
       lastSyncMs = now().getTime();
       const evidence = await getEvidenceEntry(vaultPath, input.evidenceRef, sourceResolver);
       const capturedRevision = await publishedRevision();
-      if (input.content.trimEnd() !== evidence.content) return evidenceResult(evidence, capturedRevision);
+      if (giveUp || input.content.trimEnd() !== evidence.content) return evidenceResult(evidence, capturedRevision);
       prior = await loadReceipt();
       if (prior?.phase === "ready" && !prior.outcomes.some(outcome => outcome.status === "pending")) return receiptFilingResult(prior, capturedRevision, recoveredPaths);
       if (isAgentOpsReport(input.content, input.source) && await readTree(vaultPath)) {

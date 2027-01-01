@@ -1,7 +1,8 @@
 import { branchContext, BRANCH_CONTEXT_MAX_CHARS } from "../src/engine/meaningNotes.js";
 import { scanVault } from "../src/vault/pages.js";
 import { withVaultWriteLock } from "../src/git/vaultWriteLock.js";
-import { sealFilingReceipt, renderFilingReceipt, filingReceiptPath, filingInputFingerprint } from "../src/engine/filingReceipt.js";
+import { sealFilingReceipt, renderFilingReceipt, filingReceiptPath, filingInputFingerprint, parseFilingReceiptEnvelope } from "../src/engine/filingReceipt.js";
+import { publicationContentHash } from "../src/vault/publicationGuard.js";
 import { cp, mkdir, mkdtemp, readdir, rm, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -1970,6 +1971,96 @@ describe("BrainEngine", { timeout: 20_000 }, () => {
     expect(await readFile(join(repo.path, "Areas/Remote.md"), "utf8")).toContain("another agent");
     expect((await readdir(join(repo.path, ".git", "zenod-stale-filings"))).length).toBe(1);
     expect((await e.captureEvidence!({ content: "after the conflict", source: "whatsapp" })).evidenceRef).toMatch(/^Log\//);
+  });
+
+  /** An adding reconciler and one captured memory, for the filing-recovery cases below. */
+  async function capturedInsurance() {
+    const content = "Insurance renewal is in October.";
+    const reconcile = vi.fn(async (request: import("../src/engine/reconciliation.js").ReconciliationInput) => request.ideas.map(idea => ({ kind: "add" as const, ideaIds: [idea.id], sourceIds: idea.sourceIds,
+      sourceQuote: request.sources.find(source => source.id === idea.sourceIds[0])!.text, statement: null, targetId: null, factKey: null, correctionQuote: null, reason: null })));
+    Object.assign(llm, { reconcile });
+    const e = engine(); const captured = await e.captureEvidence!({ content, source: "whatsapp" });
+    return { e, reconcile, captured, input: { content, source: "whatsapp" as const, evidenceRef: captured.evidenceRef }, receiptPath: filingReceiptPath(captured.evidenceRef) };
+  }
+
+  /** The stuck production state: a ready receipt on the published base, uncommitted, planning a page nobody wrote. */
+  async function leaveUnpublishableReceipt(receiptPath: string, input: Parameters<typeof filingInputFingerprint>[0]) {
+    const page = "Notes/Axa.md";
+    const { filingRevision: _revision, ...payload } = parseFilingReceiptEnvelope(await readFile(join(repo.path, receiptPath), "utf8"))!;
+    const hash = publicationContentHash(await readFile(join(repo.path, page), "utf8"));
+    await writeFile(join(repo.path, receiptPath), renderFilingReceipt(sealFilingReceipt({ ...payload, inputFingerprint: filingInputFingerprint(input), phase: "ready",
+      baseRevision: await repo.currentPublishedRevision(), outcomes: payload.outcomes.map(outcome => ({ ...outcome, status: "pending" as const, filedPages: [] })),
+      files: { [page]: { beforeHash: null, afterHash: hash } } })));
+  }
+  const asideCopies = async () => (await readdir(join(repo.path, ".git", "zenod-stale-filings")).catch(() => [])).filter(file => file.endsWith(".md"));
+
+  it("sets aside a ready plan that can never publish on its current base and files again (EPIC-20)", async () => {
+    const { e, input, receiptPath } = await capturedInsurance();
+    await e.enrichEvidence!(input);
+    await leaveUnpublishableReceipt(receiptPath, input);
+    const state1 = await e.inspectInterruptedFiling!();
+    expect(state1).toMatchObject({ interrupted: true, conditions: ["pending_receipt"], otherPendingPaths: 0, headPublished: true,
+      localHead: state1.publishedRevision, receipts: [{ path: receiptPath, phase: "ready", where: "pending_change" }] });
+    await expect(e.captureEvidence!({ content: "blocked", source: "whatsapp" })).rejects.toThrow("filing_recovery_pending");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      await e.enrichEvidence!(input);
+      expect(warn.mock.calls.some(call => String(call[0]).startsWith("[vault-recovery] unpublishable filing plan set aside, filing again"))).toBe(true);
+    } finally { warn.mockRestore(); }
+    expect(await e.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+    expect(await asideCopies()).toHaveLength(1);
+    expect((await e.captureEvidence!({ content: "after the stuck plan", source: "whatsapp" })).evidenceRef).toMatch(/^Log\//);
+  });
+
+  it("keeps every other uncommitted file when it sets an unpublishable plan aside (EPIC-20)", async () => {
+    const { e, input, receiptPath } = await capturedInsurance();
+    await e.enrichEvidence!(input);
+    await leaveUnpublishableReceipt(receiptPath, input);
+    await writeFile(join(repo.path, "Areas/Unplanned.md"), "# Unplanned\nkept by the set-aside\n");
+    await e.enrichEvidence!(input);
+    expect(await e.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+    const git = simpleGit(repo.path);
+    const ref = (await git.raw(["for-each-ref", "--format=%(refname)", "refs/zenod/set-aside/"])).trim();
+    expect(await git.raw(["show", `${ref}^3:Areas/Unplanned.md`])).toContain("kept by the set-aside");
+  });
+
+  it("stops filing a memory again after two unpublishable plans and leaves the vault writable (EPIC-20)", async () => {
+    const { e, input, receiptPath, reconcile } = await capturedInsurance();
+    await e.enrichEvidence!(input);
+    for (let round = 0; round < 2; round++) { await leaveUnpublishableReceipt(receiptPath, input); await e.enrichEvidence!(input); }
+    await leaveUnpublishableReceipt(receiptPath, input);
+    const calls = [llm.classifyCalls, reconcile.mock.calls.length];
+    expect((await e.enrichEvidence!(input)).filing).toBe("pending");
+    expect([llm.classifyCalls, reconcile.mock.calls.length]).toEqual(calls);
+    expect(await asideCopies()).toHaveLength(3);
+    expect(await e.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+  });
+
+  it("still replays a valid ready plan as it stands (EPIC-20)", async () => {
+    const { e, input, receiptPath, reconcile } = await capturedInsurance();
+    vi.spyOn(repo, "commitAndPublish").mockImplementationOnce(async () => { throw new Error("synthetic crash"); });
+    await expect(e.enrichEvidence!(input)).rejects.toThrow("synthetic crash");
+    expect(await e.inspectInterruptedFiling!()).toMatchObject({ conditions: ["pending_receipt"], receipts: [{ path: receiptPath, phase: "ready" }] });
+    const classified = llm.classifyCalls;
+    expect((await e.enrichEvidence!(input)).filing).toBe("filed");
+    expect([llm.classifyCalls, reconcile.mock.calls.length]).toEqual([classified, 1]);
+    expect(await asideCopies()).toEqual([]);
+  });
+
+  it("plans no page for a new destination it had nothing to write to (EPIC-20)", async () => {
+    // Two points sharing 13 quotes ask for 26 additions, over the decision budget: none applies, the new page comes back empty.
+    const sentences = Array.from({ length: 13 }, (_, i) => `Workshop session ${i + 1} is still provisional.`);
+    const content = sentences.join("\n\n");
+    const page = "Projects/Workshop schedule.md";
+    const topic = (name: string) => ({ topic: name, summary: name, evidenceQuotes: sentences, confidence: 0.95, disposition: "integrate_page" as const,
+      pages: [{ path: page, title: "Workshop schedule", action: "create" as const }] });
+    llm.classify = vi.fn(async () => ({ confidence: 0.95, summary: "schedule", tags: [], pages: [], topics: [topic("Schedule"), topic("Dates")] }));
+    Object.assign(llm, { reconcile: vi.fn(async () => []) });
+    const e = engine(); const captured = await e.captureEvidence!({ content, source: "whatsapp" });
+    const result = await e.enrichEvidence!({ content, source: "whatsapp", evidenceRef: captured.evidenceRef });
+    expect(result.filing).toBe("pending");
+    expect(parseFilingReceiptEnvelope(await readFile(join(repo.path, filingReceiptPath(captured.evidenceRef)), "utf8"))!.files).toEqual({});
+    expect(await e.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
   });
 
   it("publishes a receipt-less unpublished local commit only when it fast-forwards the authority", async () => {

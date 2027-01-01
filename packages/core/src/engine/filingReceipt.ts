@@ -6,7 +6,7 @@ import type { Classification, ClassificationTopic } from "../llm/types.js";
 import type { EnrichEvidenceInput, TopicFilingResult } from "../types.js";
 import type { FileChange } from "../vault/immutability.js";
 import type { VaultRevision } from "../vault/repository.js";
-import { publicationContentHash } from "../vault/publicationGuard.js";
+import { publicationContentHash, verifyPublicationFiles } from "../vault/publicationGuard.js";
 
 export type FrozenTopic = ClassificationTopic & { ideaId: string };
 export type FilingOutcome = TopicFilingResult & { ideaId?: string; appliedOperationIds?: string[] };
@@ -119,6 +119,14 @@ export function verifyPreparedFilingChanges(receipt: FilingReceipt, changes: Fil
     const actual = publicationContentHash(change.after);
     return actual === plan.beforeHash || actual === plan.afterHash;
   });
+}
+
+/** Whether a ready plan's uncommitted files are exactly what its publication guard will accept. */
+export function planMatchesChanges(receipt: FilingReceipt, changes: FileChange[], receiptPath: string): boolean {
+  const expectedFiles = Object.fromEntries([...Object.entries(receipt.files).map(([path, file]) => [path, file.afterHash]),
+    [receiptPath, publicationContentHash(renderFilingReceipt(receipt))]]);
+  try { verifyPublicationFiles(changes, { expectedRevision: receipt.baseRevision, receiptPath, expectedFiles }); return true; }
+  catch { return false; }
 }
 
 /** Keep successful ideas and destinations out of subsequent model/write work. */
