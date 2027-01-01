@@ -294,6 +294,45 @@ describe("E9-2b capture-first enrichment (WhatsApp path)", { timeout: 120_000 },
   });
 });
 
+describe("EPIC-20: a topic page that already holds the point", { timeout: 120_000 }, () => {
+  let dir: string;
+  beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "zenod-e20-held-")); });
+  afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+
+  it("is not planned as a change, so the filing still publishes", async () => {
+    const repo = await vaultRepo(dir, true);
+    const content = "Boat repair: ask the yard whether the hull planks need replacing before spring.";
+    const llm: BrainLlm = Object.assign(new ReplayLlm(), { classify: async () => ({ confidence: 0.95, summary: "boat", tags: [], pages: [], topics: [
+      { topic: "Boat repair", summary: "planks", evidenceQuotes: [content], confidence: 0.2, disposition: "needs_clarification" as const, pages: [] }] }) });
+    const engine = createEngine({ repo, llm, state: new SqliteStateStore(":memory:") });
+    const captured = await engine.captureEvidence!({ content, source: "whatsapp" });
+    const [date, anchor] = captured.evidenceRef.slice("Log/".length).split(".md#^") as [string, string];
+    const page = "Projects/Boat repair.md";
+    const held = `${(await readFile(join(repo.path, page), "utf8")).trimEnd()}\n\n## ${date} · Boat repair [[${date}#^${anchor}]]\n\n> ${content}\n`;
+    await writeFile(join(repo.path, page), held);
+    await repo.commitAndPublish("the page already holds the point");
+
+    const result = await engine.enrichEvidence!({ content, source: "whatsapp", evidenceRef: captured.evidenceRef });
+    expect(result.topics![0]).toMatchObject({ filedPages: [page] });
+    expect(await readFile(join(repo.path, page), "utf8")).toBe(held);
+    expect(await engine.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+  });
+
+  it("keeps a new leaf in the plan when a second, identical point finds it already there", async () => {
+    const repo = await vaultRepo(dir, true);
+    const content = CAPTURES.find(capture => capture.key === "unsure")!.content;
+    const topic = { topic: "Loose thought", summary: "loose", evidenceQuotes: [content], confidence: 0.2, disposition: "needs_clarification" as const, pages: [] };
+    const llm: BrainLlm = Object.assign(new ReplayLlm(), { classify: async () => ({ confidence: 0.95, summary: "loose", tags: [], pages: [], topics: [topic, { ...topic }] }) });
+    const engine = createEngine({ repo, llm, state: new SqliteStateStore(":memory:") });
+    const captured = await engine.captureEvidence!({ content, source: "whatsapp" });
+
+    const result = await engine.enrichEvidence!({ content, source: "whatsapp", evidenceRef: captured.evidenceRef });
+    expect(result.topics![1]!.filedPages).toEqual(result.topics![0]!.filedPages);
+    expect(result.topics![0]!.filedPages).toHaveLength(1);
+    expect(await engine.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+  });
+});
+
 /**
  * E12-S15: agent reports kept reaching the person's pages after the E9-2h filter. Their
  * rollup failed on a lint error the chosen root page already had (an over-long summary),

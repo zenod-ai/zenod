@@ -1,10 +1,12 @@
-import { appendFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { simpleGit } from "simple-git";
 import { afterEach, expect, it, vi } from "vitest";
 import { createEngine, VaultRepo, SqliteStateStore, type BrainLlm } from "zenod";
+import { filingReceiptPath, parseFilingReceiptEnvelope, renderFilingReceipt, sealFilingReceipt } from "../../core/src/engine/filingReceipt.js";
+import { publicationContentHash } from "../../core/src/vault/publicationGuard.js";
 import { TaskJobStore } from "../src/taskJobStore.js";
 import { TaskJobQueue } from "../src/taskJobQueue.js";
 
@@ -97,6 +99,59 @@ it("recovers an interrupted filing when the tenant runtime starts, before any sa
     expect(jobs.get(refused.id)?.status).toBe("done");
     expect(await engine.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
     expect((await repo.currentPublishedRevision()).id).toBe(await repo.headSha());
+  } finally { await queue.close(); jobs.close(); state.close(); }
+}, 90_000);
+
+it("files again when a published pending receipt was re-sealed with a page that was never written (EPIC-20)", async () => {
+  const root = await mkdtemp(join(tmpdir(), "zenod-vault-recovery-unpublishable-")); roots.push(root);
+  const bare = join(root, "origin.git"); await mkdir(bare); await simpleGit(bare).init(true, { "--initial-branch": "main" });
+  const repo = await VaultRepo.open({ workdir: join(root, "vault"), remoteUrl: bare });
+  await cp(fileURLToPath(new URL("../../core/test/fixtures/vault", import.meta.url)), repo.path, { recursive: true });
+  await repo.commitAndPublish("fixture");
+  const content = "Insurance renewal is in October.";
+  const classify = vi.fn(async () => ({ confidence: 0.95, summary: "renewal", tags: [], pages: [], topics: [{
+    topic: "Renewal", summary: "Renewal", confidence: 0.95, disposition: "integrate_page" as const,
+    evidenceQuotes: [content], pages: [{ path: "Areas/Insurance.md", title: "Insurance", action: "update" as const }] }] }));
+  // The first filing fails at the model, so its receipt is published ready with a pending outcome.
+  const reconcile = vi.fn(async (request: any) => request.ideas.map((idea: any) => ({ kind: "add", ideaIds: [idea.id],
+    sourceIds: request.addCandidates.filter((candidate: any) => candidate.ideaIds.includes(idea.id)).map((candidate: any) => candidate.id),
+    sourceQuote: request.sources.find((source: any) => source.id === idea.sourceIds[0]).text, statement: null, targetId: null, factKey: null, correctionQuote: null, reason: null })));
+  reconcile.mockRejectedValueOnce(new Error("synthetic model failure"));
+  const state = new SqliteStateStore(join(root, "state.sqlite"));
+  const engine = createEngine({ repo, state, llm: { classify, reconcile } as unknown as BrainLlm });
+  const captured = await engine.captureEvidence!({ content, source: "whatsapp", sourceId: "stuck" });
+  const input = { content, source: "whatsapp" as const, sourceId: "stuck", evidenceRef: captured.evidenceRef };
+  expect((await engine.enrichEvidence!(input)).filing).toBe("pending");
+  const published = await repo.headSha();
+
+  // The re-filing left a modified ready receipt that plans a page it never changed.
+  const receiptPath = filingReceiptPath(captured.evidenceRef);
+  const { filingRevision: _revision, ...payload } = parseFilingReceiptEnvelope(await readFile(join(repo.path, receiptPath), "utf8"))!;
+  expect(payload.phase).toBe("ready");
+  await writeFile(join(repo.path, receiptPath), renderFilingReceipt(sealFilingReceipt({ ...payload, baseRevision: await repo.currentPublishedRevision(),
+    files: { "Areas/Insurance.md": { beforeHash: null, afterHash: publicationContentHash(await readFile(join(repo.path, "Areas/Insurance.md"), "utf8")) } } })));
+  expect(await engine.inspectInterruptedFiling!()).toMatchObject({ conditions: ["pending_receipt"], otherPendingPaths: 0,
+    headPublished: true, localHead: published, publishedRevision: published });
+
+  const jobs = new TaskJobStore(join(root, "jobs.sqlite"), "tenant-a");
+  const owner = jobs.enqueue("enrich_memory", input, "enrich:stuck");
+  jobs.update(owner.id, { status: "error", error: "VaultPublicationError: Filing publication no longer matches its validated base or file plan." });
+  const refused = jobs.enqueue("store", { content: "refused while stuck", source: "whatsapp", sourceId: "refused" });
+  jobs.update(refused.id, { status: "error", error: "Error: filing_recovery_pending" });
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const queue = new TaskJobQueue(jobs, async () => engine);
+  try {
+    queue.resumeAtStart(0);
+    await until(() => jobs.get(owner.id)?.status === "done" && jobs.get(refused.id)?.status === "done");
+    expect(jobs.get(owner.id)?.status).toBe("done");
+    expect(jobs.get(refused.id)?.status).toBe("done");
+    const later = queue.enqueue("store", { content: "a later note", source: "whatsapp", sourceId: "later" });
+    await until(() => jobs.get(later.id)?.status === "done");
+    expect(jobs.get(later.id)?.status).toBe("done");
+    expect(await engine.inspectInterruptedFiling!()).toMatchObject({ interrupted: false });
+    expect((await repo.currentPublishedRevision()).id).toBe(await repo.headSha());
+    expect(await readdir(join(repo.path, ".git", "zenod-stale-filings"))).toHaveLength(1);
   } finally { await queue.close(); jobs.close(); state.close(); }
 }, 90_000);
 
